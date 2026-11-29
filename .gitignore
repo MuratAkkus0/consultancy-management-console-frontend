@@ -1,0 +1,66 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files .
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# local https certificates and setup state (scripts/local-https.mjs)
+/certificates
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+.swc
+
+# bulk registration results (contains passwords)
+scripts/registration-results.json
+
+# generated contracts, screenshots and local swagger dumps
+/sozlesme-*
+/*.docx
+/*.pdf
+/*.png
+/Swagger UI.html
+/Swagger UI_files/
+
+# local tooling
+graphify-out/
+.claude/
+
+# input and output of scripts/bulk-register.mjs: real people and generated passwords
+scripts/users-to-register.json
+scripts/registration-results.json

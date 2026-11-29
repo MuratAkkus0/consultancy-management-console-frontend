@@ -1,0 +1,1003 @@
+{
+  "metadata": {
+    "title": "{{siteName}} — Studienberatung im Ausland",
+    "description": "Gestalten Sie Ihre Zukunft mit Studienberatung im Ausland, Visumunterstützung und Sprachkursen.",
+    "impressum": {
+      "title": "Impressum | {{siteName}}",
+      "description": null
+    },
+    "datenschutz": {
+      "title": "Datenschutzerklärung | {{siteName}}",
+      "description": "Informationen zum Datenschutz bei {{siteName}}."
+    },
+    "agb": {
+      "title": "Allgemeine Geschäftsbedingungen | {{siteName}}",
+      "description": "Allgemeine Geschäftsbedingungen von {{siteName}}."
+    }
+  },
+  "errors": {
+    "runtime": {
+      "title": "Etwas ist schiefgelaufen",
+      "description": "Es ist ein unerwarteter Fehler aufgetreten. Sie können versuchen, die Seite neu zu laden.",
+      "retry": "Erneut versuchen"
+    },
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "description": "Die gesuchte Seite wurde möglicherweise verschoben oder entfernt.",
+      "homeLink": "Zurück zur Startseite"
+    }
+  },
+  "footer": {
+    "languageSelectLabel": "Sprachauswahl"
+  },
+  "impressum": {
+    "header": {
+      "badge": "Impressum",
+      "title": "Impressum",
+      "subtitle": "Angaben gemäß § 5 DDG"
+    },
+    "sections": [
+      {
+        "title": "Organisationsspezifischer Text",
+        "content": "Der Inhalt dieser Seite wird bei der Einrichtung von der Organisation bereitgestellt."
+      }
+    ]
+  },
+  "datenschutz": {
+    "header": {
+      "badge": "Datenschutz",
+      "title": "Datenschutzerklärung",
+      "subtitle": "Informationen zum Schutz Ihrer personenbezogenen Daten"
+    },
+    "sections": [
+      {
+        "title": "Organisationsspezifischer Text",
+        "content": "Der Inhalt dieser Seite wird bei der Einrichtung von der Organisation bereitgestellt."
+      }
+    ]
+  },
+  "agb": {
+    "header": {
+      "badge": "Nutzungsbedingungen",
+      "title": "Nutzungsbedingungen",
+      "subtitle": "Nutzungsbedingungen"
+    },
+    "sections": [
+      {
+        "title": "Organisationsspezifischer Text",
+        "content": "Der Inhalt dieser Seite wird bei der Einrichtung von der Organisation bereitgestellt."
+      }
+    ]
+  },
+  "auth": {
+    "login": {
+      "title": "Willkommen zurück",
+      "subtitle": "Melden Sie sich bei Ihrem Konto an, um fortzufahren",
+      "emailLabel": "E-Mail-Adresse",
+      "emailPlaceholder": "Geben Sie Ihre E-Mail-Adresse ein",
+      "passwordLabel": "Passwort",
+      "passwordPlaceholder": "Geben Sie Ihr Passwort ein",
+      "rememberMe": "Angemeldet bleiben",
+      "forgotPassword": "Passwort vergessen?",
+      "submitButton": "Anmelden",
+      "submittingButton": "Wird angemeldet...",
+      "noAccount": "Sie haben kein Konto?",
+      "registerLink": "Konto erstellen",
+      "successMessage": "Erfolgreich angemeldet! Weiterleitung...",
+      "errorMessage": "Ungültige E-Mail oder Passwort. Bitte versuchen Sie es erneut.",
+      "validation": {
+        "emailRequired": "Bitte geben Sie Ihre E-Mail-Adresse ein",
+        "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        "passwordRequired": "Bitte geben Sie Ihr Passwort ein",
+        "passwordMin": "Das Passwort muss mindestens 6 Zeichen lang sein"
+      }
+    },
+    "register": {
+      "title": "Ein Konto erstellen",
+      "subtitle": "Treten Sie uns bei und beginnen Sie Ihre Studienreise ins Ausland",
+      "nameLabel": "Vollständiger Name",
+      "namePlaceholder": "Geben Sie Ihren vollständigen Namen ein",
+      "emailLabel": "E-Mail-Adresse",
+      "emailPlaceholder": "Geben Sie Ihre E-Mail-Adresse ein",
+      "passwordLabel": "Passwort",
+      "passwordPlaceholder": "Erstellen Sie ein Passwort",
+      "confirmPasswordLabel": "Passwort bestätigen",
+      "confirmPasswordPlaceholder": "Passwort erneut eingeben",
+      "termsText": "Ich stimme den Allgemeinen Geschäftsbedingungen und der Datenschutzerklärung zu",
+      "submitButton": "Konto erstellen",
+      "submittingButton": "Konto wird erstellt...",
+      "hasAccount": "Sie haben bereits ein Konto?",
+      "loginLink": "Anmelden",
+      "successMessage": "Konto erfolgreich erstellt! Weiterleitung...",
+      "errorMessage": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+      "validation": {
+        "nameRequired": "Bitte geben Sie Ihren vollständigen Namen ein",
+        "nameMin": "Der Name muss mindestens 2 Zeichen lang sein",
+        "emailRequired": "Bitte geben Sie Ihre E-Mail-Adresse ein",
+        "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+        "passwordRequired": "Bitte erstellen Sie ein Passwort",
+        "passwordMin": "Das Passwort muss mindestens 6 Zeichen lang sein",
+        "confirmPasswordRequired": "Bitte bestätigen Sie Ihr Passwort",
+        "passwordsDoNotMatch": "Passwörter stimmen nicht überein",
+        "termsRequired": "Sie müssen den Bedingungen zustimmen"
+      }
+    },
+    "forgotPassword": {
+      "title": "Passwort vergessen",
+      "subtitle": "Geben Sie Ihre E-Mail ein, wir senden Ihnen einen Link zum Zurücksetzen",
+      "emailLabel": "E-Mail-Adresse",
+      "emailPlaceholder": "Geben Sie Ihre E-Mail-Adresse ein",
+      "submitButton": "Link zum Zurücksetzen senden",
+      "submittingButton": "Wird gesendet...",
+      "successTitle": "Überprüfen Sie Ihre E-Mail",
+      "successText": "Wenn ein Konto mit dieser E-Mail existiert, haben wir einen Link zum Zurücksetzen des Passworts gesendet.",
+      "backToLogin": "Zurück zur Anmeldung",
+      "errorMessage": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+      "validation": {
+        "emailRequired": "Bitte geben Sie Ihre E-Mail-Adresse ein",
+        "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein"
+      }
+    },
+    "resetPassword": {
+      "title": "Neues Passwort festlegen",
+      "subtitle": "Erstellen Sie ein neues Passwort für Ihr Konto",
+      "passwordLabel": "Neues Passwort",
+      "passwordPlaceholder": "Neues Passwort eingeben",
+      "confirmPasswordLabel": "Neues Passwort bestätigen",
+      "confirmPasswordPlaceholder": "Neues Passwort erneut eingeben",
+      "submitButton": "Passwort zurücksetzen",
+      "submittingButton": "Wird zurückgesetzt...",
+      "successTitle": "Passwort zurückgesetzt!",
+      "successText": "Ihr Passwort wurde erfolgreich zurückgesetzt. Sie können sich jetzt mit Ihrem neuen Passwort anmelden.",
+      "backToLogin": "Anmelden",
+      "errorMessage": "Der Link zum Zurücksetzen ist ungültig oder abgelaufen.",
+      "validation": {
+        "passwordRequired": "Bitte geben Sie ein neues Passwort ein",
+        "passwordMin": "Das Passwort muss mindestens 6 Zeichen lang sein",
+        "confirmPasswordRequired": "Bitte bestätigen Sie Ihr neues Passwort",
+        "passwordsDoNotMatch": "Passwörter stimmen nicht überein"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Willkommen",
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "basvurularim": "Bewerbungen",
+      "belgelerim": "Dokumente",
+      "randevularim": "Termine",
+      "mesajlarim": "Nachrichten",
+      "odemelerim": "Zahlungen",
+      "kurslarim": "Kurse",
+      "profilim": "Mein Profil",
+      "adminDashboard": "Admin-Dashboard",
+      "adminStudents": "Schüler",
+      "adminAdvisors": "Berater",
+      "adminAssignments": "Zuweisungen",
+      "switchToStudent": "Schüler-Ansicht",
+      "switchToAdvisor": "Berater-Ansicht",
+      "switchToAdmin": "Admin-Ansicht",
+      "advisorDashboard": "Berater-Dashboard",
+      "advisorStudents": "Meine Schüler",
+      "advisorAppointments": "Meine Termine",
+      "advisorMessages": "Meine Nachrichten",
+      "adminPayments": "Zahlungen",
+      "adminCourses": "Kurse",
+      "advisorCourses": "Meine Kurse",
+      "logout": "Abmelden",
+      "kassenbuch": "Kassenbuch"
+    },
+    "routes": {
+      "dashboard": "Dashboard",
+      "basvurularim": "Bewerbungen",
+      "belgelerim": "Dokumente",
+      "randevularim": "Termine",
+      "mesajlarim": "Nachrichten",
+      "odemelerim": "Zahlungen",
+      "kurslarim": "Kurse",
+      "profilim": "Mein Profil"
+    },
+    "quickTip": "Schneller Tipp",
+    "quickTipText": "Besuchen Sie die Profilseite, um Ihren professionellen Lebenslauf zu erstellen."
+  },
+  "profilePage": {
+    "title": "Mein Profil & Lebenslauf-Generator",
+    "description": "Aktualisieren Sie Ihre persönlichen Informationen und erstellen Sie Ihren professionellen Lebenslauf.",
+    "tabs": {
+      "personal": "Persönliche Daten",
+      "education": "Bildung",
+      "experience": "Erfahrung",
+      "languages": "Sprachen",
+      "skills": "Fähigkeiten",
+      "certificates": "Zertifikate",
+      "references": "Referenzen",
+      "preview": "Vorschau"
+    },
+    "placeholders": {
+      "summary": "Stellen Sie sich professionell vor...",
+      "linkedin": "z.B. https://www.linkedin.com/in/benutzername",
+      "github": "z.B. https://github.com/benutzername",
+      "school": "z.B. Boğaziçi Üniversitesi",
+      "department": "z.B. Informatik",
+      "gpa": "z.B. 3.45/4.00",
+      "company": "z.B. TechHub Software",
+      "position": "z.B. Softwareentwickler Praktikant",
+      "location": "z.B. Istanbul, Türkei",
+      "responsibilities": "• Listen Sie Ihre Aufgaben als Aufzählungspunkte auf\n• Erwähnen Sie Ihre Erfolge",
+      "languageName": "Sprachname eingeben",
+      "certificateName": "Zertifikatsname eingeben",
+      "scoreDate": "Punktzahl oder Datum eingeben",
+      "skillName": "Fähigkeitsname eingeben",
+      "referenceName": "Vollständigen Namen eingeben"
+    },
+    "options": {
+      "maritalStatusSingle": "Ledig",
+      "maritalStatusMarried": "Verheiratet",
+      "degreeBachelors": "Bachelor",
+      "degreeMasters": "Master",
+      "degreePhd": "Promotion",
+      "degreeAssociates": "Fachhochschulabschluss",
+      "degreeHighSchool": "Oberschule",
+      "languageA1": "A1 - Anfänger",
+      "languageA2": "A2 - Grundkenntnisse",
+      "languageB1": "B1 - Mittelstufe",
+      "languageB2": "B2 - Obere Mittelstufe",
+      "languageC1": "C1 - Fortgeschritten",
+      "languageC2": "C2 - Muttersprachlich",
+      "selectGender": "Geschlecht auswählen",
+      "male": "Männlich",
+      "female": "Weiblich",
+      "preferNotToSay": "Keine Angabe",
+      "selectLanguage": "Sprache auswählen",
+      "turkish": "Türkisch",
+      "english": "Englisch",
+      "german": "Deutsch",
+      "yes": "Ja",
+      "no": "Nein"
+    },
+    "buttons": {
+      "add": "Hinzufügen",
+      "save": "Speichern",
+      "change": "Ändern",
+      "downloadPdf": "PDF Herunterladen",
+      "saving": "Wird gespeichert..."
+    },
+    "biometricPhoto": {
+      "label": "Biometrisches Foto",
+      "noPhoto": "Kein Foto",
+      "instruction": "Biometrisches Foto hochladen",
+      "purpose": "Erforderlich für Reisepass- oder Visumanträge.",
+      "specs": "JPG oder PNG, max. 5MB. Weißer Hintergrund, Gesicht klar sichtbar.",
+      "change": "Ändern",
+      "sizeError": "Dateigröße muss kleiner als 5MB sein."
+    },
+    "cv": {
+      "contact": "Kontakt",
+      "personalInfo": "Persönliche Daten",
+      "birth": "Geboren:",
+      "nationality": "Staatsangehörigkeit:",
+      "maritalStatus": "Familienstand:",
+      "languages": "Sprachen",
+      "skills": "Fähigkeiten",
+      "summary": "Professionelle Zusammenfassung",
+      "experience": "Berufserfahrung",
+      "education": "Bildung",
+      "certificates": "Zertifikate",
+      "ongoing": "Laufend"
+    },
+    "account": {
+      "heading": "Kontoinformationen",
+      "emailVerified": "E-Mail verifiziert",
+      "status": "Kontostatus",
+      "memberSince": "Mitglied seit",
+      "timezone": "Zeitzone",
+      "dataProcessing": "Datenverarbeitungs-Einwilligung",
+      "dataProcessingApproved": "Zugestimmt"
+    },
+    "status": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "suspended": "Gesperrt"
+    },
+    "target": {
+      "heading": "Zielinformationen",
+      "preferredStartDate": "Bevorzugtes Startdatum",
+      "financeSource": "Finanzierungsquelle",
+      "budgetRange": "Budgetrahmen"
+    },
+    "targetProgram": {
+      "country": "Land",
+      "program": "Programm",
+      "university": "Universität",
+      "degree": "Abschluss",
+      "intakeTerm": "Aufnahmezeitraum"
+    },
+    "visa": {
+      "heading": "Reisepass und Visum",
+      "greenPassport": "Grüner Reisepass",
+      "appliedBefore": "Ich habe bereits ein Visum beantragt",
+      "currentlyInProcess": "Derzeit im Visumverfahren",
+      "history": "Visumverlauf",
+      "passportValidity": "Gültigkeit des Reisepasses",
+      "schengenEntry": "Schengen-Einreise",
+      "lastSchengenEntryDate": "Letztes Schengen-Einreisedatum",
+      "schengen90DaysUsed": "Schengen 90 Tage genutzt",
+      "previousAbroadExperience": "Bisherige Auslandserfahrung",
+      "visaRejectionReason": "Grund der Visumablehnung"
+    },
+    "validation": {
+      "fieldRequired": "{field} ist erforderlich.",
+      "invalidValue": "{field} muss eine gültige Option sein.",
+      "invalidUrl": "{field} muss als Link eingegeben werden.",
+      "saveFailed": "Speichern fehlgeschlagen.",
+      "entryNumber": "Eintrag #{number}",
+      "selectOption": "Auswählen",
+      "saveSuccess": "Ihre Informationen wurden erfolgreich gespeichert!",
+      "pdfError": "Fehler beim Erstellen des PDFs: ",
+      "pdfUnknownError": "Unbekannter Fehler",
+      "photoSizeError": "Dateigröße muss kleiner als 5MB sein."
+    },
+    "sections": {
+      "personal": "Persönliche Informationen",
+      "visa": "Visum- und Zielinformationen",
+      "targetPrograms": "Zielprogramme",
+      "personalInfo": "Persönliche Daten",
+      "education": "Bildung",
+      "experience": "Berufserfahrung",
+      "languages": "Sprachkenntnisse",
+      "skills": "Fähigkeiten",
+      "certificates": "Zertifikate",
+      "references": "Referenzen"
+    },
+    "fields": {
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "address": "Adresse",
+      "birthDate": "Geburtsdatum",
+      "birthPlace": "Geburtsort",
+      "nationality": "Staatsangehörigkeit",
+      "maritalStatus": "Familienstand",
+      "driversLicense": "Führerschein",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "professionalSummary": "Professionelle Zusammenfassung",
+      "school": "Schule / Universität",
+      "department": "Fachbereich",
+      "degree": "Abschluss",
+      "gpa": "Notendurchschnitt",
+      "startDate": "Startdatum",
+      "endDate": "Enddatum",
+      "description": "Beschreibung",
+      "company": "Firmenname",
+      "position": "Position",
+      "location": "Standort",
+      "ongoing": "Laufend",
+      "responsibilities": "Verantwortlichkeiten & Erfolge",
+      "languageName": "Sprachname",
+      "level": "Niveau",
+      "certificateName": "Zertifikat",
+      "issuingOrganization": "Ausstellende Organisation",
+      "scoreDate": "Punktzahl / Datum",
+      "skillName": "Fähigkeitsname",
+      "referenceName": "Vollständiger Name",
+      "title": "Titel",
+      "organization": "Organisation / Firma",
+      "gender": "Geschlecht",
+      "preferredLanguage": "Bevorzugte Sprache",
+      "date": "Datum",
+      "url": "Link",
+      "targetEducationLevel": "Angestrebter Bildungsabschluss",
+      "currentEducationLevel": "Bildungsabschluss",
+      "countryOfResidence": "Aufenthaltsland",
+      "cityOfResidence": "Aufenthaltsstadt",
+      "passportNumber": "Passnummer",
+      "portfolio": "Portfolio",
+      "current": "Läuft noch"
+    }
+  },
+  "onboarding": {
+    "title": "Vorinterview-Formular",
+    "subtitle": "Füllen Sie das untenstehende Formular aus, um Ihren Bewerbungsprozess zu starten.",
+    "submitting": "Wird gesendet...",
+    "submit": "Absenden",
+    "success": {
+      "title": "Erfolgreich Gesendet!",
+      "description": "Ihr Formular wurde empfangen. Unser Berater wird sich in Kürze mit Ihnen in Verbindung setzen."
+    },
+    "errors": {
+      "requiredFields": "Bitte füllen Sie alle Pflichtfelder aus.",
+      "consentRequired": "Die Einwilligung zur Datenverarbeitung ist erforderlich.",
+      "submitFailed": "Sendung fehlgeschlagen. Bitte versuchen Sie es erneut."
+    },
+    "steps": {
+      "personal": "Persönliche Daten",
+      "education": "Bildung",
+      "language": "Sprache",
+      "passport": "Reisepass",
+      "target": "Ziel",
+      "financeVisa": "Finanzen & Visum",
+      "additional": "Zusätzliche Infos",
+      "review": "Überprüfung"
+    },
+    "fields": {
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "birthDate": "Geburtsdatum",
+      "nationality": "Staatsangehörigkeit",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "country": "Land",
+      "city": "Stadt",
+      "educationStatus": "Bildungsstatus",
+      "school": "Schule",
+      "department": "Fachbereich",
+      "graduationYear": "Abschlussjahr",
+      "gpa": "Notendurchschnitt",
+      "englishLevel": "Englischniveau",
+      "germanLevel": "Deutschniveau",
+      "certificates": "Zertifikate",
+      "certificatesPlaceholder": "Geben Sie Zertifikate ein, falls vorhanden",
+      "hasGreenPassport": "Haben Sie einen grünen Reisepass?",
+      "passportValidity": "Reisepass-Gültigkeitsdatum",
+      "schengenEntry": "Schengen-Gebiet Einreise",
+      "schengen90DaysUsed": "Schengen 90 Tage verwendet?",
+      "targetCountry": "Zielland",
+      "targetEducationType": "Ziel-Bildungstyp",
+      "targetStartDate": "Ziel-Startdatum",
+      "targetField": "Zielfach",
+      "previousAbroadExperience": "Vorherige Auslandserfahrung",
+      "fundingSource": "Finanzierungsquelle",
+      "monthlyBudget": "Monatliches Budget",
+      "previousVisaApplication": "Vorheriger Visumantrag",
+      "visaRejectionReason": "Visum-Ablehnungsgrund",
+      "currentVisaProcess": "Aktueller Visum-Prozess",
+      "expectations": "Erwartungen",
+      "notes": "Notizen",
+      "consentText": "Ich stimme der Verarbeitung meiner persönlichen Daten zu."
+    },
+    "educationOptions": {
+      "lise_ogrencisi": "Oberschüler",
+      "lise_mezunu": "Oberschulabsolvent",
+      "universite_ogrencisi": "Universitätsstudent",
+      "universite_mezunu": "Universitätsabsolvent",
+      "yuksek_lisans": "Master-Abschluss"
+    },
+    "targetEducationOptions": {
+      "dil_egitimi": "Sprachkurs",
+      "lisans": "Bachelor",
+      "yuksek_lisans": "Master",
+      "kolej_foundation": "Kolleg / Foundation",
+      "berufskolleg_ausbildung": "Berufskolleg / Ausbildung",
+      "sommer_winter_school": "Sommer-/Winterschule",
+      "almanca_kursu_a1_a2": "Deutschkurs A1-A2",
+      "almanca_kursu_b1_b2": "Deutschkurs B1-B2"
+    },
+    "fundingOptions": {
+      "aile_destegi": "Familienunterstützung",
+      "kredi": "Kredit",
+      "burs": "Stipendium",
+      "sponsorluk": "Sponsoring"
+    }
+  },
+  "kassenbuch": {
+    "title": "Kassenbuch",
+    "description": "Erfassen Sie Ihre Einnahmen und Ausgaben, bearbeiten Sie Einträge und erstellen Sie PDF-Berichte.",
+    "addEntry": "Neuen Eintrag hinzufügen",
+    "income": "Einnahme",
+    "expense": "Ausgabe",
+    "amount": "Betrag",
+    "date": "Datum",
+    "file": "Datei",
+    "downloadReport": "Bericht herunterladen",
+    "totalIncome": "Gesamteinnahmen",
+    "totalExpense": "Gesamtausgaben",
+    "balance": "Saldo",
+    "newEntry": "Neuer Eintrag",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "monthly": "Monatlich",
+    "yearly": "Jährlich",
+    "allYear": "Gesamtes Jahr",
+    "noEntries": "Noch keine Einträge",
+    "noEntriesDesc": "Beginnen Sie mit Ihrem ersten Einnahmen- oder Ausgabeneintrag.",
+    "titleField": "Titel",
+    "descriptionField": "Beschreibung",
+    "currency": "Währung",
+    "delete": "Löschen",
+    "invoiceFile": "Rechnungsdatei",
+    "edit": "Bearbeiten",
+    "period": "Zeitraum",
+    "allPeriod": "Gesamter Zeitraum",
+    "modalTitle": "Neuer Kassenbuch-Eintrag",
+    "type": "Art",
+    "typePlaceholder": "Art auswählen",
+    "titlePlaceholder": "Titel eingeben",
+    "descriptionPlaceholder": "Beschreibung eingeben (optional)",
+    "amountPlaceholder": "0.00",
+    "datePlaceholder": "Datum auswählen",
+    "fileAccept": "PDF- oder Bilddatei hochladen"
+  },
+  "general": {
+    "common": {
+      "yes": "Ja",
+      "no": "Nein",
+      "back": "Zurück",
+      "next": "Weiter"
+    }
+  },
+  "applications": {
+    "title": "Bewerbungen",
+    "subtitle": "Alle Studentenbewerbungen anzeigen und verwalten",
+    "new": "Neue Bewerbung",
+    "empty": "Noch keine Bewerbungen",
+    "search": "Bewerbung oder Student suchen...",
+    "date": "Datum",
+    "lastUpdate": "Letzte Aktualisierung",
+    "edit": "Bearbeiten",
+    "upcomingInterview": "Nächstes Vorstellungsgespräch",
+    "filters": {
+      "all": "Alle",
+      "pending": "Ausstehend",
+      "approved": "Angenommen",
+      "rejected": "Abgelehnt",
+      "interview": "Vorstellungsgespräch"
+    },
+    "statuses": {
+      "pending": "Ausstehend",
+      "approved": "Angenommen",
+      "rejected": "Abgelehnt",
+      "interview": "Vorstellungsgespräch"
+    }
+  },
+  "applicationPage": {
+    "title": "Meine Bewerbungen",
+    "description": "Verfolgen und verwalten Sie Ihre Universitätsbewerbungen.",
+    "filters": {
+      "all": "Alle",
+      "approved": "Genehmigt",
+      "interview": "Interview",
+      "pending": "Ausstehend",
+      "rejected": "Abgelehnt"
+    },
+    "statuses": {
+      "approved": "Genehmigt",
+      "interview": "Interviewphase",
+      "pending": "In Prüfung",
+      "rejected": "Abgelehnt"
+    },
+    "card": {
+      "applicationDate": "Bewerbung: {date}",
+      "process": "Bewerbungsprozess",
+      "completed": "{progress}% Abgeschlossen",
+      "details": "Details",
+      "upcomingInterview": "Bevorstehendes Interview"
+    },
+    "empty": {
+      "noApplications": "In dieser Kategorie wurden keine Bewerbungen gefunden."
+    }
+  },
+  "documentPage": {
+    "title": "Meine Dokumente",
+    "description": "Verwalten und laden Sie hier alle Ihre Dokumente hoch.",
+    "categories": {
+      "all": "Alle",
+      "identity": "Identität & Reisepass",
+      "academic": "Akademische Dokumente",
+      "language": "Sprachzertifikate",
+      "other": "Andere Dokumente"
+    },
+    "progressTitle": "Dokumentenstatus",
+    "emptyList": "Noch keine Dokumente hochgeladen.",
+    "emptyDesc": "Sie können Ihre Dokumente hier hochladen.",
+    "assignTitle": "Dokument Zuweisen",
+    "assignButton": "Dokument zuweisen",
+    "assignNotePlaceholder": "Notiz hinzufügen...",
+    "cancel": "Abbrechen",
+    "selectedCount": "Dokumente ausgewählt",
+    "noSearchResults": "Keine Ergebnisse gefunden.",
+    "allAssigned": "Alle Dokumente sind zugewiesen.",
+    "searchPlaceholder": "Dokumente suchen...",
+    "groups": {
+      "general": "Allgemein",
+      "bachelor": "Bachelor",
+      "master": "Master",
+      "phd": "Promotion",
+      "ausbildung": "Ausbildung",
+      "studienkolleg": "Studienkolleg",
+      "language_course": "Sprachkurs",
+      "sec81a": "§81a"
+    },
+    "subgroups": {},
+    "templates": {},
+    "statuses": {
+      "approved": "Genehmigt",
+      "reviewing": "In Überprüfung",
+      "notUploaded": "Nicht hochgeladen"
+    },
+    "actions": {
+      "view": "Ansehen",
+      "download": "Herunterladen",
+      "upload": "Hochladen"
+    },
+    "upload": {
+      "loading": "Wird hochgeladen...",
+      "uploadDate": "Hochgeladen: ",
+      "notYetUploaded": "Noch nicht hochgeladen",
+      "uploadFailed": "Beim Hochladen der Datei ist ein Fehler aufgetreten."
+    },
+    "progressCompleted": "Abgeschlossen",
+    "progressSuffix": " abgeschlossen"
+  },
+  "appointmentPage": {
+    "title": "Meine Termine",
+    "description": "Verfolgen Sie Ihre Termine mit Ihren Beratern.",
+    "filters": {
+      "all": "Alle",
+      "upcoming": "Kommende",
+      "past": "Vergangene",
+      "cancelled": "Abgesagt"
+    },
+    "types": {
+      "consultation": "Beratung",
+      "visa": "Visum",
+      "languageCourse": "Sprachkurs",
+      "application": "Bewerbung"
+    },
+    "locations": {
+      "faceToFace": "Persönlich",
+      "phone": "Telefon"
+    },
+    "empty": {
+      "upcoming": "Keine kommenden Termine.",
+      "past": "Keine vergangenen Termine.",
+      "cancelled": "Keine abgesagten Termine."
+    },
+    "actions": {
+      "joinMeeting": "Meeting beitreten",
+      "timeExpired": "Zeit abgelaufen",
+      "linkActiveBefore": "Der Link wird 5 Minuten vor dem Meeting aktiv"
+    },
+    "note": "Hinweis:"
+  },
+  "paymentPage": {
+    "title": "Meine Zahlungen",
+    "description": "Verfolgen Sie hier alle Ihre Zahlungstransaktionen.",
+    "filters": {
+      "all": "Alle",
+      "paid": "Bezahlt",
+      "pending": "Ausstehend",
+      "failed": "Fehlgeschlagen",
+      "refunded": "Erstattet"
+    },
+    "statuses": {
+      "paid": "Bezahlt",
+      "pending": "Ausstehend",
+      "failed": "Fehlgeschlagen",
+      "refunded": "Erstattet"
+    },
+    "card": {
+      "invoice": "Rechnung",
+      "amount": "Betrag",
+      "date": "Datum",
+      "totalPaid": "Gesamt bezahlt",
+      "pendingAmount": "Ausstehender Betrag"
+    },
+    "empty": "Noch keine Zahlungen gefunden.",
+    "modal": {
+      "title": "Banküberweisung",
+      "amountLabel": "Fälliger Betrag",
+      "instruction": "Geben Sie diesen Code in die Bankbeschreibung ein",
+      "copyCode": "Code kopieren",
+      "bankInfo": "Bankverbindung",
+      "bank": "Bank",
+      "accountHolder": "Kontoinhaber",
+      "iban": "IBAN",
+      "copyIban": "IBAN kopieren",
+      "bic": "BIC",
+      "warning": "Wichtig: Geben Sie bei der Überweisung den Zahlungscode im Feld Beschreibung ein. Zahlungen ohne Code werden möglicherweise nicht verarbeitet.",
+      "close": "Schließen"
+    }
+  },
+  "coursePage": {
+    "title": "Meine Kurse",
+    "description": "Sehen Sie Ihre Kurse und Ihren Fortschritt ein.",
+    "statuses": {
+      "active": "Aktiv",
+      "completed": "Abgeschlossen",
+      "pending": "Ausstehend"
+    },
+    "card": {
+      "progress": "Fortschritt",
+      "completed": "Abgeschlossen",
+      "schedule": "Zeitplan",
+      "instructor": "Dozent",
+      "certificate": "Zertifikat",
+      "active": "Aktiv",
+      "completedCount": "Abgeschlossen"
+    },
+    "empty": "Sie haben noch keine Kurse."
+  },
+  "adminOverviewPage": {
+    "title": "Admin-Dashboard",
+    "greeting": "Hallo",
+    "totalStudents": "Gesamte Schüler",
+    "totalAdvisors": "Gesamte Berater",
+    "unassignedStudents": "Nicht zugewiesene Schüler",
+    "pendingApplications": "Ausstehende Bewerbungen",
+    "upcomingAppointments": "Kommende Termine",
+    "monthlyEarnings": "Monatliche Einnahmen",
+    "paid": "Bezahlt",
+    "pending": "Ausstehend"
+  },
+  "advisorOverviewPage": {
+    "greeting": "Willkommen,",
+    "recentStudents": "Letzte Schüler",
+    "viewAll": "Alle Ansehen",
+    "totalStudents": "Gesamte Schüler",
+    "pendingApplications": "Ausstehende Bewerbungen",
+    "upcomingAppointments": "Kommende Termine",
+    "unreadMessages": "Ungelesene Nachrichten",
+    "subtitle": "Heutige Zusammenfassung und aktueller Schülerstatus",
+    "statStudents": "Schüler",
+    "statAppointments": "Kommende Termine",
+    "statApplications": "Ausstehende Bewerbungen",
+    "statMessages": "Nachrichten",
+    "noAppointments": "Keine kommenden Termine",
+    "noApplications": "Noch keine Bewerbungen",
+    "appointmentTypes": {
+      "consultation": "Beratung",
+      "visa": "Visum",
+      "language": "Sprache",
+      "application": "Bewerbung"
+    },
+    "statusLabels": {
+      "upcoming": "Kommende",
+      "completed": "Abgeschlossen",
+      "cancelled": "Abgesagt"
+    },
+    "applicationStatusLabels": {
+      "accepted": "Akzeptiert",
+      "interview": "Interview",
+      "reviewing": "In Überprüfung",
+      "rejected": "Abgelehnt"
+    }
+  },
+  "advisorStudentsPage": {
+    "title": "Meine Schüler",
+    "description": "Zeigen und verwalten Sie Ihre zugewiesenen Schüler.",
+    "searchPlaceholder": "Schüler suchen...",
+    "filterAll": "Alle",
+    "noStudents": "Noch keine zugewiesenen Schüler.",
+    "country": "Land",
+    "educationType": "Bildungstyp",
+    "status": "Status"
+  },
+  "advisorAppointmentsPage": {
+    "title": "Meine Termine",
+    "description": "Verwalten Sie Termine mit Ihren Schülern.",
+    "filterAll": "Alle",
+    "noAppointments": "Noch keine Termine.",
+    "withStudent": "Mit Schüler"
+  },
+  "adminAdvisorsPage": {
+    "title": "Berater",
+    "description": "Zeigen und verwalten Sie alle Ihre Berater.",
+    "confirmUnassignTitle": "Zuweisung Entfernen",
+    "confirmUnassignMessage": "Sind Sie sicher, dass Sie alle Zuweisungen für diesen Berater entfernen möchten?",
+    "createAdvisor": {
+      "title": "Neuen Berater Erstellen",
+      "description": "Erstellen Sie ein neues Beraterkonto.",
+      "firstName": "Vorname",
+      "firstNamePlaceholder": "Vorname eingeben",
+      "lastName": "Nachname",
+      "lastNamePlaceholder": "Nachname eingeben",
+      "email": "E-Mail",
+      "emailPlaceholder": "E-Mail eingeben",
+      "password": "Passwort",
+      "passwordPlaceholder": "Passwort eingeben",
+      "titlePlaceholder": "Titel eingeben",
+      "phone": "Telefon",
+      "phonePlaceholder": "Telefonnummer eingeben",
+      "specialties": "Spezialgebiete",
+      "specialtiesPlaceholder": "Spezialgebiete eingeben",
+      "bio": "Biografie",
+      "bioPlaceholder": "Stellen Sie sich vor...",
+      "cancel": "Abbrechen",
+      "submitting": "Wird erstellt...",
+      "submit": "Erstellen"
+    },
+    "empty": "Noch keine Berater gefunden.",
+    "studentCount": "Schüler",
+    "defaultTitle": "Berater",
+    "activated": "Aktiviert",
+    "deactivated": "Deaktiviert",
+    "deactivate": "Deaktivieren"
+  },
+  "adminStudentsPage": {
+    "deleted": "Schüler gelöscht.",
+    "updated": "Schüler aktualisiert.",
+    "title": "Schüler",
+    "description": "Zeigen und verwalten Sie alle Ihre Schüler.",
+    "searchPlaceholder": "Schüler suchen...",
+    "table": {
+      "name": "Name",
+      "email": "E-Mail",
+      "target": "Ziel",
+      "advisor": "Berater",
+      "actions": "Aktionen"
+    },
+    "save": "Speichern",
+    "delete": "Löschen",
+    "confirmAssignTitle": "Berater Zuweisen",
+    "confirmUnassignTitle": "Zuweisung Entfernen",
+    "confirmDeleteTitle": "Schüler Löschen",
+    "confirmAssignMessage": "Sind Sie sicher, dass Sie diesen Schüler dem ausgewählten Berater zuweisen möchten?",
+    "confirmUnassignMessage": "Sind Sie sicher, dass Sie die Beraterzuweisung für diesen Schüler entfernen möchten?",
+    "confirmDeleteMessage": "Sind Sie sicher, dass Sie diesen Schüler löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+    "empty": "Noch keine Schüler gefunden.",
+    "unassigned": "Nicht zugewiesen",
+    "removeAssignment": "Zuweisung Entfernen"
+  },
+  "advisorStudentDetailPage": {
+    "notFound": "Schüler nicht gefunden.",
+    "empty": {
+      "applications": "Noch keine Bewerbungen.",
+      "documents": "Noch keine Dokumente.",
+      "appointments": "Noch keine Termine.",
+      "payments": "Noch keine Zahlungen.",
+      "notes": "Noch keine Notizen."
+    },
+    "upcomingInterview": "Nächstes Interview",
+    "tabs": {
+      "general": "Allgemein",
+      "applications": "Bewerbungen",
+      "documents": "Dokumente",
+      "appointments": "Termine",
+      "payments": "Zahlungen",
+      "notes": "Notizen"
+    },
+    "documentName": "Dokument",
+    "documentCategory": "Kategorie",
+    "documentDate": "Datum",
+    "documentStatus": "Status",
+    "paymentDescription": "Beschreibung",
+    "paymentAmount": "Betrag",
+    "paymentDate": "Datum",
+    "paymentStatus": "Status",
+    "sections": {
+      "personalInfo": "Persönliche Daten",
+      "education": "Bildung",
+      "language": "Sprache",
+      "target": "Ziel",
+      "financeVisa": "Finanzen & Visum"
+    },
+    "fields": {
+      "name": "Vollständiger Name",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "birthDate": "Geburtsdatum",
+      "nationality": "Staatsangehörigkeit",
+      "location": "Standort",
+      "educationStatus": "Bildungsstatus",
+      "school": "Schule",
+      "department": "Fachbereich",
+      "graduationYear": "Abschlussjahr",
+      "gpa": "Notendurchschnitt",
+      "englishLevel": "Englischniveau",
+      "germanLevel": "Deutschniveau",
+      "certificates": "Zertifikate",
+      "targetCountry": "Zielland",
+      "targetEducationType": "Ziel-Bildungstyp",
+      "targetField": "Zielfach",
+      "targetStartDate": "Ziel-Startdatum",
+      "fundingSource": "Finanzierungsquelle",
+      "monthlyBudget": "Monatliches Budget",
+      "hasGreenPassport": "Grüner Reisepass",
+      "passportValidity": "Reisepass-Gültigkeit",
+      "schengenEntry": "Schengen-Einreise",
+      "previousVisaApp": "Vorheriger Visumantrag",
+      "visaRejection": "Visum-Ablehnung",
+      "expectations": "Erwartungen"
+    },
+    "statusLabels": {
+      "accepted": "Akzeptiert",
+      "interview": "Interview",
+      "reviewing": "In Überprüfung",
+      "rejected": "Abgelehnt"
+    },
+    "docStatusLabels": {
+      "approved": "Genehmigt",
+      "pending": "Ausstehend",
+      "missing": "Fehlend"
+    },
+    "translationStatus": {
+      "completed": "Abgeschlossen",
+      "inProgress": "In Bearbeitung",
+      "pending": "Ausstehend"
+    },
+    "actions": {
+      "newApplication": "Neue Bewerbung",
+      "edit": "Bearbeiten",
+      "assignDocument": "Dokument Zuweisen",
+      "confirm": "Bestätigen",
+      "wait": "Warten",
+      "missing": "Fehlend",
+      "remove": "Entfernen",
+      "startTranslation": "Übersetzung Starten",
+      "start": "Starten",
+      "complete": "Abschließen",
+      "createAppointment": "Termin Erstellen",
+      "cancel": "Abbrechen",
+      "addPayment": "Neue Zahlung",
+      "addNote": "Notiz Hinzufügen",
+      "save": "Speichern"
+    },
+    "notes": {
+      "addNote": "Notiz Hinzufügen",
+      "placeholder": "Schreiben Sie Ihre Notiz...",
+      "privateNote": "Private Notiz (nur Berater sichtbar)",
+      "privateNoteDesc": "Diese Notiz ist nur für Sie sichtbar.",
+      "private": "Private Notiz",
+      "public": "Für Schüler Sichtbar"
+    },
+    "paymentCategories": {
+      "consultation": "Beratung",
+      "application": "Bewerbung",
+      "course": "Kurs",
+      "visa": "Visum"
+    },
+    "paymentStatuses": {
+      "paid": "Bezahlt",
+      "pending": "Ausstehend",
+      "failed": "Fehlgeschlagen",
+      "refunded": "Erstattet"
+    },
+    "booleans": {
+      "yes": "Ja",
+      "no": "Nein"
+    },
+    "tableHeaders": {
+      "note": "Notiz",
+      "action": "Aktion",
+      "document": "Dokument",
+      "language": "Sprache",
+      "status": "Status"
+    },
+    "appointmentStatuses": {
+      "upcoming": "Kommende",
+      "completed": "Abgeschlossen",
+      "cancelled": "Abgesagt"
+    }
+  },
+  "adminPaymentsPage": {
+    "title": "Alle Zahlungen",
+    "description": "Verwalten Sie die Zahlungsstatus der Schüler",
+    "empty": "Noch keine Zahlungseinträge.",
+    "emptyDesc": "Besuchen Sie ein Schülerprofil, um einen Zahlungseintrag hinzuzufügen.",
+    "delete": "Löschen",
+    "save": "Speichern",
+    "confirmTitle": "Zahlung Löschen",
+    "confirmMessage": "Sind Sie sicher, dass Sie diesen Zahlungseintrag löschen möchten?",
+    "statuses": {
+      "pending": "Ausstehend",
+      "paid": "Bezahlt",
+      "failed": "Fehlgeschlagen",
+      "refunded": "Erstattet"
+    },
+    "successMessages": {
+      "statusUpdated": "Zahlungsstatus aktualisiert.",
+      "entryDeleted": "Zahlungseintrag gelöscht."
+    }
+  },
+  "overviewPage": {
+    "advisor": {
+      "notAssignedTitle": "Kein Berater Zugewiesen",
+      "notAssignedDesc": "Diese Seite bleibt leer, bis Ihnen ein Berater zugewiesen wird.",
+      "assignedDate": "Zuweisungsdatum",
+      "sendMessage": "Nachricht Senden"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+#!/usr/bin/env sh
+set -e
+
+echo "🧹 Linting..."
+npm run lint
+
+echo "🧠 Type-checking..."
+npm run typecheck
+
+echo "🧪 Running tests..."
+npm test
+
+echo "🏗️  Building..."
+npm run build
+
+remote_name="origin"
+current_branch=$(git symbolic-ref HEAD | sed -e 's,.*/\(.*\),\1,')
+
+echo "🔍 Checking if branch is up to date with master branch..."
+
+git fetch "$remote_name" master --quiet
+
+if [ "$current_branch" != "master" ]; then
+  behind_count=$(git rev-list --count HEAD.."$remote_name/master")
+
+  if [ "$behind_count" -gt 0 ]; then
+    echo ""
+    echo "🚫 Push rejected!"
+    echo "📍 Your branch '$current_branch' is $behind_count commit(s) behind 'master'."
+    echo ""
+    echo "👉 Please update your branch first:"
+    echo "   git fetch origin"
+    echo "   git merge origin/master"
+    echo "   # or"
+    echo "   git rebase origin/master"
+    echo ""
+    exit 1
+  fi
+fi
+
+echo "✅ Branch is up to date, proceeding with push..."
+
+exit 0

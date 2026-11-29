@@ -1,0 +1,1003 @@
+{
+  "metadata": {
+    "title": "{{siteName}} — Yurt Dışı Eğitim Danışmanlığı",
+    "description": "Yurt dışı eğitim danışmanlığı, vize desteği ve dil kurslarıyla geleceğini şekillendir.",
+    "impressum": {
+      "title": "Künye | {{siteName}}",
+      "description": null
+    },
+    "datenschutz": {
+      "title": "Gizlilik Politikası | {{siteName}}",
+      "description": "Açıklama"
+    },
+    "agb": {
+      "title": "Genel İşlem Koşulları | {{siteName}}",
+      "description": "Açıklama"
+    }
+  },
+  "errors": {
+    "runtime": {
+      "title": "Bir hata oluştu",
+      "description": "Üzgünüz, bir şeyler ters gitti. Sayfayı yeniden yüklemeyi deneyebilirsiniz.",
+      "retry": "Tekrar Dene"
+    },
+    "notFound": {
+      "title": "Sayfa bulunamadı",
+      "description": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",
+      "homeLink": "Ana Sayfaya Dön"
+    }
+  },
+  "footer": {
+    "languageSelectLabel": "Dil seçimi"
+  },
+  "impressum": {
+    "header": {
+      "badge": "Legal Notice",
+      "title": "Legal Notice",
+      "subtitle": "Information according to § 5 DDG"
+    },
+    "sections": [
+      {
+        "title": "Kuruma özel metin",
+        "content": "Bu sayfanın içeriği kurulum sırasında kurum tarafından sağlanır."
+      }
+    ]
+  },
+  "datenschutz": {
+    "header": {
+      "badge": "Datenschutz",
+      "title": "Datenschutzerklärung",
+      "subtitle": "Informationen zum Schutz Ihrer personenbezogenen Daten"
+    },
+    "sections": [
+      {
+        "title": "Kuruma özel metin",
+        "content": "Bu sayfanın içeriği kurulum sırasında kurum tarafından sağlanır."
+      }
+    ]
+  },
+  "agb": {
+    "header": {
+      "badge": "Nutzungsbedingungen",
+      "title": "Nutzungsbedingungen",
+      "subtitle": "Nutzungsbedingungen"
+    },
+    "sections": [
+      {
+        "title": "Kuruma özel metin",
+        "content": "Bu sayfanın içeriği kurulum sırasında kurum tarafından sağlanır."
+      }
+    ]
+  },
+  "auth": {
+    "login": {
+      "title": "Tekrar Hoş Geldiniz",
+      "subtitle": "Devam etmek için hesabınıza giriş yapın",
+      "emailLabel": "E-posta Adresi",
+      "emailPlaceholder": "E-posta adresinizi girin",
+      "passwordLabel": "Şifre",
+      "passwordPlaceholder": "Şifrenizi girin",
+      "rememberMe": "Beni hatırla",
+      "forgotPassword": "Şifremi Unuttum?",
+      "submitButton": "Giriş Yap",
+      "submittingButton": "Giriş yapılıyor...",
+      "noAccount": "Hesabınız yok mu?",
+      "registerLink": "Hesap Oluştur",
+      "successMessage": "Başarıyla giriş yapıldı! Yönlendiriliyorsunuz...",
+      "errorMessage": "Geçersiz e-posta veya şifre. Lütfen tekrar deneyin.",
+      "validation": {
+        "emailRequired": "Lütfen e-posta adresinizi girin",
+        "emailInvalid": "Lütfen geçerli bir e-posta adresi girin",
+        "passwordRequired": "Lütfen şifrenizi girin",
+        "passwordMin": "Şifre en az 6 karakter olmalıdır"
+      }
+    },
+    "register": {
+      "title": "Hesap Oluştur",
+      "subtitle": "Katılın ve yurt dışı eğitim yolculuğunuza başlayın",
+      "nameLabel": "Ad Soyad",
+      "namePlaceholder": "Adınızı ve soyadınızı girin",
+      "emailLabel": "E-posta Adresi",
+      "emailPlaceholder": "E-posta adresinizi girin",
+      "passwordLabel": "Şifre",
+      "passwordPlaceholder": "Bir şifre oluşturun",
+      "confirmPasswordLabel": "Şifreyi Onayla",
+      "confirmPasswordPlaceholder": "Şifrenizi tekrar girin",
+      "termsText": "Kullanım Koşulları ve Gizlilik Politikası'nı kabul ediyorum",
+      "submitButton": "Hesap Oluştur",
+      "submittingButton": "Hesap oluşturuluyor...",
+      "hasAccount": "Zaten hesabınız var mı?",
+      "loginLink": "Giriş Yap",
+      "successMessage": "Hesap başarıyla oluşturuldu! Yönlendiriliyorsunuz...",
+      "errorMessage": "Bir hata oluştu. Lütfen tekrar deneyin.",
+      "validation": {
+        "nameRequired": "Lütfen adınızı ve soyadınızı girin",
+        "nameMin": "Ad en az 2 karakter olmalıdır",
+        "emailRequired": "Lütfen e-posta adresinizi girin",
+        "emailInvalid": "Lütfen geçerli bir e-posta adresi girin",
+        "passwordRequired": "Lütfen bir şifre oluşturun",
+        "passwordMin": "Şifre en az 6 karakter olmalıdır",
+        "confirmPasswordRequired": "Lütfen şifrenizi onaylayın",
+        "passwordsDoNotMatch": "Şifreler eşleşmiyor",
+        "termsRequired": "Kullanım koşullarını kabul etmelisiniz"
+      }
+    },
+    "forgotPassword": {
+      "title": "Şifremi Unuttum",
+      "subtitle": "E-posta adresinizi girin, size sıfırlama bağlantısı gönderelim",
+      "emailLabel": "E-posta Adresi",
+      "emailPlaceholder": "E-posta adresinizi girin",
+      "submitButton": "Sıfırlama Bağlantısı Gönder",
+      "submittingButton": "Gönderiliyor...",
+      "successTitle": "E-postanızı Kontrol Edin",
+      "successText": "Bu e-posta ile kayıtlı bir hesap varsa, şifre sıfırlama bağlantısı gönderdik.",
+      "backToLogin": "Girişe Dön",
+      "errorMessage": "Bir hata oluştu. Lütfen tekrar deneyin.",
+      "validation": {
+        "emailRequired": "Lütfen e-posta adresinizi girin",
+        "emailInvalid": "Lütfen geçerli bir e-posta adresi girin"
+      }
+    },
+    "resetPassword": {
+      "title": "Yeni Şifre Belirleyin",
+      "subtitle": "Hesabınız için yeni bir şifre oluşturun",
+      "passwordLabel": "Yeni Şifre",
+      "passwordPlaceholder": "Yeni şifrenizi girin",
+      "confirmPasswordLabel": "Yeni Şifreyi Onayla",
+      "confirmPasswordPlaceholder": "Yeni şifrenizi tekrar girin",
+      "submitButton": "Şifreyi Sıfırla",
+      "submittingButton": "Sıfırlanıyor...",
+      "successTitle": "Şifre Sıfırlandı!",
+      "successText": "Şifreniz başarıyla sıfırlandı. Artık yeni şifrenizle giriş yapabilirsiniz.",
+      "backToLogin": "Giriş Yap",
+      "errorMessage": "Sıfırlama bağlantısı geçersiz veya süresi dolmuş.",
+      "validation": {
+        "passwordRequired": "Lütfen yeni bir şifre girin",
+        "passwordMin": "Şifre en az 6 karakter olmalıdır",
+        "confirmPasswordRequired": "Lütfen yeni şifrenizi onaylayın",
+        "passwordsDoNotMatch": "Şifreler eşleşmiyor"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Panel",
+    "welcome": "Hoş geldiniz",
+    "sidebar": {
+      "dashboard": "Gösterge Paneli",
+      "basvurularim": "Başvurularım",
+      "belgelerim": "Belgelerim",
+      "randevularim": "Randevularım",
+      "mesajlarim": "Mesajlarım",
+      "odemelerim": "Ödemelerim",
+      "kurslarim": "Kurslarım",
+      "profilim": "Profilim",
+      "adminDashboard": "Admin Paneli",
+      "adminStudents": "Öğrenciler",
+      "adminAdvisors": "Danışmanlar",
+      "adminAssignments": "Atamalar",
+      "switchToStudent": "Öğrenci Görünümü",
+      "switchToAdvisor": "Danışman Görünümü",
+      "switchToAdmin": "Admin Görünümü",
+      "advisorDashboard": "Danışman Paneli",
+      "advisorStudents": "Öğrencilerim",
+      "advisorAppointments": "Randevularım",
+      "advisorMessages": "Mesajlarım",
+      "adminPayments": "Ödemeler",
+      "adminCourses": "Kurslar",
+      "advisorCourses": "Kurslarım",
+      "logout": "Çıkış Yap",
+      "kassenbuch": "Kassenbuch"
+    },
+    "routes": {
+      "dashboard": "Gösterge Paneli",
+      "basvurularim": "Başvurularım",
+      "belgelerim": "Belgelerim",
+      "randevularim": "Randevularım",
+      "mesajlarim": "Mesajlarım",
+      "odemelerim": "Ödemelerim",
+      "kurslarim": "Kurslarım",
+      "profilim": "Profilim"
+    },
+    "quickTip": "Hızlı İpucu",
+    "quickTipText": "Profesyonel CV'nizi oluşturmak için Profil sayfasını ziyaret edin."
+  },
+  "profilePage": {
+    "title": "Profilim & CV Oluşturucu",
+    "description": "Kişisel bilgilerinizi güncelleyin ve profesyonel CV'nizi oluşturun.",
+    "tabs": {
+      "personal": "Kişisel Bilgiler",
+      "education": "Eğitim",
+      "experience": "Deneyim",
+      "languages": "Diller",
+      "skills": "Yetenekler",
+      "certificates": "Sertifikalar",
+      "references": "Referanslar",
+      "preview": "Önizleme"
+    },
+    "placeholders": {
+      "summary": "Kendinizi profesyonel olarak tanıtın...",
+      "linkedin": "Örn: https://www.linkedin.com/in/kullaniciadi",
+      "github": "Örn: https://github.com/kullaniciadi",
+      "school": "Örn: Boğaziçi Üniversitesi",
+      "department": "Örn: Bilgisayar Mühendisliği",
+      "gpa": "Örn: 3.45/4.00",
+      "company": "Örn: TechHub Yazılım",
+      "position": "Örn: Stajyer Yazılım Geliştirici",
+      "location": "Örn: İstanbul, Türkiye",
+      "responsibilities": "• Yaptığınız işleri madde madde yazın\n• Başarılarınızı belirtin",
+      "languageName": "Dil adı girin",
+      "certificateName": "Sertifika adı girin",
+      "scoreDate": "Puan veya tarih girin",
+      "skillName": "Yetenek adı girin",
+      "referenceName": "Ad ve soyad girin"
+    },
+    "options": {
+      "maritalStatusSingle": "Bekar",
+      "maritalStatusMarried": "Evli",
+      "degreeBachelors": "Lisans",
+      "degreeMasters": "Yüksek Lisans",
+      "degreePhd": "Doktora",
+      "degreeAssociates": "Ön Lisans",
+      "degreeHighSchool": "Lise",
+      "languageA1": "A1 - Başlangıç",
+      "languageA2": "A2 - Temel",
+      "languageB1": "B1 - Orta",
+      "languageB2": "B2 - Üst Orta",
+      "languageC1": "C1 - İleri",
+      "languageC2": "C2 - Ana Dil",
+      "selectGender": "Cinsiyet seçin",
+      "male": "Erkek",
+      "female": "Kadın",
+      "preferNotToSay": "Belirtmek istemiyorum",
+      "selectLanguage": "Dil seçin",
+      "turkish": "Türkçe",
+      "english": "İngilizce",
+      "german": "Almanca",
+      "yes": "Evet",
+      "no": "Hayır"
+    },
+    "buttons": {
+      "add": "Ekle",
+      "save": "Kaydet",
+      "change": "Değiştir",
+      "downloadPdf": "PDF İndir",
+      "saving": "Kaydediliyor..."
+    },
+    "biometricPhoto": {
+      "label": "Biyometrik Fotoğraf",
+      "noPhoto": "Fotoğraf Yok",
+      "instruction": "Biyometrik fotoğraf yükleyin",
+      "purpose": "Pasaport veya vize başvuruları için gerekli.",
+      "specs": "JPG veya PNG, maks. 5MB. Beyaz arka plan, yüz net görünmeli.",
+      "change": "Değiştir",
+      "sizeError": "Dosya boyutu 5MB'dan küçük olmalı."
+    },
+    "cv": {
+      "contact": "İletişim",
+      "personalInfo": "Kişisel Bilgiler",
+      "birth": "Doğum:",
+      "nationality": "Uyruk:",
+      "maritalStatus": "Medeni Durum:",
+      "languages": "Diller",
+      "skills": "Yetenekler",
+      "summary": "Profesyonel Özet",
+      "experience": "İş Deneyimi",
+      "education": "Eğitim",
+      "certificates": "Sertifikalar",
+      "ongoing": "Devam Ediyor"
+    },
+    "account": {
+      "heading": "Hesap Bilgileri",
+      "emailVerified": "E-posta Doğrulandı",
+      "status": "Hesap Durumu",
+      "memberSince": "Üyelik Tarihi",
+      "timezone": "Saat Dilimi",
+      "dataProcessing": "Veri İşleme Onayı",
+      "dataProcessingApproved": "Onaylandı"
+    },
+    "status": {
+      "active": "Aktif",
+      "inactive": "İnaktif",
+      "suspended": "Askıya Alındı"
+    },
+    "target": {
+      "heading": "Hedef Bilgileri",
+      "preferredStartDate": "Tercih Edilen Başlangıç",
+      "financeSource": "Finansman Kaynağı",
+      "budgetRange": "Bütçe Aralığı"
+    },
+    "targetProgram": {
+      "country": "Ülke",
+      "program": "Program",
+      "university": "Üniversite",
+      "degree": "Derece",
+      "intakeTerm": "Giriş Dönemi"
+    },
+    "visa": {
+      "heading": "Pasaport ve Vize",
+      "greenPassport": "Yeşil Pasaport",
+      "appliedBefore": "Daha Önce Vize Başvurusu Yaptım",
+      "currentlyInProcess": "Şu An Vize Sürecinde",
+      "history": "Vize Geçmişi",
+      "passportValidity": "Pasaport Geçerliliği",
+      "schengenEntry": "Schengen Girişi",
+      "lastSchengenEntryDate": "Son Schengen Giriş Tarihi",
+      "schengen90DaysUsed": "Schengen 90 Gün Kullanımı",
+      "previousAbroadExperience": "Önceki Yurt Dışı Deneyimi",
+      "visaRejectionReason": "Vize Reddi Nedeni"
+    },
+    "validation": {
+      "fieldRequired": "{field} zorunludur.",
+      "invalidValue": "{field} geçerli bir seçenek olmalı.",
+      "invalidUrl": "{field} link olarak girilmelidir.",
+      "saveFailed": "Kaydetme başarısız oldu.",
+      "entryNumber": "Kayıt #{number}",
+      "selectOption": "Seçiniz",
+      "saveSuccess": "Bilgileriniz başarıyla kaydedildi!",
+      "pdfError": "PDF oluşturulurken bir hata oluştu: ",
+      "pdfUnknownError": "Bilinmeyen hata",
+      "photoSizeError": "Dosya boyutu 5MB'dan küçük olmalı."
+    },
+    "sections": {
+      "personal": "Kişisel Bilgiler",
+      "visa": "Vize ve Hedef Bilgileri",
+      "targetPrograms": "Hedef Programlar",
+      "personalInfo": "Kişisel Bilgiler",
+      "education": "Eğitim Bilgileri",
+      "experience": "İş Deneyimi",
+      "languages": "Dil Yeterlilikleri",
+      "skills": "Yetenekler",
+      "certificates": "Sertifikalar",
+      "references": "Referanslar"
+    },
+    "fields": {
+      "firstName": "Ad",
+      "lastName": "Soyad",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "address": "Adres",
+      "birthDate": "Doğum Tarihi",
+      "birthPlace": "Doğum Yeri",
+      "nationality": "Uyruk",
+      "maritalStatus": "Medeni Durum",
+      "driversLicense": "Ehliyet",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "professionalSummary": "Profesyonel Özet",
+      "school": "Okul / Üniversite",
+      "department": "Bölüm",
+      "degree": "Derece",
+      "gpa": "Not Ortalaması (GPA)",
+      "startDate": "Başlangıç Tarihi",
+      "endDate": "Bitiş Tarihi",
+      "description": "Açıklama",
+      "company": "Şirket Adı",
+      "position": "Pozisyon",
+      "location": "Konum",
+      "ongoing": "Devam Ediyor",
+      "responsibilities": "Sorumluluklar ve Başarılar",
+      "languageName": "Dil Adı",
+      "level": "Seviye",
+      "certificateName": "Sertifika",
+      "issuingOrganization": "Veren Kurum",
+      "scoreDate": "Puan / Tarih",
+      "skillName": "Yetenek Adı",
+      "referenceName": "Ad Soyad",
+      "title": "Unvan",
+      "organization": "Kurum / Şirket",
+      "gender": "Cinsiyet",
+      "preferredLanguage": "Tercih Edilen Dil",
+      "date": "Tarih",
+      "url": "Link",
+      "targetEducationLevel": "Hedef Eğitim Seviyesi",
+      "currentEducationLevel": "Eğitim Seviyesi",
+      "countryOfResidence": "İkamet Ülkesi",
+      "cityOfResidence": "İkamet Şehri",
+      "passportNumber": "Pasaport No",
+      "portfolio": "Portfolyo",
+      "current": "Devam Ediyor"
+    }
+  },
+  "onboarding": {
+    "title": "Ön Görüşme Formu",
+    "subtitle": "Başvuru sürecinizi başlatmak için aşağıdaki formu doldurun.",
+    "submitting": "Gönderiliyor...",
+    "submit": "Gönder",
+    "success": {
+      "title": "Başarıyla Gönderildi!",
+      "description": "Formunuz alındı. Danışmanımız en kısa sürede sizinle iletişime geçecektir."
+    },
+    "errors": {
+      "requiredFields": "Lütfen zorunlu alanları doldurun.",
+      "consentRequired": "Veri işlenmesi onayı gereklidir.",
+      "submitFailed": "Gönderim başarısız oldu. Lütfen tekrar deneyin."
+    },
+    "steps": {
+      "personal": "Kişisel Bilgiler",
+      "education": "Eğitim",
+      "language": "Dil",
+      "passport": "Pasaport",
+      "target": "Hedef",
+      "financeVisa": "Finans & Vize",
+      "additional": "Ek Bilgi",
+      "review": "İnceleme"
+    },
+    "fields": {
+      "firstName": "Ad",
+      "lastName": "Soyad",
+      "birthDate": "Doğum Tarihi",
+      "nationality": "Uyruk",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "country": "Ülke",
+      "city": "Şehir",
+      "educationStatus": "Eğitim Durumu",
+      "school": "Okul",
+      "department": "Bölüm",
+      "graduationYear": "Mezuniyet Yılı",
+      "gpa": "Not Ortalaması",
+      "englishLevel": "İngilizce Seviyesi",
+      "germanLevel": "Almanca Seviyesi",
+      "certificates": "Sertifikalar",
+      "certificatesPlaceholder": "Sertifikanız varsa buraya yazın",
+      "hasGreenPassport": "Yeşil Pasaportunuz var mı?",
+      "passportValidity": "Pasaport Geçerlilik Tarihi",
+      "schengenEntry": "Schengen Bölgesine Giriş",
+      "schengen90DaysUsed": "Schengen 90 Gün Kullanıldı mı?",
+      "targetCountry": "Hedef Ülke",
+      "targetEducationType": "Hedef Eğitim Türü",
+      "targetStartDate": "Hedef Başlangıç Tarihi",
+      "targetField": "Hedef Alan",
+      "previousAbroadExperience": "Daha Önce Yurtdışı Deneyimi",
+      "fundingSource": "Finans Kaynağı",
+      "monthlyBudget": "Aylık Bütçe",
+      "previousVisaApplication": "Daha Önceki Vize Başvurusu",
+      "visaRejectionReason": "Vize Reddi Nedeni",
+      "currentVisaProcess": "Mevcut Vize Süreci",
+      "expectations": "Beklentiler",
+      "notes": "Notlar",
+      "consentText": "Kişisel verilerimin işlenmesine onay veriyorum."
+    },
+    "educationOptions": {
+      "lise_ogrencisi": "Lise Öğrencisi",
+      "lise_mezunu": "Lise Mezunu",
+      "universite_ogrencisi": "Üniversite Öğrencisi",
+      "universite_mezunu": "Üniversite Mezunu",
+      "yuksek_lisans": "Yüksek Lisans"
+    },
+    "targetEducationOptions": {
+      "dil_egitimi": "Dil Eğitimi",
+      "lisans": "Lisans",
+      "yuksek_lisans": "Yüksek Lisans",
+      "kolej_foundation": "Kolej / Foundation",
+      "berufskolleg_ausbildung": "Berufskolleg / Ausbildung",
+      "sommer_winter_school": "Yaz / Kış Okulu",
+      "almanca_kursu_a1_a2": "Almanca Kursu A1-A2",
+      "almanca_kursu_b1_b2": "Almanca Kursu B1-B2"
+    },
+    "fundingOptions": {
+      "aile_destegi": "Aile Desteği",
+      "kredi": "Kredi",
+      "burs": "Burs",
+      "sponsorluk": "Sponsorluk"
+    }
+  },
+  "kassenbuch": {
+    "title": "Kassenbuch",
+    "description": "Gelir ve giderlerinizi kaydedin, düzenleyin ve PDF raporları oluşturun.",
+    "addEntry": "Yeni Kayıt Ekle",
+    "income": "Gelir",
+    "expense": "Gider",
+    "amount": "Tutar",
+    "date": "Tarih",
+    "file": "Dosya",
+    "downloadReport": "Rapor İndir",
+    "totalIncome": "Toplam Gelir",
+    "totalExpense": "Toplam Gider",
+    "balance": "Bakiye",
+    "newEntry": "Yeni Kayıt",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "monthly": "Aylık",
+    "yearly": "Yıllık",
+    "allYear": "Tüm Yıl",
+    "noEntries": "Henüz kayıt yok",
+    "noEntriesDesc": "İlk gelir veya gider kaydınızı ekleyerek başlayın.",
+    "titleField": "Başlık",
+    "descriptionField": "Açıklama",
+    "currency": "Para Birimi",
+    "delete": "Sil",
+    "invoiceFile": "Fatura Dosyası",
+    "edit": "Düzenle",
+    "period": "Dönem",
+    "allPeriod": "Tüm Dönem",
+    "modalTitle": "Yeni Kassenbuch Kaydı",
+    "type": "Tür",
+    "typePlaceholder": "Tür seçin",
+    "titlePlaceholder": "Başlık girin",
+    "descriptionPlaceholder": "Açıklama girin (isteğe bağlı)",
+    "amountPlaceholder": "0.00",
+    "datePlaceholder": "Tarih seçin",
+    "fileAccept": "PDF veya resim dosyası yükleyin"
+  },
+  "general": {
+    "common": {
+      "yes": "Evet",
+      "no": "Hayır",
+      "back": "Geri",
+      "next": "İleri"
+    }
+  },
+  "applications": {
+    "title": "Başvurular",
+    "subtitle": "Tüm öğrenci başvurularını görüntüleyin ve yönetin",
+    "new": "Yeni Başvuru",
+    "empty": "Henüz başvuru bulunmuyor",
+    "search": "Başvuru veya öğrenci ara...",
+    "date": "Tarih",
+    "lastUpdate": "Son Güncelleme",
+    "edit": "Düzenle",
+    "upcomingInterview": "Yaklaşan Mülakat",
+    "filters": {
+      "all": "Tümü",
+      "pending": "Bekleyen",
+      "approved": "Kabul Edildi",
+      "rejected": "Reddedildi",
+      "interview": "Mülakat Aşaması"
+    },
+    "statuses": {
+      "pending": "Bekleyen",
+      "approved": "Kabul Edildi",
+      "rejected": "Reddedildi",
+      "interview": "Mülakat Aşaması"
+    }
+  },
+  "applicationPage": {
+    "title": "Başvurularım",
+    "description": "Üniversite başvurularınızı takip edin ve yönetin.",
+    "filters": {
+      "all": "Tümü",
+      "approved": "Kabul Aldım",
+      "interview": "Mülakat Aşaması",
+      "pending": "Değerlendirmede",
+      "rejected": "Reddedildi"
+    },
+    "statuses": {
+      "approved": "Kabul Aldım",
+      "interview": "Mülakat Aşaması",
+      "pending": "Değerlendirmede",
+      "rejected": "Reddedildi"
+    },
+    "card": {
+      "applicationDate": "Başvuru: {date}",
+      "process": "Başvuru Süreci",
+      "completed": "%{progress} Tamamlandı",
+      "details": "Detaylar",
+      "upcomingInterview": "Yaklaşan Mülakat"
+    },
+    "empty": {
+      "noApplications": "Bu kategoride başvuru bulunmuyor."
+    }
+  },
+  "documentPage": {
+    "title": "Belgelerim",
+    "description": "Tüm belgelerinizi buradan yönetin ve yükleyin.",
+    "categories": {
+      "all": "Tümü",
+      "identity": "Kimlik & Pasaport",
+      "academic": "Akademik Belgeler",
+      "language": "Dil Sertifikaları",
+      "other": "Diğer Belgeler"
+    },
+    "progressTitle": "Belge Durumu",
+    "emptyList": "Henüz belge yüklenmedi.",
+    "emptyDesc": "Belgelerinizi buraya yükleyebilirsiniz.",
+    "assignTitle": "Belge Ata",
+    "assignButton": "Belge ata",
+    "assignNotePlaceholder": "Not ekle...",
+    "cancel": "İptal",
+    "selectedCount": "belge seçildi",
+    "noSearchResults": "Sonuç bulunamadı.",
+    "allAssigned": "Tüm belgeler atandı.",
+    "searchPlaceholder": "Belge ara...",
+    "groups": {
+      "general": "Genel",
+      "bachelor": "Lisans",
+      "master": "Yüksek Lisans",
+      "phd": "Doktora",
+      "ausbildung": "Ausbildung",
+      "studienkolleg": "Studienkolleg",
+      "language_course": "Dil Kursu",
+      "sec81a": "§81a"
+    },
+    "subgroups": {},
+    "templates": {},
+    "statuses": {
+      "approved": "Onaylandı",
+      "reviewing": "İnceleniyor",
+      "notUploaded": "Yüklenmedi"
+    },
+    "actions": {
+      "view": "Görüntüle",
+      "download": "İndir",
+      "upload": "Yükle"
+    },
+    "upload": {
+      "loading": "Yükleniyor...",
+      "uploadDate": "Yüklenme: ",
+      "notYetUploaded": "Henüz yüklenmedi",
+      "uploadFailed": "Dosya yüklenirken bir hata oluştu."
+    },
+    "progressCompleted": "Tamamlandı",
+    "progressSuffix": " tamamlandı"
+  },
+  "appointmentPage": {
+    "title": "Randevularım",
+    "description": "Danışmanlarınızla randevularınızı takip edin.",
+    "filters": {
+      "all": "Tümü",
+      "upcoming": "Yaklaşan",
+      "past": "Geçmiş",
+      "cancelled": "İptal Edilen"
+    },
+    "types": {
+      "consultation": "Danışmanlık",
+      "visa": "Vize",
+      "languageCourse": "Dil Kursu",
+      "application": "Başvuru"
+    },
+    "locations": {
+      "faceToFace": "Yüz Yüze",
+      "phone": "Telefon"
+    },
+    "empty": {
+      "upcoming": "Yaklaşan randevunuz bulunmuyor.",
+      "past": "Geçmiş randevu bulunmuyor.",
+      "cancelled": "İptal edilen randevu bulunmuyor."
+    },
+    "actions": {
+      "joinMeeting": "Toplantıya Katıl",
+      "timeExpired": "Zamanı geçti",
+      "linkActiveBefore": "Link, toplantı saatinden 5 dakika önce aktif olacaktır"
+    },
+    "note": "Not:"
+  },
+  "paymentPage": {
+    "title": "Ödemelerim",
+    "description": "Tüm ödeme işlemlerinizi buradan takip edin.",
+    "filters": {
+      "all": "Tümü",
+      "paid": "Ödendi",
+      "pending": "Beklemede",
+      "failed": "Başarısız",
+      "refunded": "İade"
+    },
+    "statuses": {
+      "paid": "Ödendi",
+      "pending": "Beklemede",
+      "failed": "Başarısız",
+      "refunded": "İade"
+    },
+    "card": {
+      "invoice": "Fatura",
+      "amount": "Tutar",
+      "date": "Tarih",
+      "totalPaid": "Toplam Ödenen",
+      "pendingAmount": "Bekleyen Tutar"
+    },
+    "empty": "Henüz ödeme bulunmuyor.",
+    "modal": {
+      "title": "Banka Havalesi",
+      "amountLabel": "Ödenecek Tutar",
+      "instruction": "Banka açıklamasına bu kodu yazın",
+      "copyCode": "Kodu kopyala",
+      "bankInfo": "Banka Hesap Bilgileri",
+      "bank": "Banka",
+      "accountHolder": "Hesap Sahibi",
+      "iban": "IBAN",
+      "copyIban": "IBAN'ı kopyala",
+      "bic": "BIC",
+      "warning": "Önemli: Havale yaparken Açıklama kısmına yukarıdaki ödeme kodunu yazmayı unutmayın. Kod olmadan yapılan ödemeler işlenemeyebilir.",
+      "close": "Kapat"
+    }
+  },
+  "coursePage": {
+    "title": "Kurslarım",
+    "description": "Aldığınız kursları ve ilerlemenizi görüntüleyin.",
+    "statuses": {
+      "active": "Aktif",
+      "completed": "Tamamlandı",
+      "pending": "Beklemede"
+    },
+    "card": {
+      "progress": "İlerleme",
+      "completed": "Tamamlandı",
+      "schedule": "Program",
+      "instructor": "Eğitmen",
+      "certificate": "Sertifika",
+      "active": "Aktif",
+      "completedCount": "Tamamlandı"
+    },
+    "empty": "Henüz kursunuz bulunmuyor."
+  },
+  "adminOverviewPage": {
+    "title": "Admin Paneli",
+    "greeting": "Merhaba",
+    "totalStudents": "Toplam Öğrenci",
+    "totalAdvisors": "Toplam Danışman",
+    "unassignedStudents": "Atanmamış Öğrenci",
+    "pendingApplications": "Bekleyen Başvuru",
+    "upcomingAppointments": "Yaklaşan Randevu",
+    "monthlyEarnings": "Aylık Kazanç",
+    "paid": "Ödendi",
+    "pending": "Beklemede"
+  },
+  "advisorOverviewPage": {
+    "greeting": "Hoş geldin,",
+    "recentStudents": "Son Öğrenciler",
+    "viewAll": "Tümünü Gör",
+    "totalStudents": "Toplam Öğrenci",
+    "pendingApplications": "Bekleyen Başvuru",
+    "upcomingAppointments": "Yaklaşan Randevu",
+    "unreadMessages": "Okunmamış Mesaj",
+    "subtitle": "Bugünün özeti ve öğrencilerinin son durumu",
+    "statStudents": "Öğrenci",
+    "statAppointments": "Yaklaşan Randevu",
+    "statApplications": "Bekleyen Başvuru",
+    "statMessages": "Mesaj",
+    "noAppointments": "Yaklaşan randevu yok",
+    "noApplications": "Henüz başvuru yok",
+    "appointmentTypes": {
+      "consultation": "Danışmanlık",
+      "visa": "Vize",
+      "language": "Dil",
+      "application": "Başvuru"
+    },
+    "statusLabels": {
+      "upcoming": "Yaklaşan",
+      "completed": "Tamamlandı",
+      "cancelled": "İptal"
+    },
+    "applicationStatusLabels": {
+      "accepted": "Kabul",
+      "interview": "Mülakat",
+      "reviewing": "İnceleniyor",
+      "rejected": "Red"
+    }
+  },
+  "advisorStudentsPage": {
+    "title": "Öğrencilerim",
+    "description": "Atanmış öğrencilerinizi görüntüleyin ve yönetin.",
+    "searchPlaceholder": "Öğrenci ara...",
+    "filterAll": "Tümü",
+    "noStudents": "Henüz atanmış öğrenci bulunmuyor.",
+    "country": "Ülke",
+    "educationType": "Eğitim Türü",
+    "status": "Durum"
+  },
+  "advisorAppointmentsPage": {
+    "title": "Randevularım",
+    "description": "Öğrencilerinizle randevularınızı yönetin.",
+    "filterAll": "Tümü",
+    "noAppointments": "Henüz randevunuz bulunmuyor.",
+    "withStudent": "Öğrenci ile"
+  },
+  "adminAdvisorsPage": {
+    "title": "Danışmanlar",
+    "description": "Tüm danışmanlarınızı görüntüleyin ve yönetin.",
+    "confirmUnassignTitle": "Atamayı Kaldır",
+    "confirmUnassignMessage": "Bu danışmanın tüm atamalarını kaldırmak istediğinize emin misiniz?",
+    "createAdvisor": {
+      "title": "Yeni Danışman Oluştur",
+      "description": "Yeni bir danışman hesabı oluşturun.",
+      "firstName": "Ad",
+      "firstNamePlaceholder": "Ad girin",
+      "lastName": "Soyad",
+      "lastNamePlaceholder": "Soyad girin",
+      "email": "E-posta",
+      "emailPlaceholder": "E-posta girin",
+      "password": "Şifre",
+      "passwordPlaceholder": "Şifre girin",
+      "titlePlaceholder": "Unvan girin",
+      "phone": "Telefon",
+      "phonePlaceholder": "Telefon girin",
+      "specialties": "Uzmanlık Alanları",
+      "specialtiesPlaceholder": "Uzmanlık alanlarını girin",
+      "bio": "Biyografi",
+      "bioPlaceholder": "Kendinizi tanıtın...",
+      "cancel": "İptal",
+      "submitting": "Oluşturuluyor...",
+      "submit": "Oluştur"
+    },
+    "empty": "Henüz danışman bulunmuyor.",
+    "studentCount": "öğrenci",
+    "defaultTitle": "Danışman",
+    "activated": "Aktif edildi",
+    "deactivated": "Pasif edildi",
+    "deactivate": "Pasif Et"
+  },
+  "adminStudentsPage": {
+    "deleted": "Öğrenci silindi.",
+    "updated": "Öğrenci güncellendi.",
+    "title": "Öğrenciler",
+    "description": "Tüm öğrencilerinizi görüntüleyin ve yönetin.",
+    "searchPlaceholder": "Öğrenci ara...",
+    "table": {
+      "name": "Ad Soyad",
+      "email": "E-posta",
+      "target": "Hedef",
+      "advisor": "Danışman",
+      "actions": "İşlemler"
+    },
+    "save": "Kaydet",
+    "delete": "Sil",
+    "confirmAssignTitle": "Danışman Ata",
+    "confirmUnassignTitle": "Atamayı Kaldır",
+    "confirmDeleteTitle": "Öğrenciyi Sil",
+    "confirmAssignMessage": "Bu öğrenciyi seçili danışmana atamak istediğinize emin misiniz?",
+    "confirmUnassignMessage": "Bu öğrencinin danışman atamasını kaldırmak istediğinize emin misiniz?",
+    "confirmDeleteMessage": "Bu öğrenciyi silmek istediğinize emin misiniz? Bu işlem geri alınamaz.",
+    "empty": "Henüz öğrenci bulunmuyor.",
+    "unassigned": "Atanmamış",
+    "removeAssignment": "Atamayı Kaldır"
+  },
+  "advisorStudentDetailPage": {
+    "notFound": "Öğrenci bulunamadı.",
+    "empty": {
+      "applications": "Henüz başvuru bulunmuyor.",
+      "documents": "Henüz belge bulunmuyor.",
+      "appointments": "Henüz randevu bulunmuyor.",
+      "payments": "Henüz ödeme bulunmuyor.",
+      "notes": "Henüz not bulunmuyor."
+    },
+    "upcomingInterview": "Yaklaşan Mülakat",
+    "tabs": {
+      "general": "Genel",
+      "applications": "Başvurular",
+      "documents": "Belgeler",
+      "appointments": "Randevular",
+      "payments": "Ödemeler",
+      "notes": "Notlar"
+    },
+    "documentName": "Belge",
+    "documentCategory": "Kategori",
+    "documentDate": "Tarih",
+    "documentStatus": "Durum",
+    "paymentDescription": "Açıklama",
+    "paymentAmount": "Tutar",
+    "paymentDate": "Tarih",
+    "paymentStatus": "Durum",
+    "sections": {
+      "personalInfo": "Kişisel Bilgiler",
+      "education": "Eğitim",
+      "language": "Dil",
+      "target": "Hedef",
+      "financeVisa": "Finans & Vize"
+    },
+    "fields": {
+      "name": "Ad Soyad",
+      "email": "E-posta",
+      "phone": "Telefon",
+      "birthDate": "Doğum Tarihi",
+      "nationality": "Uyruk",
+      "location": "Konum",
+      "educationStatus": "Eğitim Durumu",
+      "school": "Okul",
+      "department": "Bölüm",
+      "graduationYear": "Mezuniyet Yılı",
+      "gpa": "Not Ortalaması",
+      "englishLevel": "İngilizce Seviyesi",
+      "germanLevel": "Almanca Seviyesi",
+      "certificates": "Sertifikalar",
+      "targetCountry": "Hedef Ülke",
+      "targetEducationType": "Hedef Eğitim Türü",
+      "targetField": "Hedef Alan",
+      "targetStartDate": "Hedef Başlangıç Tarihi",
+      "fundingSource": "Finans Kaynağı",
+      "monthlyBudget": "Aylık Bütçe",
+      "hasGreenPassport": "Yeşil Pasaport",
+      "passportValidity": "Pasaport Geçerliliği",
+      "schengenEntry": "Schengen Girişi",
+      "previousVisaApp": "Önceki Vize Başvurusu",
+      "visaRejection": "Vize Reddi",
+      "expectations": "Beklentiler"
+    },
+    "statusLabels": {
+      "accepted": "Kabul",
+      "interview": "Mülakat",
+      "reviewing": "İnceleniyor",
+      "rejected": "Red"
+    },
+    "docStatusLabels": {
+      "approved": "Onaylandı",
+      "pending": "Bekliyor",
+      "missing": "Eksik"
+    },
+    "translationStatus": {
+      "completed": "Tamamlandı",
+      "inProgress": "Devam Ediyor",
+      "pending": "Bekliyor"
+    },
+    "actions": {
+      "newApplication": "Yeni Başvuru",
+      "edit": "Düzenle",
+      "assignDocument": "Belge Ata",
+      "confirm": "Onayla",
+      "wait": "Bekle",
+      "missing": "Eksik",
+      "remove": "Kaldır",
+      "startTranslation": "Tercüme Başlat",
+      "start": "Başla",
+      "complete": "Tamamla",
+      "createAppointment": "Termin Oluştur",
+      "cancel": "İptal",
+      "addPayment": "Yeni Ödeme",
+      "addNote": "Not Ekle",
+      "save": "Kaydet"
+    },
+    "notes": {
+      "addNote": "Not Ekle",
+      "placeholder": "Notunuzu yazın...",
+      "privateNote": "Özel Not (sadece danışman görür)",
+      "privateNoteDesc": "Bu not sadece sizin tarafınızdan görülebilir.",
+      "private": "Özel Not",
+      "public": "Öğrenciye Açık"
+    },
+    "paymentCategories": {
+      "consultation": "Danışmanlık",
+      "application": "Başvuru",
+      "course": "Kurs",
+      "visa": "Vize"
+    },
+    "paymentStatuses": {
+      "paid": "Ödendi",
+      "pending": "Bekliyor",
+      "failed": "Başarısız",
+      "refunded": "İade"
+    },
+    "booleans": {
+      "yes": "Evet",
+      "no": "Hayır"
+    },
+    "tableHeaders": {
+      "note": "Not",
+      "action": "İşlem",
+      "document": "Belge",
+      "language": "Dil",
+      "status": "Durum"
+    },
+    "appointmentStatuses": {
+      "upcoming": "Yaklaşan",
+      "completed": "Tamamlandı",
+      "cancelled": "İptal"
+    }
+  },
+  "adminPaymentsPage": {
+    "title": "Tüm Ödemeler",
+    "description": "Öğrencilerin ödeme durumlarını düzenleyin",
+    "empty": "Henüz ödeme kaydı yok.",
+    "emptyDesc": "Ödeme kaydı eklemek için bir öğrencinin profilini ziyaret edin.",
+    "delete": "Sil",
+    "save": "Kaydet",
+    "confirmTitle": "Ödemeyi Sil",
+    "confirmMessage": "Bu ödeme kaydını silmek istediğinize emin misiniz?",
+    "statuses": {
+      "pending": "Bekliyor",
+      "paid": "Ödendi",
+      "failed": "Başarısız",
+      "refunded": "İade"
+    },
+    "successMessages": {
+      "statusUpdated": "Ödeme durumu güncellendi.",
+      "entryDeleted": "Ödeme kaydı silindi."
+    }
+  },
+  "overviewPage": {
+    "advisor": {
+      "notAssignedTitle": "Danışman Atanmamış",
+      "notAssignedDesc": "Size bir danışman atanana kadar bu sayfa boş kalacaktır.",
+      "assignedDate": "Atanma Tarihi",
+      "sendMessage": "Mesaj Gönder"
+    }
+  }
+}

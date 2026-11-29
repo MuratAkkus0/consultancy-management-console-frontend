@@ -1,0 +1,1003 @@
+{
+  "metadata": {
+    "title": "{{siteName}} — Study Abroad Consultancy",
+    "description": "Shape your future with study abroad consultancy, visa support, and language courses.",
+    "impressum": {
+      "title": "Legal Notice | {{siteName}}",
+      "description": "Impressum content"
+    },
+    "datenschutz": {
+      "title": "Privacy Policy | {{siteName}}",
+      "description": "Information about privacy at {{siteName}}."
+    },
+    "agb": {
+      "title": "Terms and Conditions | {{siteName}}",
+      "description": "Terms and conditions for {{siteName}} services."
+    }
+  },
+  "errors": {
+    "runtime": {
+      "title": "Something went wrong",
+      "description": "Sorry, an unexpected error occurred. You can try reloading the page.",
+      "retry": "Try Again"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you're looking for may have moved or been removed.",
+      "homeLink": "Back to Home"
+    }
+  },
+  "footer": {
+    "languageSelectLabel": "Language selection"
+  },
+  "impressum": {
+    "header": {
+      "badge": "Impressum",
+      "title": "Impressum",
+      "subtitle": "Angaben gemäß § 5 DDG"
+    },
+    "sections": [
+      {
+        "title": "Organisation-specific text",
+        "content": "The content of this page is supplied by the organisation during setup."
+      }
+    ]
+  },
+  "datenschutz": {
+    "header": {
+      "badge": "Datenschutz",
+      "title": "Datenschutzerklärung",
+      "subtitle": "Informationen zum Schutz Ihrer personenbezogenen Daten"
+    },
+    "sections": [
+      {
+        "title": "Organisation-specific text",
+        "content": "The content of this page is supplied by the organisation during setup."
+      }
+    ]
+  },
+  "agb": {
+    "header": {
+      "badge": "Nutzungsbedingungen",
+      "title": "Nutzungsbedingungen",
+      "subtitle": "Nutzungsbedingungen"
+    },
+    "sections": [
+      {
+        "title": "Organisation-specific text",
+        "content": "The content of this page is supplied by the organisation during setup."
+      }
+    ]
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Sign in to your account to continue",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "Enter your email address",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot Password?",
+      "submitButton": "Sign In",
+      "submittingButton": "Signing In...",
+      "noAccount": "Don't have an account?",
+      "registerLink": "Create Account",
+      "successMessage": "Successfully signed in! Redirecting...",
+      "errorMessage": "Invalid email or password. Please try again.",
+      "validation": {
+        "emailRequired": "Please enter your email address",
+        "emailInvalid": "Please enter a valid email address",
+        "passwordRequired": "Please enter your password",
+        "passwordMin": "Password must be at least 6 characters"
+      }
+    },
+    "register": {
+      "title": "Create an Account",
+      "subtitle": "Join us and start your study abroad journey",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "Enter your full name",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "Enter your email address",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Create a password",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter your password",
+      "termsText": "I agree to the Terms of Service and Privacy Policy",
+      "submitButton": "Create Account",
+      "submittingButton": "Creating Account...",
+      "hasAccount": "Already have an account?",
+      "loginLink": "Sign In",
+      "successMessage": "Account created successfully! Redirecting...",
+      "errorMessage": "An error occurred. Please try again.",
+      "validation": {
+        "nameRequired": "Please enter your full name",
+        "nameMin": "Name must be at least 2 characters",
+        "emailRequired": "Please enter your email address",
+        "emailInvalid": "Please enter a valid email address",
+        "passwordRequired": "Please create a password",
+        "passwordMin": "Password must be at least 6 characters",
+        "confirmPasswordRequired": "Please confirm your password",
+        "passwordsDoNotMatch": "Passwords do not match",
+        "termsRequired": "You must agree to the terms"
+      }
+    },
+    "forgotPassword": {
+      "title": "Forgot Password",
+      "subtitle": "Enter your email and we'll send you a reset link",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "Enter your email address",
+      "submitButton": "Send Reset Link",
+      "submittingButton": "Sending...",
+      "successTitle": "Check Your Email",
+      "successText": "If an account exists with that email, we've sent a password reset link.",
+      "backToLogin": "Back to Login",
+      "errorMessage": "An error occurred. Please try again.",
+      "validation": {
+        "emailRequired": "Please enter your email address",
+        "emailInvalid": "Please enter a valid email address"
+      }
+    },
+    "resetPassword": {
+      "title": "Set New Password",
+      "subtitle": "Create a new password for your account",
+      "passwordLabel": "New Password",
+      "passwordPlaceholder": "Enter new password",
+      "confirmPasswordLabel": "Confirm New Password",
+      "confirmPasswordPlaceholder": "Re-enter new password",
+      "submitButton": "Reset Password",
+      "submittingButton": "Resetting...",
+      "successTitle": "Password Reset!",
+      "successText": "Your password has been successfully reset. You can now sign in with your new password.",
+      "backToLogin": "Sign In",
+      "errorMessage": "The reset link is invalid or has expired.",
+      "validation": {
+        "passwordRequired": "Please enter a new password",
+        "passwordMin": "Password must be at least 6 characters",
+        "confirmPasswordRequired": "Please confirm your new password",
+        "passwordsDoNotMatch": "Passwords do not match"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome",
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "basvurularim": "Applications",
+      "belgelerim": "Documents",
+      "randevularim": "Appointments",
+      "mesajlarim": "Messages",
+      "odemelerim": "Payments",
+      "kurslarim": "Courses",
+      "profilim": "My Profile",
+      "adminDashboard": "Admin Dashboard",
+      "adminStudents": "Students",
+      "adminAdvisors": "Advisors",
+      "adminAssignments": "Assignments",
+      "switchToStudent": "Student View",
+      "switchToAdvisor": "Advisor View",
+      "switchToAdmin": "Admin View",
+      "advisorDashboard": "Advisor Dashboard",
+      "advisorStudents": "My Students",
+      "advisorAppointments": "My Appointments",
+      "advisorMessages": "My Messages",
+      "adminPayments": "Payments",
+      "adminCourses": "Courses",
+      "advisorCourses": "My Courses",
+      "logout": "Log Out",
+      "kassenbuch": "Kassenbuch"
+    },
+    "routes": {
+      "dashboard": "Dashboard",
+      "basvurularim": "Applications",
+      "belgelerim": "Documents",
+      "randevularim": "Appointments",
+      "mesajlarim": "Messages",
+      "odemelerim": "Payments",
+      "kurslarim": "Courses",
+      "profilim": "My Profile"
+    },
+    "quickTip": "Quick Tip",
+    "quickTipText": "Visit the Profile page to create your professional CV."
+  },
+  "profilePage": {
+    "title": "My Profile & CV Builder",
+    "description": "Update your personal information and create your professional CV.",
+    "tabs": {
+      "personal": "Personal Info",
+      "education": "Education",
+      "experience": "Experience",
+      "languages": "Languages",
+      "skills": "Skills",
+      "certificates": "Certificates",
+      "references": "References",
+      "preview": "Preview"
+    },
+    "placeholders": {
+      "summary": "Introduce yourself professionally...",
+      "linkedin": "e.g., https://www.linkedin.com/in/username",
+      "github": "e.g., https://github.com/username",
+      "school": "e.g., Boğaziçi University",
+      "department": "e.g., Computer Engineering",
+      "gpa": "e.g., 3.45/4.00",
+      "company": "e.g., TechHub Software",
+      "position": "e.g., Software Developer Intern",
+      "location": "e.g., Istanbul, Turkey",
+      "responsibilities": "• List your duties bullet by bullet\n• Mention your achievements",
+      "languageName": "Enter language name",
+      "certificateName": "Enter certificate name",
+      "scoreDate": "Enter score or date",
+      "skillName": "Enter skill name",
+      "referenceName": "Enter full name"
+    },
+    "options": {
+      "maritalStatusSingle": "Single",
+      "maritalStatusMarried": "Married",
+      "degreeBachelors": "Bachelor's",
+      "degreeMasters": "Master's",
+      "degreePhd": "PhD",
+      "degreeAssociates": "Associate's",
+      "degreeHighSchool": "High School",
+      "languageA1": "A1 - Beginner",
+      "languageA2": "A2 - Elementary",
+      "languageB1": "B1 - Intermediate",
+      "languageB2": "B2 - Upper Intermediate",
+      "languageC1": "C1 - Advanced",
+      "languageC2": "C2 - Proficient",
+      "selectGender": "Select gender",
+      "male": "Male",
+      "female": "Female",
+      "preferNotToSay": "Prefer not to say",
+      "selectLanguage": "Select language",
+      "turkish": "Turkish",
+      "english": "English",
+      "german": "German",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "buttons": {
+      "add": "Add",
+      "save": "Save",
+      "change": "Change",
+      "downloadPdf": "Download PDF",
+      "saving": "Saving..."
+    },
+    "biometricPhoto": {
+      "label": "Biometric Photo",
+      "noPhoto": "No Photo",
+      "instruction": "Upload a biometric photo",
+      "purpose": "Required for passport or visa applications.",
+      "specs": "JPG or PNG, max 5MB. White background, face clearly visible.",
+      "change": "Change",
+      "sizeError": "File size must be less than 5MB."
+    },
+    "cv": {
+      "contact": "Contact",
+      "personalInfo": "Personal Information",
+      "birth": "Born:",
+      "nationality": "Nationality:",
+      "maritalStatus": "Marital Status:",
+      "languages": "Languages",
+      "skills": "Skills",
+      "summary": "Professional Summary",
+      "experience": "Work Experience",
+      "education": "Education",
+      "certificates": "Certificates",
+      "ongoing": "Ongoing"
+    },
+    "account": {
+      "heading": "Account Information",
+      "emailVerified": "Email Verified",
+      "status": "Account Status",
+      "memberSince": "Member Since",
+      "timezone": "Timezone",
+      "dataProcessing": "Data Processing Consent",
+      "dataProcessingApproved": "Approved"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "suspended": "Suspended"
+    },
+    "target": {
+      "heading": "Target Information",
+      "preferredStartDate": "Preferred Start Date",
+      "financeSource": "Funding Source",
+      "budgetRange": "Budget Range"
+    },
+    "targetProgram": {
+      "country": "Country",
+      "program": "Program",
+      "university": "University",
+      "degree": "Degree",
+      "intakeTerm": "Intake Term"
+    },
+    "visa": {
+      "heading": "Passport and Visa",
+      "greenPassport": "Green Passport",
+      "appliedBefore": "I Have Applied for a Visa Before",
+      "currentlyInProcess": "Currently in Visa Process",
+      "history": "Visa History",
+      "passportValidity": "Passport Validity",
+      "schengenEntry": "Schengen Entry",
+      "lastSchengenEntryDate": "Last Schengen Entry Date",
+      "schengen90DaysUsed": "Schengen 90 Days Used",
+      "previousAbroadExperience": "Previous Abroad Experience",
+      "visaRejectionReason": "Visa Rejection Reason"
+    },
+    "validation": {
+      "fieldRequired": "{field} is required.",
+      "invalidValue": "{field} must be a valid option.",
+      "invalidUrl": "{field} must be entered as a link.",
+      "saveFailed": "Save failed.",
+      "entryNumber": "Entry #{number}",
+      "selectOption": "Select",
+      "saveSuccess": "Your information has been saved successfully!",
+      "pdfError": "An error occurred while generating PDF: ",
+      "pdfUnknownError": "Unknown error",
+      "photoSizeError": "File size must be less than 5MB."
+    },
+    "sections": {
+      "personal": "Personal Information",
+      "visa": "Visa and Target Information",
+      "targetPrograms": "Target Programs",
+      "personalInfo": "Personal Information",
+      "education": "Education",
+      "experience": "Work Experience",
+      "languages": "Language Proficiencies",
+      "skills": "Skills",
+      "certificates": "Certificates",
+      "references": "References"
+    },
+    "fields": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "birthDate": "Date of Birth",
+      "birthPlace": "Place of Birth",
+      "nationality": "Nationality",
+      "maritalStatus": "Marital Status",
+      "driversLicense": "Driver's License",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "professionalSummary": "Professional Summary",
+      "school": "School / University",
+      "department": "Department",
+      "degree": "Degree",
+      "gpa": "GPA",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "description": "Description",
+      "company": "Company Name",
+      "position": "Position",
+      "location": "Location",
+      "ongoing": "Ongoing",
+      "responsibilities": "Responsibilities & Achievements",
+      "languageName": "Language Name",
+      "level": "Level",
+      "certificateName": "Certificate",
+      "issuingOrganization": "Issuing Organization",
+      "scoreDate": "Score / Date",
+      "skillName": "Skill Name",
+      "referenceName": "Full Name",
+      "title": "Title",
+      "organization": "Organization / Company",
+      "gender": "Gender",
+      "preferredLanguage": "Preferred Language",
+      "date": "Date",
+      "url": "Link",
+      "targetEducationLevel": "Target Education Level",
+      "currentEducationLevel": "Education Level",
+      "countryOfResidence": "Country of Residence",
+      "cityOfResidence": "City of Residence",
+      "passportNumber": "Passport Number",
+      "portfolio": "Portfolio",
+      "current": "Ongoing"
+    }
+  },
+  "onboarding": {
+    "title": "Pre-Interview Form",
+    "subtitle": "Fill out the form below to start your application process.",
+    "submitting": "Submitting...",
+    "submit": "Submit",
+    "success": {
+      "title": "Successfully Submitted!",
+      "description": "Your form has been received. Our advisor will contact you shortly."
+    },
+    "errors": {
+      "requiredFields": "Please fill in all required fields.",
+      "consentRequired": "Data processing consent is required.",
+      "submitFailed": "Submission failed. Please try again."
+    },
+    "steps": {
+      "personal": "Personal Info",
+      "education": "Education",
+      "language": "Language",
+      "passport": "Passport",
+      "target": "Target",
+      "financeVisa": "Finance & Visa",
+      "additional": "Additional Info",
+      "review": "Review"
+    },
+    "fields": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "birthDate": "Date of Birth",
+      "nationality": "Nationality",
+      "phone": "Phone",
+      "email": "Email",
+      "country": "Country",
+      "city": "City",
+      "educationStatus": "Education Status",
+      "school": "School",
+      "department": "Department",
+      "graduationYear": "Graduation Year",
+      "gpa": "GPA",
+      "englishLevel": "English Level",
+      "germanLevel": "German Level",
+      "certificates": "Certificates",
+      "certificatesPlaceholder": "Enter certificates if any",
+      "hasGreenPassport": "Do you have a green passport?",
+      "passportValidity": "Passport Validity Date",
+      "schengenEntry": "Schengen Area Entry",
+      "schengen90DaysUsed": "Schengen 90 Days Used?",
+      "targetCountry": "Target Country",
+      "targetEducationType": "Target Education Type",
+      "targetStartDate": "Target Start Date",
+      "targetField": "Target Field",
+      "previousAbroadExperience": "Previous Abroad Experience",
+      "fundingSource": "Funding Source",
+      "monthlyBudget": "Monthly Budget",
+      "previousVisaApplication": "Previous Visa Application",
+      "visaRejectionReason": "Visa Rejection Reason",
+      "currentVisaProcess": "Current Visa Process",
+      "expectations": "Expectations",
+      "notes": "Notes",
+      "consentText": "I consent to the processing of my personal data."
+    },
+    "educationOptions": {
+      "lise_ogrencisi": "High School Student",
+      "lise_mezunu": "High School Graduate",
+      "universite_ogrencisi": "University Student",
+      "universite_mezunu": "University Graduate",
+      "yuksek_lisans": "Master's Degree"
+    },
+    "targetEducationOptions": {
+      "dil_egitimi": "Language Course",
+      "lisans": "Bachelor's",
+      "yuksek_lisans": "Master's",
+      "kolej_foundation": "College / Foundation",
+      "berufskolleg_ausbildung": "Berufskolleg / Ausbildung",
+      "sommer_winter_school": "Summer / Winter School",
+      "almanca_kursu_a1_a2": "German Course A1-A2",
+      "almanca_kursu_b1_b2": "German Course B1-B2"
+    },
+    "fundingOptions": {
+      "aile_destegi": "Family Support",
+      "kredi": "Loan",
+      "burs": "Scholarship",
+      "sponsorluk": "Sponsorship"
+    }
+  },
+  "kassenbuch": {
+    "title": "Kassenbuch",
+    "description": "Record your income and expenses, edit entries and generate PDF reports.",
+    "addEntry": "Add Entry",
+    "income": "Income",
+    "expense": "Expense",
+    "amount": "Amount",
+    "date": "Date",
+    "file": "File",
+    "downloadReport": "Download Report",
+    "totalIncome": "Total Income",
+    "totalExpense": "Total Expense",
+    "balance": "Balance",
+    "newEntry": "New Entry",
+    "cancel": "Cancel",
+    "save": "Save",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "allYear": "All Year",
+    "noEntries": "No entries yet",
+    "noEntriesDesc": "Start by adding your first income or expense entry.",
+    "titleField": "Title",
+    "descriptionField": "Description",
+    "currency": "Currency",
+    "delete": "Delete",
+    "invoiceFile": "Invoice File",
+    "edit": "Edit",
+    "period": "Period",
+    "allPeriod": "All Period",
+    "modalTitle": "New Kassenbuch Entry",
+    "type": "Type",
+    "typePlaceholder": "Select type",
+    "titlePlaceholder": "Enter title",
+    "descriptionPlaceholder": "Enter description (optional)",
+    "amountPlaceholder": "0.00",
+    "datePlaceholder": "Select date",
+    "fileAccept": "Upload a PDF or image file"
+  },
+  "general": {
+    "common": {
+      "yes": "Yes",
+      "no": "No",
+      "back": "Back",
+      "next": "Next"
+    }
+  },
+  "applications": {
+    "title": "Applications",
+    "subtitle": "View and manage all student applications",
+    "new": "New Application",
+    "empty": "No applications yet",
+    "search": "Search application or student...",
+    "date": "Date",
+    "lastUpdate": "Last Update",
+    "edit": "Edit",
+    "upcomingInterview": "Upcoming Interview",
+    "filters": {
+      "all": "All",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "interview": "Interview Stage"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "interview": "Interview Stage"
+    }
+  },
+  "applicationPage": {
+    "title": "My Applications",
+    "description": "Track and manage your university applications.",
+    "filters": {
+      "all": "All",
+      "approved": "Approved",
+      "interview": "Interview",
+      "pending": "Pending",
+      "rejected": "Rejected"
+    },
+    "statuses": {
+      "approved": "Approved",
+      "interview": "Interview Stage",
+      "pending": "Under Review",
+      "rejected": "Rejected"
+    },
+    "card": {
+      "applicationDate": "Application: {date}",
+      "process": "Application Process",
+      "completed": "{progress}% Complete",
+      "details": "Details",
+      "upcomingInterview": "Upcoming Interview"
+    },
+    "empty": {
+      "noApplications": "No applications found in this category."
+    }
+  },
+  "documentPage": {
+    "title": "My Documents",
+    "description": "Manage and upload all your documents here.",
+    "categories": {
+      "all": "All",
+      "identity": "Identity & Passport",
+      "academic": "Academic Documents",
+      "language": "Language Certificates",
+      "other": "Other Documents"
+    },
+    "progressTitle": "Document Status",
+    "emptyList": "No documents uploaded yet.",
+    "emptyDesc": "You can upload your documents here.",
+    "assignTitle": "Assign Document",
+    "assignButton": "Assign document",
+    "assignNotePlaceholder": "Add a note...",
+    "cancel": "Cancel",
+    "selectedCount": "documents selected",
+    "noSearchResults": "No results found.",
+    "allAssigned": "All documents are assigned.",
+    "searchPlaceholder": "Search documents...",
+    "groups": {
+      "general": "General",
+      "bachelor": "Bachelor",
+      "master": "Master",
+      "phd": "PhD",
+      "ausbildung": "Ausbildung",
+      "studienkolleg": "Studienkolleg",
+      "language_course": "Language Course",
+      "sec81a": "§81a"
+    },
+    "subgroups": {},
+    "templates": {},
+    "statuses": {
+      "approved": "Approved",
+      "reviewing": "Reviewing",
+      "notUploaded": "Not Uploaded"
+    },
+    "actions": {
+      "view": "View",
+      "download": "Download",
+      "upload": "Upload"
+    },
+    "upload": {
+      "loading": "Uploading...",
+      "uploadDate": "Uploaded: ",
+      "notYetUploaded": "Not yet uploaded",
+      "uploadFailed": "Failed to upload the file."
+    },
+    "progressCompleted": "Completed",
+    "progressSuffix": " completed"
+  },
+  "appointmentPage": {
+    "title": "My Appointments",
+    "description": "Track your appointments with your advisors.",
+    "filters": {
+      "all": "All",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "cancelled": "Cancelled"
+    },
+    "types": {
+      "consultation": "Consultation",
+      "visa": "Visa",
+      "languageCourse": "Language Course",
+      "application": "Application"
+    },
+    "locations": {
+      "faceToFace": "In Person",
+      "phone": "Phone"
+    },
+    "empty": {
+      "upcoming": "No upcoming appointments.",
+      "past": "No past appointments.",
+      "cancelled": "No cancelled appointments."
+    },
+    "actions": {
+      "joinMeeting": "Join Meeting",
+      "timeExpired": "Time expired",
+      "linkActiveBefore": "The link will be active 5 minutes before the meeting"
+    },
+    "note": "Note:"
+  },
+  "paymentPage": {
+    "title": "My Payments",
+    "description": "Track all your payment transactions here.",
+    "filters": {
+      "all": "All",
+      "paid": "Paid",
+      "pending": "Pending",
+      "failed": "Failed",
+      "refunded": "Refunded"
+    },
+    "statuses": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "failed": "Failed",
+      "refunded": "Refunded"
+    },
+    "card": {
+      "invoice": "Invoice",
+      "amount": "Amount",
+      "date": "Date",
+      "totalPaid": "Total Paid",
+      "pendingAmount": "Pending Amount"
+    },
+    "empty": "No payments found yet.",
+    "modal": {
+      "title": "Bank Transfer",
+      "amountLabel": "Amount Due",
+      "instruction": "Enter this code in the bank description",
+      "copyCode": "Copy code",
+      "bankInfo": "Bank Account Details",
+      "bank": "Bank",
+      "accountHolder": "Account Holder",
+      "iban": "IBAN",
+      "copyIban": "Copy IBAN",
+      "bic": "BIC",
+      "warning": "Important: When making a transfer, make sure to include the payment code in the Description field. Payments without a code may not be processed.",
+      "close": "Close"
+    }
+  },
+  "coursePage": {
+    "title": "My Courses",
+    "description": "View your courses and progress.",
+    "statuses": {
+      "active": "Active",
+      "completed": "Completed",
+      "pending": "Pending"
+    },
+    "card": {
+      "progress": "Progress",
+      "completed": "Completed",
+      "schedule": "Schedule",
+      "instructor": "Instructor",
+      "certificate": "Certificate",
+      "active": "Active",
+      "completedCount": "Completed"
+    },
+    "empty": "You don't have any courses yet."
+  },
+  "adminOverviewPage": {
+    "title": "Admin Dashboard",
+    "greeting": "Hello",
+    "totalStudents": "Total Students",
+    "totalAdvisors": "Total Advisors",
+    "unassignedStudents": "Unassigned Students",
+    "pendingApplications": "Pending Applications",
+    "upcomingAppointments": "Upcoming Appointments",
+    "monthlyEarnings": "Monthly Earnings",
+    "paid": "Paid",
+    "pending": "Pending"
+  },
+  "advisorOverviewPage": {
+    "greeting": "Welcome,",
+    "recentStudents": "Recent Students",
+    "viewAll": "View All",
+    "totalStudents": "Total Students",
+    "pendingApplications": "Pending Applications",
+    "upcomingAppointments": "Upcoming Appointments",
+    "unreadMessages": "Unread Messages",
+    "subtitle": "Today's summary and latest student status",
+    "statStudents": "Students",
+    "statAppointments": "Upcoming Appointments",
+    "statApplications": "Pending Applications",
+    "statMessages": "Messages",
+    "noAppointments": "No upcoming appointments",
+    "noApplications": "No applications yet",
+    "appointmentTypes": {
+      "consultation": "Consultation",
+      "visa": "Visa",
+      "language": "Language",
+      "application": "Application"
+    },
+    "statusLabels": {
+      "upcoming": "Upcoming",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "applicationStatusLabels": {
+      "accepted": "Accepted",
+      "interview": "Interview",
+      "reviewing": "Reviewing",
+      "rejected": "Rejected"
+    }
+  },
+  "advisorStudentsPage": {
+    "title": "My Students",
+    "description": "View and manage your assigned students.",
+    "searchPlaceholder": "Search students...",
+    "filterAll": "All",
+    "noStudents": "No assigned students yet.",
+    "country": "Country",
+    "educationType": "Education Type",
+    "status": "Status"
+  },
+  "advisorAppointmentsPage": {
+    "title": "My Appointments",
+    "description": "Manage appointments with your students.",
+    "filterAll": "All",
+    "noAppointments": "No appointments yet.",
+    "withStudent": "With Student"
+  },
+  "adminAdvisorsPage": {
+    "title": "Advisors",
+    "description": "View and manage all your advisors.",
+    "confirmUnassignTitle": "Remove Assignment",
+    "confirmUnassignMessage": "Are you sure you want to remove all assignments for this advisor?",
+    "createAdvisor": {
+      "title": "Create New Advisor",
+      "description": "Create a new advisor account.",
+      "firstName": "First Name",
+      "firstNamePlaceholder": "Enter first name",
+      "lastName": "Last Name",
+      "lastNamePlaceholder": "Enter last name",
+      "email": "Email",
+      "emailPlaceholder": "Enter email",
+      "password": "Password",
+      "passwordPlaceholder": "Enter password",
+      "titlePlaceholder": "Enter title",
+      "phone": "Phone",
+      "phonePlaceholder": "Enter phone number",
+      "specialties": "Specialties",
+      "specialtiesPlaceholder": "Enter specialties",
+      "bio": "Bio",
+      "bioPlaceholder": "Introduce yourself...",
+      "cancel": "Cancel",
+      "submitting": "Creating...",
+      "submit": "Create"
+    },
+    "empty": "No advisors found yet.",
+    "studentCount": "students",
+    "defaultTitle": "Advisor",
+    "activated": "Activated",
+    "deactivated": "Deactivated",
+    "deactivate": "Deactivate"
+  },
+  "adminStudentsPage": {
+    "deleted": "Student deleted.",
+    "updated": "Student updated.",
+    "title": "Students",
+    "description": "View and manage all your students.",
+    "searchPlaceholder": "Search students...",
+    "table": {
+      "name": "Name",
+      "email": "Email",
+      "target": "Target",
+      "advisor": "Advisor",
+      "actions": "Actions"
+    },
+    "save": "Save",
+    "delete": "Delete",
+    "confirmAssignTitle": "Assign Advisor",
+    "confirmUnassignTitle": "Remove Assignment",
+    "confirmDeleteTitle": "Delete Student",
+    "confirmAssignMessage": "Are you sure you want to assign this student to the selected advisor?",
+    "confirmUnassignMessage": "Are you sure you want to remove the advisor assignment for this student?",
+    "confirmDeleteMessage": "Are you sure you want to delete this student? This action cannot be undone.",
+    "empty": "No students found yet.",
+    "unassigned": "Unassigned",
+    "removeAssignment": "Remove Assignment"
+  },
+  "advisorStudentDetailPage": {
+    "notFound": "Student not found.",
+    "empty": {
+      "applications": "No applications yet.",
+      "documents": "No documents yet.",
+      "appointments": "No appointments yet.",
+      "payments": "No payments yet.",
+      "notes": "No notes yet."
+    },
+    "upcomingInterview": "Upcoming Interview",
+    "tabs": {
+      "general": "General",
+      "applications": "Applications",
+      "documents": "Documents",
+      "appointments": "Appointments",
+      "payments": "Payments",
+      "notes": "Notes"
+    },
+    "documentName": "Document",
+    "documentCategory": "Category",
+    "documentDate": "Date",
+    "documentStatus": "Status",
+    "paymentDescription": "Description",
+    "paymentAmount": "Amount",
+    "paymentDate": "Date",
+    "paymentStatus": "Status",
+    "sections": {
+      "personalInfo": "Personal Information",
+      "education": "Education",
+      "language": "Language",
+      "target": "Target",
+      "financeVisa": "Finance & Visa"
+    },
+    "fields": {
+      "name": "Full Name",
+      "email": "Email",
+      "phone": "Phone",
+      "birthDate": "Date of Birth",
+      "nationality": "Nationality",
+      "location": "Location",
+      "educationStatus": "Education Status",
+      "school": "School",
+      "department": "Department",
+      "graduationYear": "Graduation Year",
+      "gpa": "GPA",
+      "englishLevel": "English Level",
+      "germanLevel": "German Level",
+      "certificates": "Certificates",
+      "targetCountry": "Target Country",
+      "targetEducationType": "Target Education Type",
+      "targetField": "Target Field",
+      "targetStartDate": "Target Start Date",
+      "fundingSource": "Funding Source",
+      "monthlyBudget": "Monthly Budget",
+      "hasGreenPassport": "Green Passport",
+      "passportValidity": "Passport Validity",
+      "schengenEntry": "Schengen Entry",
+      "previousVisaApp": "Previous Visa Application",
+      "visaRejection": "Visa Rejection",
+      "expectations": "Expectations"
+    },
+    "statusLabels": {
+      "accepted": "Accepted",
+      "interview": "Interview",
+      "reviewing": "Reviewing",
+      "rejected": "Rejected"
+    },
+    "docStatusLabels": {
+      "approved": "Approved",
+      "pending": "Pending",
+      "missing": "Missing"
+    },
+    "translationStatus": {
+      "completed": "Completed",
+      "inProgress": "In Progress",
+      "pending": "Pending"
+    },
+    "actions": {
+      "newApplication": "New Application",
+      "edit": "Edit",
+      "assignDocument": "Assign Document",
+      "confirm": "Confirm",
+      "wait": "Wait",
+      "missing": "Missing",
+      "remove": "Remove",
+      "startTranslation": "Start Translation",
+      "start": "Start",
+      "complete": "Complete",
+      "createAppointment": "Create Appointment",
+      "cancel": "Cancel",
+      "addPayment": "New Payment",
+      "addNote": "Add Note",
+      "save": "Save"
+    },
+    "notes": {
+      "addNote": "Add Note",
+      "placeholder": "Write your note...",
+      "privateNote": "Private Note (only advisor can see)",
+      "privateNoteDesc": "This note is only visible to you.",
+      "private": "Private Note",
+      "public": "Visible to Student"
+    },
+    "paymentCategories": {
+      "consultation": "Consultation",
+      "application": "Application",
+      "course": "Course",
+      "visa": "Visa"
+    },
+    "paymentStatuses": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "failed": "Failed",
+      "refunded": "Refunded"
+    },
+    "booleans": {
+      "yes": "Yes",
+      "no": "No"
+    },
+    "tableHeaders": {
+      "note": "Note",
+      "action": "Action",
+      "document": "Document",
+      "language": "Language",
+      "status": "Status"
+    },
+    "appointmentStatuses": {
+      "upcoming": "Upcoming",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    }
+  },
+  "adminPaymentsPage": {
+    "title": "All Payments",
+    "description": "Manage student payment statuses",
+    "empty": "No payment records yet.",
+    "emptyDesc": "Visit a student's profile to add a payment record.",
+    "delete": "Delete",
+    "save": "Save",
+    "confirmTitle": "Delete Payment",
+    "confirmMessage": "Are you sure you want to delete this payment record?",
+    "statuses": {
+      "pending": "Pending",
+      "paid": "Paid",
+      "failed": "Failed",
+      "refunded": "Refunded"
+    },
+    "successMessages": {
+      "statusUpdated": "Payment status updated.",
+      "entryDeleted": "Payment record deleted."
+    }
+  },
+  "overviewPage": {
+    "advisor": {
+      "notAssignedTitle": "No Advisor Assigned",
+      "notAssignedDesc": "This page will remain empty until an advisor is assigned to you.",
+      "assignedDate": "Assignment Date",
+      "sendMessage": "Send Message"
+    }
+  }
+}
