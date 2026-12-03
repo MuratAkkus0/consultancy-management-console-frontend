@@ -55,8 +55,18 @@ const config: Config = {
   // A list of reporter names that Jest uses when writing coverage reports
   coverageReporters: ["text", "text-summary", "json-summary", "lcov"],
 
-  // An object that configures minimum threshold enforcement for coverage results
-  // coverageThreshold: undefined,
+  // Minimum coverage for the business/API logic, enforced on `jest --coverage`
+  // (npm run test:coverage, run in CI). Directory keys are aggregated over the
+  // whole directory. Set 1-2 points under the level reached in AKK-186
+  // (lib 69.13% lines, hooks 98.83% lines); raise them as coverage grows,
+  // never lower them to get a PR through. app/ and components/ are reported
+  // but have no threshold yet.
+  coverageThreshold: {
+    // Files outside lib/ and hooks/ (app/, components/): no minimum yet.
+    global: {},
+    "./lib/": { lines: 67, statements: 67, functions: 92, branches: 75 },
+    "./hooks/": { lines: 97, statements: 97, functions: 98, branches: 93 },
+  },
 
   // A path to a custom dependency extractor
   // dependencyExtractor: undefined,
