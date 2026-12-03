@@ -332,14 +332,14 @@ export default function StudentDetail() {
           }
         }
 
-        const { document: created, uploadUrl } = await createDocumentForStudent({
+        const { document: created, uploadUrl, uploadHeaders } = await createDocumentForStudent({
           studentId: student.userId,
           documentTypeId: typeId,
           documentName: file.name,
           mimeType: file.type,
           sizeBytes: file.size,
         });
-        const ok = await uploadFileToUrl(uploadUrl, file);
+        const ok = await uploadFileToUrl(uploadUrl, file, uploadHeaders);
         if (!ok) {
           toast("error", "The file could not be uploaded.");
           return;

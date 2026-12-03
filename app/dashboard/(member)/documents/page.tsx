@@ -189,13 +189,13 @@ export default function DocumentsPage() {
       if (!file || !doc) return;
       setUploadingDocId(docId);
       try {
-        const { id, uploadUrl } = await createDocumentUpload({
+        const { id, uploadUrl, uploadHeaders } = await createDocumentUpload({
           documentName: file.name,
           documentTypeId: doc.documentTypeId,
           mimeType: file.type,
           sizeBytes: file.size,
         });
-        const ok = await uploadFileToUrl(uploadUrl, file);
+        const ok = await uploadFileToUrl(uploadUrl, file, uploadHeaders);
         if (!ok) {
           toast("error", t("upload.uploadFailed") || "Dosya yüklenirken bir hata oluştu.");
           return;
