@@ -17,7 +17,8 @@ import {
   getDocumentDownloadUrl,
   deleteMyDocument,
   createDocumentUpload,
-  uploadFileToUrl,
+  uploadDocumentFile,
+  uploadFailureKey,
   confirmDocumentUpload,
   approvalStateOf,
   isAdminOnlyDocumentType,
@@ -189,15 +190,15 @@ export default function DocumentsPage() {
       if (!file || !doc) return;
       setUploadingDocId(docId);
       try {
-        const { id, uploadUrl, uploadHeaders } = await createDocumentUpload({
+        const { id, upload } = await createDocumentUpload({
           documentName: file.name,
           documentTypeId: doc.documentTypeId,
           mimeType: file.type,
           sizeBytes: file.size,
         });
-        const ok = await uploadFileToUrl(uploadUrl, file, uploadHeaders);
-        if (!ok) {
-          toast("error", t("upload.uploadFailed") || "Dosya yüklenirken bir hata oluştu.");
+        const result = await uploadDocumentFile(upload, file);
+        if (!result.ok) {
+          toast("error", t(uploadFailureKey(result.reason)) || "Dosya yüklenirken bir hata oluştu.");
           return;
         }
         await confirmDocumentUpload(id);

@@ -11,7 +11,7 @@ import { getMyAssignments, createAssignment, updateMyAssignmentNotes } from "@/l
 import { getApplications, deleteApplication as apiDeleteApplication, type ApiApplication } from "@/lib/api/applications";
 import { getMe } from "@/lib/api/me";
 import { ApiError } from "@/lib/api/client";
-import { getRequiredDocuments, getStudentDocuments, getDocumentDownloadUrlForStudent, reviewDocument, removeRequiredDocument, requireDocumentForStudent, createDocumentForStudent, confirmDocumentUploadForStudent, uploadFileToUrl, deleteDocumentForStudent, getDocumentTypes, isAdminOnlyDocumentType, approvalStateOf, type ApiRequiredDocument, type ApiDocument, type ApiDocumentType } from "@/lib/api/documents";
+import { getRequiredDocuments, getStudentDocuments, getDocumentDownloadUrlForStudent, reviewDocument, removeRequiredDocument, requireDocumentForStudent, createDocumentForStudent, confirmDocumentUploadForStudent, uploadDocumentFile, uploadFailureKey, deleteDocumentForStudent, getDocumentTypes, isAdminOnlyDocumentType, approvalStateOf, type ApiRequiredDocument, type ApiDocument, type ApiDocumentType } from "@/lib/api/documents";
 import type { StudentData } from "@/types/advisor";
 import PageHelp from "@/app/dashboard/_component/PageHelp";
 import AdvisorDocumentAssigner from "@/components/dashboard/AdvisorDocumentAssigner";
@@ -332,16 +332,16 @@ export default function StudentDetail() {
           }
         }
 
-        const { document: created, uploadUrl, uploadHeaders } = await createDocumentForStudent({
+        const { document: created, upload } = await createDocumentForStudent({
           studentId: student.userId,
           documentTypeId: typeId,
           documentName: file.name,
           mimeType: file.type,
           sizeBytes: file.size,
         });
-        const ok = await uploadFileToUrl(uploadUrl, file, uploadHeaders);
-        if (!ok) {
-          toast("error", "The file could not be uploaded.");
+        const result = await uploadDocumentFile(upload, file);
+        if (!result.ok) {
+          toast("error", t(uploadFailureKey(result.reason)) || "The file could not be uploaded.");
           return;
         }
         await confirmDocumentUploadForStudent(created.id);

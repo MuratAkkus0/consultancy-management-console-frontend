@@ -626,7 +626,9 @@
       "loading": "Uploading...",
       "uploadDate": "Uploaded: ",
       "notYetUploaded": "Not yet uploaded",
-      "uploadFailed": "Failed to upload the file."
+      "uploadFailed": "Failed to upload the file.",
+      "tooLarge": "The file is too large or empty. The maximum size is 10 MB.",
+      "rejected": "The file was rejected. Upload a PDF, JPG or PNG file and try again."
     },
     "progressCompleted": "Completed",
     "progressSuffix": " completed"
@@ -970,6 +972,11 @@
       "upcoming": "Upcoming",
       "completed": "Completed",
       "cancelled": "Cancelled"
+    },
+    "upload": {
+      "tooLarge": "The file is too large or empty. The maximum size is 10 MB.",
+      "rejected": "The file was rejected. Upload a PDF, JPG or PNG file and try again.",
+      "uploadFailed": "Failed to upload the file."
     }
   },
   "adminPaymentsPage": {

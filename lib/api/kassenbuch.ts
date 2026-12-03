@@ -1,7 +1,19 @@
 import { apiFetch, ApiError } from "./client";
+import {
+  toUploadTarget,
+  uploadToStorage,
+  type UploadFailure,
+  type UploadResponseFields,
+} from "./upload";
 import type { EntryType, KassenbuchEntry } from "@/types/kassenbuch";
 
 const BASE = "/api/v1/invoices";
+// Same language as the other messages this module throws.
+const UPLOAD_FAILURE_MESSAGES: Record<UploadFailure, string> = {
+  tooLarge: "PDF en fazla 10 MB olabilir.",
+  rejected: "PDF yüklenemedi: dosya reddedildi. Lütfen geçerli bir PDF ile tekrar deneyin.",
+  failed: "PDF yüklenemedi. Lütfen tekrar deneyin.",
+};
 const CURRENCY_CODES: Record<string, string> = { "€": "EUR", "₺": "TRY", "$": "USD", "£": "GBP" };
 const CURRENCY_SYMBOLS: Record<string, string> = { EUR: "€", TRY: "₺", USD: "$", GBP: "£" };
 
@@ -96,11 +108,9 @@ export async function createKassenbuchEntry(input: {
   if (input.type === "income" && !invoiceNumber) throw new Error("Invoice number required for income");
   const baseName = input.fileName || "beleg.pdf";
   const fileName = /\.pdf$/i.test(baseName) ? baseName : `${baseName.replace(/\.[^.]+$/, "")}.pdf`;
-  const { invoice, uploadUrl, uploadHeaders } = await apiFetch<{
-    invoice: ApiInvoice;
-    uploadUrl: string;
-    uploadHeaders?: Record<string, string>;
-  }>(BASE, {
+  const { invoice, ...uploadFields } = await apiFetch<
+    { invoice: ApiInvoice } & UploadResponseFields
+  >(BASE, {
     method: "POST",
     body: JSON.stringify({
       type: input.type,
@@ -115,14 +125,16 @@ export async function createKassenbuchEntry(input: {
       sizeBytes: pdf.size,
     }),
   });
-  // uploadHeaders are signed into uploadUrl (incl. server-side encryption);
-  // the fallback only covers a backend that does not send them yet.
-  const upload = await fetch(uploadUrl, {
-    method: "PUT",
-    headers: uploadHeaders ?? { "Content-Type": "application/pdf" },
-    body: pdf,
-  });
-  if (!upload.ok) throw new ApiError(upload.status, "PDF yüklenemedi. Lütfen tekrar deneyin.");
+  // Presigned POST (S3 enforces the 10 MB limit and the PDF type), or the
+  // deprecated PUT for an older backend; see upload.ts.
+  const upload = await uploadToStorage(
+    toUploadTarget(uploadFields, { "Content-Type": "application/pdf" }),
+    pdf,
+    fileName
+  );
+  if (!upload.ok) {
+    throw new ApiError(upload.status, UPLOAD_FAILURE_MESSAGES[upload.reason]);
+  }
   const confirmed = await apiFetch<ApiInvoice>(`${BASE}/${encodeURIComponent(invoice.id)}/confirm`, { method: "POST" });
   return toKassenbuchEntry(confirmed);
 }
