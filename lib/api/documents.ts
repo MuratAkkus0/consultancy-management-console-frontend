@@ -1,4 +1,14 @@
 import { apiFetch } from "./client";
+import {
+  toUploadTarget,
+  uploadToStorage,
+  type UploadResponseFields,
+  type UploadResult,
+  type UploadTarget,
+} from "./upload";
+
+export type { UploadFailure, UploadResult, UploadTarget } from "./upload";
+export { uploadFailureKey } from "./upload";
 
 export interface DocumentType {
   id: string;
@@ -190,14 +200,10 @@ export interface CreateDocumentUploadBody {
   sizeBytes: number;
 }
 
-// Headers the backend signed into uploadUrl (Content-Type and the server-side
-// encryption headers). The PUT must send exactly these or S3 rejects it.
-export type UploadHeaders = Record<string, string>;
-
 export interface CreateDocumentUploadResponse {
   id: string;
-  uploadUrl: string;
-  uploadHeaders: UploadHeaders;
+  // Presigned POST, or the deprecated PUT for an older backend (see upload.ts).
+  upload: UploadTarget;
 }
 
 export interface ConfirmDocumentUploadResponse {
@@ -208,30 +214,22 @@ export interface ConfirmDocumentUploadResponse {
 export async function createDocumentUpload(
   body: CreateDocumentUploadBody
 ): Promise<CreateDocumentUploadResponse> {
-  const res = await apiFetch<{
-    document?: { id?: string };
-    uploadUrl?: string;
-    uploadHeaders?: UploadHeaders;
-  }>("/api/v1/me/documents", {
+  const res = await apiFetch<
+    { document?: { id?: string } } & UploadResponseFields
+  >("/api/v1/me/documents", {
     method: "POST",
     body: JSON.stringify(body),
   });
-  const id = res.document?.id ?? "";
-  const uploadUrl = res.uploadUrl ?? "";
-  return { id, uploadUrl, uploadHeaders: res.uploadHeaders ?? {} };
+  return { id: res.document?.id ?? "", upload: toUploadTarget(res) };
 }
 
-export async function uploadFileToUrl(
-  uploadUrl: string,
-  file: File,
-  uploadHeaders: UploadHeaders = {}
-): Promise<boolean> {
-  const res = await fetch(uploadUrl, {
-    method: "PUT",
-    headers: uploadHeaders,
-    body: file,
-  });
-  return res.ok;
+// Uploads the file straight to S3. On failure, `reason` tells a too-large or
+// rejected (wrong type) file apart from a generic error; see upload.ts.
+export async function uploadDocumentFile(
+  upload: UploadTarget,
+  file: File
+): Promise<UploadResult> {
+  return uploadToStorage(upload, file, file.name);
 }
 
 export async function confirmDocumentUpload(
@@ -256,25 +254,22 @@ export interface CreateConsultantDocumentBody {
 
 export interface CreateConsultantDocumentResponse {
   document: ApiDocument;
-  uploadUrl: string;
-  uploadHeaders: UploadHeaders;
+  upload: UploadTarget;
 }
 
 export async function createDocumentForStudent(
   body: CreateConsultantDocumentBody
 ): Promise<CreateConsultantDocumentResponse> {
-  const res = await apiFetch<{
-    document?: ApiDocument;
-    uploadUrl?: string;
-    uploadHeaders?: UploadHeaders;
-  }>("/api/v1/documents", {
-    method: "POST",
-    body: JSON.stringify(body),
-  });
+  const res = await apiFetch<{ document?: ApiDocument } & UploadResponseFields>(
+    "/api/v1/documents",
+    {
+      method: "POST",
+      body: JSON.stringify(body),
+    }
+  );
   return {
     document: res.document as ApiDocument,
-    uploadUrl: res.uploadUrl ?? "",
-    uploadHeaders: res.uploadHeaders ?? {},
+    upload: toUploadTarget(res),
   };
 }
 

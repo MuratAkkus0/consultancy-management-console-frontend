@@ -626,7 +626,9 @@
       "loading": "Yükleniyor...",
       "uploadDate": "Yüklenme: ",
       "notYetUploaded": "Henüz yüklenmedi",
-      "uploadFailed": "Dosya yüklenirken bir hata oluştu."
+      "uploadFailed": "Dosya yüklenirken bir hata oluştu.",
+      "tooLarge": "Dosya çok büyük veya boş. En fazla 10 MB yüklenebilir.",
+      "rejected": "Dosya reddedildi. Lütfen PDF, JPG veya PNG dosyası yükleyip tekrar deneyin."
     },
     "progressCompleted": "Tamamlandı",
     "progressSuffix": " tamamlandı"
@@ -970,6 +972,11 @@
       "upcoming": "Yaklaşan",
       "completed": "Tamamlandı",
       "cancelled": "İptal"
+    },
+    "upload": {
+      "tooLarge": "Dosya çok büyük veya boş. En fazla 10 MB yüklenebilir.",
+      "rejected": "Dosya reddedildi. Lütfen PDF, JPG veya PNG dosyası yükleyip tekrar deneyin.",
+      "uploadFailed": "Dosya yüklenirken bir hata oluştu."
     }
   },
   "adminPaymentsPage": {

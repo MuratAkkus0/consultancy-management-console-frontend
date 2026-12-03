@@ -626,7 +626,9 @@
       "loading": "Wird hochgeladen...",
       "uploadDate": "Hochgeladen: ",
       "notYetUploaded": "Noch nicht hochgeladen",
-      "uploadFailed": "Beim Hochladen der Datei ist ein Fehler aufgetreten."
+      "uploadFailed": "Beim Hochladen der Datei ist ein Fehler aufgetreten.",
+      "tooLarge": "Die Datei ist zu groß oder leer. Die maximale Größe beträgt 10 MB.",
+      "rejected": "Die Datei wurde abgelehnt. Bitte laden Sie eine PDF-, JPG- oder PNG-Datei hoch und versuchen Sie es erneut."
     },
     "progressCompleted": "Abgeschlossen",
     "progressSuffix": " abgeschlossen"
@@ -970,6 +972,11 @@
       "upcoming": "Kommende",
       "completed": "Abgeschlossen",
       "cancelled": "Abgesagt"
+    },
+    "upload": {
+      "tooLarge": "Die Datei ist zu groß oder leer. Die maximale Größe beträgt 10 MB.",
+      "rejected": "Die Datei wurde abgelehnt. Bitte laden Sie eine PDF-, JPG- oder PNG-Datei hoch und versuchen Sie es erneut.",
+      "uploadFailed": "Beim Hochladen der Datei ist ein Fehler aufgetreten."
     }
   },
   "adminPaymentsPage": {
