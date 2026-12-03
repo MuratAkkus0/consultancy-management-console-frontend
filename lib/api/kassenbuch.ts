@@ -96,7 +96,11 @@ export async function createKassenbuchEntry(input: {
   if (input.type === "income" && !invoiceNumber) throw new Error("Invoice number required for income");
   const baseName = input.fileName || "beleg.pdf";
   const fileName = /\.pdf$/i.test(baseName) ? baseName : `${baseName.replace(/\.[^.]+$/, "")}.pdf`;
-  const { invoice, uploadUrl } = await apiFetch<{ invoice: ApiInvoice; uploadUrl: string }>(BASE, {
+  const { invoice, uploadUrl, uploadHeaders } = await apiFetch<{
+    invoice: ApiInvoice;
+    uploadUrl: string;
+    uploadHeaders?: Record<string, string>;
+  }>(BASE, {
     method: "POST",
     body: JSON.stringify({
       type: input.type,
@@ -111,9 +115,11 @@ export async function createKassenbuchEntry(input: {
       sizeBytes: pdf.size,
     }),
   });
+  // uploadHeaders are signed into uploadUrl (incl. server-side encryption);
+  // the fallback only covers a backend that does not send them yet.
   const upload = await fetch(uploadUrl, {
     method: "PUT",
-    headers: { "Content-Type": "application/pdf" },
+    headers: uploadHeaders ?? { "Content-Type": "application/pdf" },
     body: pdf,
   });
   if (!upload.ok) throw new ApiError(upload.status, "PDF yüklenemedi. Lütfen tekrar deneyin.");

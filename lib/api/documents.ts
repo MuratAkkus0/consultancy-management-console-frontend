@@ -190,9 +190,14 @@ export interface CreateDocumentUploadBody {
   sizeBytes: number;
 }
 
+// Headers the backend signed into uploadUrl (Content-Type and the server-side
+// encryption headers). The PUT must send exactly these or S3 rejects it.
+export type UploadHeaders = Record<string, string>;
+
 export interface CreateDocumentUploadResponse {
   id: string;
   uploadUrl: string;
+  uploadHeaders: UploadHeaders;
 }
 
 export interface ConfirmDocumentUploadResponse {
@@ -206,21 +211,24 @@ export async function createDocumentUpload(
   const res = await apiFetch<{
     document?: { id?: string };
     uploadUrl?: string;
+    uploadHeaders?: UploadHeaders;
   }>("/api/v1/me/documents", {
     method: "POST",
     body: JSON.stringify(body),
   });
   const id = res.document?.id ?? "";
   const uploadUrl = res.uploadUrl ?? "";
-  return { id, uploadUrl };
+  return { id, uploadUrl, uploadHeaders: res.uploadHeaders ?? {} };
 }
 
 export async function uploadFileToUrl(
   uploadUrl: string,
-  file: File
+  file: File,
+  uploadHeaders: UploadHeaders = {}
 ): Promise<boolean> {
   const res = await fetch(uploadUrl, {
     method: "PUT",
+    headers: uploadHeaders,
     body: file,
   });
   return res.ok;
@@ -249,6 +257,7 @@ export interface CreateConsultantDocumentBody {
 export interface CreateConsultantDocumentResponse {
   document: ApiDocument;
   uploadUrl: string;
+  uploadHeaders: UploadHeaders;
 }
 
 export async function createDocumentForStudent(
@@ -257,6 +266,7 @@ export async function createDocumentForStudent(
   const res = await apiFetch<{
     document?: ApiDocument;
     uploadUrl?: string;
+    uploadHeaders?: UploadHeaders;
   }>("/api/v1/documents", {
     method: "POST",
     body: JSON.stringify(body),
@@ -264,6 +274,7 @@ export async function createDocumentForStudent(
   return {
     document: res.document as ApiDocument,
     uploadUrl: res.uploadUrl ?? "",
+    uploadHeaders: res.uploadHeaders ?? {},
   };
 }
 
