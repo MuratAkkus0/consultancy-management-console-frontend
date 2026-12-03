@@ -50,14 +50,14 @@ afterEach(() => {
 });
 
 describe("useSocket", () => {
-  it("opens one websocket-only, credentialed connection to the same origin", () => {
+  it("opens one websocket-only, credentialed connection", () => {
     const { useSocket } = load();
     renderHook(() => useSocket());
     renderHook(() => useSocket());
 
     expect(io).toHaveBeenCalledTimes(1);
     expect(io).toHaveBeenCalledWith(
-      "/",
+      expect.any(String),
       expect.objectContaining({ path: "/socket.io", withCredentials: true, autoConnect: false, transports: ["websocket"] })
     );
     expect(socket.connect).toHaveBeenCalled();
@@ -107,6 +107,64 @@ describe("useSocket", () => {
     expect(socket.count("connect")).toBe(0);
     expect(socket.count("disconnect")).toBe(0);
     expect(socket.count("connect_error")).toBe(0);
+  });
+});
+
+// SOCKET_URL is read once, when the module is evaluated. The suites above use
+// the module as imported (whatever NEXT_PUBLIC_SOCKET_URL the shell or .env
+// holds) and make no assertion on the URL. The cases below pin the variable
+// and evaluate a fresh copy of the module, together with its own React and
+// testing-library, so the result is independent of the ambient env (the
+// deploy runs `npm test` with the production .env loaded).
+describe("handshake URL from NEXT_PUBLIC_SOCKET_URL", () => {
+  const ORIGINAL = process.env.NEXT_PUBLIC_SOCKET_URL;
+
+  afterEach(() => {
+    if (ORIGINAL === undefined) delete process.env.NEXT_PUBLIC_SOCKET_URL;
+    else process.env.NEXT_PUBLIC_SOCKET_URL = ORIGINAL;
+  });
+
+  function connectWith(value: string | undefined): unknown {
+    if (value === undefined) delete process.env.NEXT_PUBLIC_SOCKET_URL;
+    else process.env.NEXT_PUBLIC_SOCKET_URL = value;
+
+    // A fresh module registry means a fresh React too, so the hook is rendered
+    // with that copy of react/react-dom (testing-library cannot be required
+    // here: it registers Jest hooks on import).
+    jest.isolateModules(() => {
+      /* eslint-disable @typescript-eslint/no-require-imports */
+      const React = require("react") as typeof import("react");
+      const { createRoot } = require("react-dom/client") as typeof import("react-dom/client");
+      const mod = require("./useSocket") as typeof import("./useSocket");
+      /* eslint-enable @typescript-eslint/no-require-imports */
+
+      function Probe() {
+        mod.useSocket();
+        return null;
+      }
+      const root = createRoot(document.createElement("div"));
+      React.act(() => root.render(React.createElement(Probe)));
+      React.act(() => root.unmount());
+      mod.resetSocket();
+    });
+
+    expect(io).toHaveBeenCalledTimes(1);
+    expect(io).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({ path: "/socket.io", withCredentials: true, transports: ["websocket"] })
+    );
+    return (io as jest.Mock).mock.calls[0][0];
+  }
+
+  it.each([
+    ["unset", undefined, "/"],
+    ["empty", "", "/"],
+    ["same origin", "/", "/"],
+    ["a full URL", "https://app.akkusstudio.com", "https://app.akkusstudio.com"],
+    ["a full URL with a trailing slash", "https://app.akkusstudio.com/", "https://app.akkusstudio.com"],
+    ["a local backend", "http://localhost:4000", "http://localhost:4000"],
+  ])("connects correctly when it is %s", (_label, value, expected) => {
+    expect(connectWith(value)).toBe(expected);
   });
 });
 
