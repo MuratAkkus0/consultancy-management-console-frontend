@@ -29,3 +29,11 @@ jobs:
       # Fails the job when lib/ or hooks/ coverage drops under the
       # coverageThreshold in jest.config.ts.
       - run: npm run test:coverage
+
+  # The deploy script runs on the production host; keep it lint-clean.
+  # shellcheck is preinstalled on ubuntu-latest.
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck deploy/remote-release.sh

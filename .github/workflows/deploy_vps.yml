@@ -20,10 +20,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
+    env:
+      # Relative to the deploy user's home (ssh starts there). Must match
+      # APP_ROOT in deploy/remote-release.sh.
+      APP_ROOT: apps/consultancy-frontend
+      # Loopback port of the Next.js server. 3000 is taken on the VPS. The
+      # backend's Caddy template proxies the web host to 127.0.0.1:3010, so
+      # change both together.
+      FRONTEND_PORT: ${{ vars.FRONTEND_PORT || '3010' }}
+
     steps:
+      # Fail before anything touches the server.
+      - name: Check deploy variables
+        run: |
+          set -euo pipefail
+          [[ "$FRONTEND_PORT" =~ ^[0-9]{4,5}$ ]] || { echo "FRONTEND_PORT must be a port number" >&2; exit 1; }
+
       - uses: actions/checkout@v6
         with:
           ref: ${{ inputs.ref }}
+
+      # github.sha is NOT the deployed code on workflow_dispatch: it is the head
+      # of the branch the workflow runs from, whatever 'ref' says. Naming the
+      # release after it would extract other code into a release directory
+      # with the wrong name and break rollback.
+      - name: Resolve release SHA
+        id: release
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v6
         with:
@@ -54,6 +77,8 @@ jobs:
             test -n "$value" || { echo "$key is not set in repository secrets/variables" >&2; exit 1; }
             printf '%s=%s\n' "$key" "$value" >> .env
           done
+          # Read by Next.js at runtime through the systemd EnvironmentFile.
+          printf 'PORT=%s\n' "$FRONTEND_PORT" >> .env
           echo "keys written: $(grep -cE '^[A-Z]' .env)"
 
       - name: Test
@@ -82,7 +107,12 @@ jobs:
           # the release would silently take precedence over it.
           rm -f "$BUNDLE/.env"
 
+          # The user unit travels with the release; remote-release.sh installs it.
+          mkdir -p "$BUNDLE/.deploy"
+          cp deploy/consultancy-frontend.service "$BUNDLE/.deploy/"
+
           test -f "$BUNDLE/server.js"
+          test -f "$BUNDLE/.deploy/consultancy-frontend.service"
           test -d "$BUNDLE/.next/static"
           test -d "$BUNDLE/public"
 
@@ -95,6 +125,9 @@ jobs:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_PORT: ${{ vars.VPS_PORT }}
           VPS_USER: ${{ vars.VPS_USER }}
+          # Optional: the server's known_hosts line(s). Set it to pin the host
+          # key; without it the key is trusted on first use via ssh-keyscan.
+          VPS_KNOWN_HOSTS: ${{ vars.VPS_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
           mkdir -p ~/.ssh
@@ -131,24 +164,34 @@ jobs:
           EOF
           )
 
-          ssh-keyscan -p "$VPS_PORT" -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          test -s ~/.ssh/known_hosts || { echo "ssh-keyscan returned nothing" >&2; exit 1; }
+          if [ -n "$VPS_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$VPS_KNOWN_HOSTS" >> ~/.ssh/known_hosts
+          else
+            echo "::warning::VPS_KNOWN_HOSTS is not set; trusting the host key from ssh-keyscan."
+            ssh-keyscan -p "$VPS_PORT" -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          fi
+          test -s ~/.ssh/known_hosts || { echo "no known host key for the VPS" >&2; exit 1; }
 
           ssh vps 'echo "ssh reachable as $(whoami)"'
 
       - name: Upload environment file
-        env:
-          APP_ROOT: ${{ vars.VPS_APP_ROOT }}
         run: |
           set -euo pipefail
           # Piped through stdin so the value never appears in a command line,
-          # where 'ps' on the runner would expose it.
-          ssh vps "umask 077 && cat > '$APP_ROOT/shared/.env' && chmod 640 '$APP_ROOT/shared/.env'" < .env
+          # where 'ps' on the runner would expose it. Written to a temp file and
+          # renamed, so a cut connection never leaves a truncated .env behind.
+          ssh vps "
+            set -eu
+            umask 077
+            mkdir -p '$APP_ROOT/shared'
+            cat > '$APP_ROOT/shared/.env.tmp'
+            chmod 600 '$APP_ROOT/shared/.env.tmp'
+            mv '$APP_ROOT/shared/.env.tmp' '$APP_ROOT/shared/.env'
+          " < .env
 
       - name: Upload release bundle
         env:
-          APP_ROOT: ${{ vars.VPS_APP_ROOT }}
-          SHA: ${{ github.sha }}
+          SHA: ${{ steps.release.outputs.sha }}
         run: |
           set -euo pipefail
           scp release.tgz "vps:/tmp/release-$SHA.tgz"
@@ -161,12 +204,12 @@ jobs:
 
       - name: Activate release
         env:
-          SHA: ${{ github.sha }}
+          SHA: ${{ steps.release.outputs.sha }}
         run: |
           set -euo pipefail
           # 'bash -s' streams the script from this repo, so the server never
           # holds a stale copy of it.
-          ssh vps 'bash -s' -- "$SHA" < deploy/remote-release.sh
+          ssh vps 'bash -s' -- "$SHA" "$FRONTEND_PORT" < deploy/remote-release.sh
 
       - name: Remove credentials
         if: always()
