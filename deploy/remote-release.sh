@@ -152,9 +152,10 @@ fi
 
 if [ -z "$PREVIOUS_RELEASE" ]; then
   # First deploy: nothing to go back to. Stop the new release instead of
-  # leaving a broken service restart-looping.
-  echo "No previous release to roll back to; stopping $SERVICE_NAME." >&2
-  systemctl --user stop "$SERVICE_NAME" || true
+  # leaving a broken service restart-looping, and disable it so the next
+  # boot does not start it again.
+  echo "No previous release to roll back to; stopping and disabling $SERVICE_NAME." >&2
+  systemctl --user disable --now "$SERVICE_NAME" >/dev/null 2>&1 || true
   exit 1
 fi
 
