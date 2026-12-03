@@ -1,8 +1,8 @@
-# /etc/systemd/system/consultancy-frontend.service
+# systemd USER unit for otto_agent: ~/.config/systemd/user/consultancy-frontend.service
+# Shipped in the release bundle and installed by deploy/remote-release.sh.
+# Linger is on for otto_agent, so the service starts at boot without a login.
 [Unit]
 Description=Consultancy Frontend
-After=network-online.target
-Wants=network-online.target
 
 # Give up after 5 failed starts in a minute instead of restarting forever.
 # RestartSec=5 means the default 10s window never fills, so it is widened here.
@@ -12,24 +12,24 @@ StartLimitBurst=5
 [Service]
 Type=simple
 
-User=deployfe
-Group=deployfe
-WorkingDirectory=/srv/consultancy-frontend/current
-EnvironmentFile=/srv/consultancy-frontend/shared/.env
+WorkingDirectory=%h/apps/consultancy-frontend/current
 
-# Next.js reads these two directly; they are not part of the app's own config.
-Environment=PORT=3000
+# Next.js reads PORT and HOSTNAME directly. The fallback port is 3010 (3000 is
+# taken on the VPS); the deploy writes PORT from the FRONTEND_PORT repository
+# variable into .env, and EnvironmentFile= overrides Environment=.
+Environment=PORT=3010
 Environment=HOSTNAME=127.0.0.1
 Environment=NEXT_TELEMETRY_DISABLED=1
+# node lives in ~/.local/bin on this host; the user manager's PATH lacks it.
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=%h/apps/consultancy-frontend/shared/.env
 
 NoNewPrivileges=true
-PrivateTmp=true
-ProtectHome=true
 
-ExecStart=/usr/bin/node /srv/consultancy-frontend/current/server.js
+ExecStart=/usr/bin/env node %h/apps/consultancy-frontend/current/server.js
 
 Restart=on-failure
 RestartSec=5
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
