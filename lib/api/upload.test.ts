@@ -42,12 +42,9 @@ describe("buildUploadFormData", () => {
 });
 
 describe("toUploadTarget", () => {
-  it("uses the PUT fallback headers when the backend sends none", () => {
-    expect(toUploadTarget({ uploadUrl: "https://s3/put" }, { "Content-Type": "application/pdf" })).toEqual({
-      method: "PUT",
-      url: "https://s3/put",
-      headers: { "Content-Type": "application/pdf" },
-    });
+  it("rejects a response missing the signed fields", () => {
+    const response = JSON.parse('{"upload":{"url":"https://s3/bucket"}}');
+    expect(() => toUploadTarget(response)).toThrow("Missing presigned POST target");
   });
 });
 

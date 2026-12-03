@@ -202,7 +202,7 @@ export interface CreateDocumentUploadBody {
 
 export interface CreateDocumentUploadResponse {
   id: string;
-  // Presigned POST, or the deprecated PUT for an older backend (see upload.ts).
+  // Presigned POST target (the only upload method; see upload.ts).
   upload: UploadTarget;
 }
 

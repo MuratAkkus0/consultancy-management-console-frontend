@@ -125,10 +125,8 @@ export async function createKassenbuchEntry(input: {
       sizeBytes: pdf.size,
     }),
   });
-  // Presigned POST (S3 enforces the 10 MB limit and the PDF type), or the
-  // deprecated PUT for an older backend; see upload.ts.
   const upload = await uploadToStorage(
-    toUploadTarget(uploadFields, { "Content-Type": "application/pdf" }),
+    toUploadTarget(uploadFields),
     pdf,
     fileName
   );
