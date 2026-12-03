@@ -135,9 +135,9 @@ describe("createKassenbuchEntry", () => {
     expect(entry.id).toBe("inv-1");
   });
 
-  it("falls back to a PUT with a PDF content type and renames non-PDF file names", async () => {
+  it("renames non-PDF file names before uploading", async () => {
     fetchMock
-      .mockResolvedValueOnce({ invoice: invoice(), uploadUrl: "https://s3/put" })
+      .mockResolvedValueOnce({ invoice: invoice(), upload: { url: "https://s3/b", fields: {} } })
       .mockResolvedValueOnce(invoice());
     uploadMock.mockResolvedValueOnce({ ok: true });
 
@@ -147,9 +147,9 @@ describe("createKassenbuchEntry", () => {
     expect(body.fileName).toBe("beleg.pdf");
     expect(body.invoiceNumber).toBeNull();
     expect(uploadMock.mock.calls[0][0]).toEqual({
-      method: "PUT",
-      url: "https://s3/put",
-      headers: { "Content-Type": "application/pdf" },
+      method: "POST",
+      url: "https://s3/b",
+      fields: {},
     });
   });
 

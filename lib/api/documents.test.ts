@@ -36,13 +36,8 @@ describe("upload target from the create response", () => {
     delete (globalThis as { fetch?: unknown }).fetch;
   });
 
-  it("prefers the presigned POST", async () => {
-    fetchMock.mockResolvedValueOnce({
-      document: { id: "d1" },
-      upload: { url: "https://s3/bucket", fields },
-      uploadUrl: "https://s3/put",
-      uploadHeaders: signed,
-    });
+  it("returns the presigned POST target", async () => {
+    fetchMock.mockResolvedValueOnce({ document: { id: "d1" }, upload: { url: "https://s3/bucket", fields } });
 
     await expect(createDocumentUpload(body)).resolves.toEqual({
       id: "d1",
@@ -50,13 +45,11 @@ describe("upload target from the create response", () => {
     });
   });
 
-  it("falls back to the signed PUT for a backend without `upload`", async () => {
-    fetchMock.mockResolvedValueOnce({ document: { id: "d1" }, uploadUrl: "https://s3/put", uploadHeaders: signed });
-
-    await expect(createDocumentUpload(body)).resolves.toEqual({
-      id: "d1",
-      upload: { method: "PUT", url: "https://s3/put", headers: signed },
-    });
+  it("rejects a PUT-only response before contacting storage", async () => {
+    fetchMock.mockResolvedValueOnce({ document: { id: "d1" }, uploadUrl: "https://s3/put" });
+    globalThis.fetch = jest.fn();
+    await expect(createDocumentUpload(body)).rejects.toThrow("Missing presigned POST target");
+    expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 
   it("does the same for the consultant/admin create", async () => {
@@ -82,16 +75,5 @@ describe("upload target from the create response", () => {
     const form = init.body as FormData;
     expect([...form.keys()]).toEqual([...Object.keys(fields), "file"]);
     expect((form.get("file") as File).name).toBe("a.pdf");
-  });
-
-  it("still sends the signed headers with a PUT", async () => {
-    const put = jest.fn().mockResolvedValue({ ok: true });
-    (globalThis as { fetch?: unknown }).fetch = put;
-    const file = new File(["%PDF"], "a.pdf", { type: "application/pdf" });
-
-    await expect(
-      uploadDocumentFile({ method: "PUT", url: "https://s3/put", headers: signed }, file)
-    ).resolves.toEqual({ ok: true });
-    expect(put).toHaveBeenCalledWith("https://s3/put", { method: "PUT", headers: signed, body: file });
   });
 });

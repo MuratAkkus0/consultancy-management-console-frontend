@@ -3,25 +3,18 @@
 // The backend returns a presigned POST ({ upload: { url, fields } }) whose
 // signed policy pins the key, the Content-Type, server-side encryption and
 // content-length-range, so S3 itself refuses an oversize or wrongly typed file
-// before anything is stored. During rollout the backend also still sends the
-// deprecated presigned PUT (uploadUrl + uploadHeaders); a backend that does not
-// send `upload` yet is served through that PUT.
+// before anything is stored.
 
 export interface PresignedPost {
   url: string;
   fields: Record<string, string>;
 }
 
-// The upload part of a create response, in either backend version.
 export interface UploadResponseFields {
-  upload?: PresignedPost;
-  uploadUrl?: string;
-  uploadHeaders?: Record<string, string>;
+  upload: PresignedPost;
 }
 
-export type UploadTarget =
-  | { method: "POST"; url: string; fields: Record<string, string> }
-  | { method: "PUT"; url: string; headers: Record<string, string> };
+export type UploadTarget = PresignedPost & { method: "POST" };
 
 // Why S3 refused the file, for a user-facing message:
 // - tooLarge: over the size limit (EntityTooLarge) or empty (EntityTooSmall)
@@ -33,18 +26,11 @@ export type UploadResult =
   | { ok: true }
   | { ok: false; reason: UploadFailure; status: number };
 
-export function toUploadTarget(
-  res: UploadResponseFields,
-  fallbackHeaders: Record<string, string> = {}
-): UploadTarget {
-  if (res.upload?.url) {
-    return { method: "POST", url: res.upload.url, fields: res.upload.fields ?? {} };
+export function toUploadTarget({ upload }: UploadResponseFields): UploadTarget {
+  if (!upload?.url || !upload.fields) {
+    throw new Error("Missing presigned POST target");
   }
-  return {
-    method: "PUT",
-    url: res.uploadUrl ?? "",
-    headers: res.uploadHeaders ?? fallbackHeaders,
-  };
+  return { method: "POST", url: upload.url, fields: upload.fields };
 }
 
 // S3 reads the policy fields before the file and ignores every field after
@@ -92,17 +78,10 @@ export async function uploadToStorage(
 ): Promise<UploadResult> {
   let res: Response;
   try {
-    res =
-      target.method === "POST"
-        ? await fetch(target.url, {
-            method: "POST",
-            body: buildUploadFormData(target.fields, file, fileName),
-          })
-        : await fetch(target.url, {
-            method: "PUT",
-            headers: target.headers,
-            body: file,
-          });
+    res = await fetch(target.url, {
+      method: "POST",
+      body: buildUploadFormData(target.fields, file, fileName),
+    });
   } catch {
     return { ok: false, reason: "failed", status: 0 };
   }
