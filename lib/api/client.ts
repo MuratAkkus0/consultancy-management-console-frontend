@@ -27,10 +27,12 @@ export async function apiFetch<T>(
     Object.assign(headers, options.headers);
   }
 
+  // `headers` goes last: spreading `options` after it would replace the merged
+  // headers with the caller's and drop the JSON Content-Type.
   const res = await fetch(url, {
     credentials: "include",
-    headers,
     ...options,
+    headers,
   });
 
   if (!res.ok) {

@@ -1,0 +1,92 @@
+import { apiFetch, ApiError } from "./client";
+
+const json = (status: number, body: unknown) =>
+  ({
+    ok: status >= 200 && status < 300,
+    status,
+    json: () => Promise.resolve(body),
+  }) as unknown as Response;
+
+let fetchMock: jest.Mock;
+
+beforeEach(() => {
+  fetchMock = jest.fn();
+  (globalThis as { fetch?: unknown }).fetch = fetchMock;
+});
+
+afterEach(() => {
+  delete (globalThis as { fetch?: unknown }).fetch;
+});
+
+describe("apiFetch", () => {
+  it("calls the same-origin path with cookies and a JSON content type", async () => {
+    fetchMock.mockResolvedValue(json(200, { id: "u1" }));
+
+    await expect(apiFetch("/api/v1/me")).resolves.toEqual({ id: "u1" });
+
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe(`${window.location.origin}/api/v1/me`);
+    expect(init.credentials).toBe("include");
+    expect(init.headers).toEqual({ "Content-Type": "application/json" });
+  });
+
+  it("passes method and body through", async () => {
+    fetchMock.mockResolvedValue(json(201, { ok: true }));
+
+    await apiFetch("/api/v1/things", { method: "POST", body: '{"a":1}' });
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(init.method).toBe("POST");
+    expect(init.body).toBe('{"a":1}');
+  });
+
+  it("merges caller headers with the JSON default instead of replacing it", async () => {
+    fetchMock.mockResolvedValue(json(200, {}));
+
+    await apiFetch("/api/v1/me", { headers: { "X-Request-Id": "r1" } });
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(init.headers).toEqual({
+      "Content-Type": "application/json",
+      "X-Request-Id": "r1",
+    });
+  });
+
+  it("returns undefined for 204 No Content without reading the body", async () => {
+    const res = { ok: true, status: 204, json: jest.fn() };
+    fetchMock.mockResolvedValue(res);
+
+    await expect(apiFetch("/api/v1/x", { method: "DELETE" })).resolves.toBeUndefined();
+    expect(res.json).not.toHaveBeenCalled();
+  });
+
+  it("maps an error response to ApiError with the server message and issues", async () => {
+    const issues = [{ path: ["email"], message: "Invalid" }];
+    fetchMock.mockResolvedValue(json(422, { error: "Validation failed", issues }));
+
+    const err = await apiFetch("/api/v1/me").catch((e: unknown) => e);
+
+    expect(err).toBeInstanceOf(ApiError);
+    expect(err).toMatchObject({ name: "ApiError", status: 422, message: "Validation failed", issues });
+  });
+
+  it("falls back to a generic message when the error body is not JSON", async () => {
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 502,
+      json: () => Promise.reject(new SyntaxError("Unexpected token <")),
+    });
+
+    await expect(apiFetch("/api/v1/me")).rejects.toMatchObject({
+      status: 502,
+      message: "Request failed (502)",
+      issues: undefined,
+    });
+  });
+
+  it("lets a network failure propagate", async () => {
+    fetchMock.mockRejectedValue(new TypeError("Failed to fetch"));
+
+    await expect(apiFetch("/api/v1/me")).rejects.toThrow("Failed to fetch");
+  });
+});
