@@ -419,7 +419,9 @@ export async function addPayment(studentId: string, payment: Payment): Promise<v
 
   try {
     const created = await apiCreatePayment({
-      studentId,
+      // The backend expects the student's user id; `studentId` here is the
+      // local (student profile) id, like in addApplication/addAppointment.
+      studentId: s?.userId ?? studentId,
       amount: payment.amount,
       currency: payment.currency || "EUR",
       note: payment.description,

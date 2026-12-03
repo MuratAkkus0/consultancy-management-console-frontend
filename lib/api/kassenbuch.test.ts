@@ -1,0 +1,198 @@
+import { apiFetch, ApiError } from "./client";
+import {
+  createKassenbuchEntry,
+  deleteKassenbuchEntry,
+  getKassenbuchEntries,
+  getKassenbuchFileUrl,
+  toKassenbuchEntry,
+  type ApiInvoice,
+} from "./kassenbuch";
+import { uploadToStorage } from "./upload";
+
+jest.mock("./client", () => {
+  const actual = jest.requireActual("./client");
+  return { ...actual, apiFetch: jest.fn() };
+});
+jest.mock("./upload", () => {
+  const actual = jest.requireActual("./upload");
+  return { ...actual, uploadToStorage: jest.fn() };
+});
+
+const fetchMock = apiFetch as jest.Mock;
+const uploadMock = uploadToStorage as jest.Mock;
+
+const invoice = (over: Partial<ApiInvoice> = {}): ApiInvoice => ({
+  id: "inv-1",
+  type: "income",
+  title: "Beratung",
+  description: null,
+  invoiceNumber: "R-1",
+  amount: "120.50",
+  currency: "EUR",
+  // 23:30 UTC on Jan 31 is already Feb 1 in Berlin.
+  invoiceDate: "2026-01-31T23:30:00.000Z",
+  fileName: "r1.pdf",
+  mimeType: "application/pdf",
+  sizeBytes: 10,
+  uploadStatus: "uploaded",
+  createdAt: "2026-02-01T00:00:00.000Z",
+  ...over,
+});
+
+const pdf = (size = 4) => new Blob(["x".repeat(size)], { type: "application/pdf" });
+
+const baseInput = {
+  type: "income" as const,
+  title: "Beratung",
+  description: "",
+  amount: 120.5,
+  currency: "€",
+  date: "2026-02-01",
+  clientId: "c1",
+  invoiceNumber: " R-1 ",
+};
+
+beforeEach(() => {
+  fetchMock.mockReset();
+  uploadMock.mockReset();
+});
+
+describe("toKassenbuchEntry", () => {
+  it("converts amount to a number, the currency code to a symbol and the date to Berlin time", () => {
+    expect(toKassenbuchEntry(invoice())).toEqual({
+      id: "inv-1",
+      type: "income",
+      title: "Beratung",
+      description: "",
+      invoiceNumber: "R-1",
+      amount: 120.5,
+      currency: "€",
+      date: "2026-02-01",
+      fileName: "r1.pdf",
+      fileType: "application/pdf",
+      createdAt: "2026-02-01T00:00:00.000Z",
+    });
+  });
+
+  it("keeps an unknown currency code as-is", () => {
+    expect(toKassenbuchEntry(invoice({ currency: "CHF" })).currency).toBe("CHF");
+  });
+});
+
+describe("getKassenbuchEntries", () => {
+  it("loads pages until page * limit covers the total", async () => {
+    fetchMock
+      .mockResolvedValueOnce({ data: [invoice({ id: "a" })], pagination: { page: 1, limit: 1, total: 2 }, summary: [] })
+      .mockResolvedValueOnce({ data: [invoice({ id: "b" })], pagination: { page: 2, limit: 1, total: 2 }, summary: [] });
+
+    const entries = await getKassenbuchEntries();
+
+    expect(entries.map((e) => e.id)).toEqual(["a", "b"]);
+    expect(fetchMock.mock.calls.map(([p]) => p)).toEqual([
+      "/api/v1/invoices?page=1&limit=100",
+      "/api/v1/invoices?page=2&limit=100",
+    ]);
+  });
+
+  it("stops on an empty page", async () => {
+    fetchMock.mockResolvedValueOnce({ data: [], pagination: { page: 1, limit: 100, total: 5 }, summary: [] });
+    await expect(getKassenbuchEntries()).resolves.toEqual([]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("createKassenbuchEntry", () => {
+  it("creates the invoice, uploads the PDF and confirms it", async () => {
+    fetchMock
+      .mockResolvedValueOnce({ invoice: invoice({ uploadStatus: "pending" }), upload: { url: "https://s3/b", fields: { key: "k" } } })
+      .mockResolvedValueOnce(invoice());
+    uploadMock.mockResolvedValueOnce({ ok: true });
+    const file = pdf();
+
+    const entry = await createKassenbuchEntry({ ...baseInput, file, fileName: "scan.PDF" });
+
+    const [createPath, createInit] = fetchMock.mock.calls[0];
+    expect(createPath).toBe("/api/v1/invoices");
+    expect(createInit.method).toBe("POST");
+    expect(JSON.parse(createInit.body)).toEqual({
+      type: "income",
+      title: "Beratung",
+      description: null,
+      invoiceNumber: "R-1",
+      amount: 120.5,
+      currency: "EUR",
+      invoiceDate: "2026-02-01T12:00:00.000Z",
+      fileName: "scan.PDF",
+      mimeType: "application/pdf",
+      sizeBytes: file.size,
+    });
+    expect(uploadMock).toHaveBeenCalledWith(
+      { method: "POST", url: "https://s3/b", fields: { key: "k" } },
+      file,
+      "scan.PDF"
+    );
+    expect(fetchMock.mock.calls[1]).toEqual(["/api/v1/invoices/inv-1/confirm", { method: "POST" }]);
+    expect(entry.id).toBe("inv-1");
+  });
+
+  it("falls back to a PUT with a PDF content type and renames non-PDF file names", async () => {
+    fetchMock
+      .mockResolvedValueOnce({ invoice: invoice(), uploadUrl: "https://s3/put" })
+      .mockResolvedValueOnce(invoice());
+    uploadMock.mockResolvedValueOnce({ ok: true });
+
+    await createKassenbuchEntry({ ...baseInput, type: "expense", invoiceNumber: undefined, file: pdf(), fileName: "beleg.jpeg" });
+
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.fileName).toBe("beleg.pdf");
+    expect(body.invoiceNumber).toBeNull();
+    expect(uploadMock.mock.calls[0][0]).toEqual({
+      method: "PUT",
+      url: "https://s3/put",
+      headers: { "Content-Type": "application/pdf" },
+    });
+  });
+
+  it.each([
+    ["tooLarge", 400, "PDF en fazla 10 MB olabilir."],
+    ["rejected", 403, "PDF yüklenemedi: dosya reddedildi. Lütfen geçerli bir PDF ile tekrar deneyin."],
+    ["failed", 0, "PDF yüklenemedi. Lütfen tekrar deneyin."],
+  ])("maps a %s upload to an ApiError and does not confirm", async (reason, status, message) => {
+    fetchMock.mockResolvedValueOnce({ invoice: invoice(), upload: { url: "https://s3/b", fields: {} } });
+    uploadMock.mockResolvedValueOnce({ ok: false, reason, status });
+
+    const err = await createKassenbuchEntry({ ...baseInput, file: pdf() }).catch((e: unknown) => e);
+
+    expect(err).toBeInstanceOf(ApiError);
+    expect(err).toMatchObject({ status, message });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects a missing file, a non-PDF, an oversize PDF and income without invoice number before any request", async () => {
+    await expect(createKassenbuchEntry({ ...baseInput, file: null })).rejects.toThrow("PDF document required");
+    await expect(
+      createKassenbuchEntry({ ...baseInput, file: new Blob(["x"], { type: "text/plain" }) })
+    ).rejects.toThrow("PDF must be at most 10 MB");
+    await expect(
+      createKassenbuchEntry({ ...baseInput, file: pdf(10 * 1024 * 1024 + 1) })
+    ).rejects.toThrow("PDF must be at most 10 MB");
+    await expect(
+      createKassenbuchEntry({ ...baseInput, invoiceNumber: "  ", file: pdf() })
+    ).rejects.toThrow("Invoice number required for income");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("delete and download", () => {
+  it("encodes the id in the path", async () => {
+    fetchMock.mockResolvedValueOnce(undefined).mockResolvedValueOnce({ url: "https://s3/signed" });
+
+    await deleteKassenbuchEntry("a/b");
+    await expect(getKassenbuchFileUrl("a/b")).resolves.toBe("https://s3/signed");
+
+    expect(fetchMock.mock.calls).toEqual([
+      ["/api/v1/invoices/a%2Fb", { method: "DELETE" }],
+      ["/api/v1/invoices/a%2Fb/download-url"],
+    ]);
+  });
+});

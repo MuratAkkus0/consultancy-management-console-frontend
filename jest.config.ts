@@ -27,8 +27,19 @@ const config: Config = {
   // Indicates whether the coverage information should be collected while executing the test
   // collectCoverage: false,
 
-  // An array of glob patterns indicating a set of files for which coverage information should be collected
-  // collectCoverageFrom: undefined,
+  // Files coverage is collected from. Listing them makes files no test imports
+  // count as 0% instead of being left out of the report.
+  collectCoverageFrom: [
+    "lib/**/*.{ts,tsx}",
+    "hooks/**/*.{ts,tsx}",
+    "app/**/*.{ts,tsx}",
+    "components/**/*.{ts,tsx}",
+    "!**/*.d.ts",
+    "!**/*.test.{ts,tsx}",
+    "!**/node_modules/**",
+    "!**/.next/**",
+    "!**/graphify-out/**",
+  ],
 
   // The directory where Jest should output its coverage files
   // coverageDirectory: undefined,
@@ -42,15 +53,20 @@ const config: Config = {
   coverageProvider: "v8",
 
   // A list of reporter names that Jest uses when writing coverage reports
-  // coverageReporters: [
-  //   "json",
-  //   "text",
-  //   "lcov",
-  //   "clover"
-  // ],
+  coverageReporters: ["text", "text-summary", "json-summary", "lcov"],
 
-  // An object that configures minimum threshold enforcement for coverage results
-  // coverageThreshold: undefined,
+  // Minimum coverage for the business/API logic, enforced on `jest --coverage`
+  // (npm run test:coverage, run in CI). Directory keys are aggregated over the
+  // whole directory. Set 1-2 points under the level reached in AKK-186
+  // (lib 69.13% lines, hooks 98.83% lines); raise them as coverage grows,
+  // never lower them to get a PR through. app/ and components/ are reported
+  // but have no threshold yet.
+  coverageThreshold: {
+    // Files outside lib/ and hooks/ (app/, components/): no minimum yet.
+    global: {},
+    "./lib/": { lines: 67, statements: 67, functions: 92, branches: 75 },
+    "./hooks/": { lines: 97, statements: 97, functions: 98, branches: 93 },
+  },
 
   // A path to a custom dependency extractor
   // dependencyExtractor: undefined,
