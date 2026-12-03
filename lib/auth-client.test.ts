@@ -14,6 +14,8 @@ function load(env: Record<string, string | undefined>) {
   process.env = { ...ENV, ...env };
   let mod: typeof import("./auth-client") | undefined;
   jest.isolateModules(() => {
+    // Fresh module instance per test; isolateModules needs a synchronous require.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     mod = require("./auth-client");
   });
   return mod!;

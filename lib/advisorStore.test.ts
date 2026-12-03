@@ -45,6 +45,8 @@ type Store = typeof import("./advisorStore");
 function load(): Store {
   let mod: Store | undefined;
   jest.isolateModules(() => {
+    // Fresh module instance per test; isolateModules needs a synchronous require.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     mod = require("./advisorStore");
   });
   return mod!;
