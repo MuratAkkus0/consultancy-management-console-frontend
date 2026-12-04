@@ -1,16 +1,12 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site-config";
+import { fetchBlogSitemap } from "@/lib/site-content/public";
+import { buildSitemap } from "@/lib/site-content/sitemap";
 
-// Only the legal pages are public; everything else sits behind a login.
-const STATIC_PATHS = ["/impressum", "/datenschutz", "/agb"] as const;
+// Public content pages, published blog posts (backend sitemap endpoint) and
+// the legal pages. Regenerated at most once a minute.
+export const revalidate = 60;
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
-  return STATIC_PATHS.map((path) => ({
-    url: `${SITE_URL}${path}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.3,
-  }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const blog = await fetchBlogSitemap();
+  return buildSitemap(blog.ok ? blog.data.data : []);
 }

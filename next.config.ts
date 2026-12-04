@@ -181,6 +181,15 @@ if (backendUrl) {
       source: "/api/v1/conversations",
       destination: `${backendUrl}/api/v1/conversations`,
     },
+    // Site content management + public content/media (AKK-322).
+    {
+      source: "/api/v1/site-content/:path*",
+      destination: `${backendUrl}/api/v1/site-content/:path*`,
+    },
+    {
+      source: "/api/v1/public/:path*",
+      destination: `${backendUrl}/api/v1/public/:path*`,
+    },
   ];
 }
 

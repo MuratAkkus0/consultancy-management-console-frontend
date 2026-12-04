@@ -25,6 +25,11 @@
       "title": "Seite nicht gefunden",
       "description": "Die gesuchte Seite wurde möglicherweise verschoben oder entfernt.",
       "homeLink": "Zurück zur Startseite"
+    },
+    "contentUnavailable": {
+      "title": "Dieser Inhalt kann gerade nicht geladen werden",
+      "description": "Bitte versuchen Sie es in ein paar Minuten erneut.",
+      "allCategories": "Alle"
     }
   },
   "footer": {
@@ -186,7 +191,8 @@
       "adminCourses": "Kurse",
       "advisorCourses": "Meine Kurse",
       "logout": "Abmelden",
-      "kassenbuch": "Kassenbuch"
+      "kassenbuch": "Kassenbuch",
+      "siteContent": "Website-Inhalte"
     },
     "routes": {
       "dashboard": "Dashboard",
@@ -816,7 +822,9 @@
     "defaultTitle": "Berater",
     "activated": "Aktiviert",
     "deactivated": "Deaktiviert",
-    "deactivate": "Deaktivieren"
+    "deactivate": "Deaktivieren",
+    "contentPermission": "Darf Inhalte bearbeiten",
+    "contentPermissionError": "Inhaltsberechtigung konnte nicht geändert werden."
   },
   "adminStudentsPage": {
     "deleted": "Schüler gelöscht.",
@@ -1005,6 +1013,146 @@
       "notAssignedDesc": "Diese Seite bleibt leer, bis Ihnen ein Berater zugewiesen wird.",
       "assignedDate": "Zuweisungsdatum",
       "sendMessage": "Nachricht Senden"
+    }
+  },
+  "siteContent": {
+    "title": "Website-Inhalte",
+    "description": "Texte der öffentlichen Seiten, Blogbeiträge, Kategorien und Autoren verwalten.",
+    "tabs": {
+      "pages": "Seiten",
+      "blog": "Blog",
+      "categories": "Kategorien",
+      "authors": "Autoren"
+    },
+    "forbidden": {
+      "title": "Kein Zugriff auf diesen Bereich",
+      "description": "Website-Inhalte können nur Administratoren und von ihnen berechtigte Berater bearbeiten.",
+      "back": "Zurück zum Dashboard"
+    },
+    "status": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "missing": "Fehlt"
+    },
+    "pages": {
+      "page": "Seite",
+      "updatedAt": "Zuletzt geändert",
+      "adminOnly": "Nur Administratoren"
+    },
+    "pageNames": {
+      "home": "Startseite",
+      "services": "Leistungen",
+      "pricing": "Preise",
+      "about": "Über uns",
+      "contact": "Kontakt",
+      "success-stories": "Erfolgsgeschichten",
+      "blog-page": "Blogseite",
+      "header": "Kopfzeile",
+      "footer": "Fußzeile",
+      "global-seo": "Globale SEO",
+      "impressum": "Impressum",
+      "datenschutz": "Datenschutz",
+      "agb": "AGB"
+    },
+    "actions": {
+      "edit": "Bearbeiten",
+      "save": "Speichern",
+      "saveDraft": "Als Entwurf speichern",
+      "publish": "Veröffentlichen",
+      "unpublish": "Zurückziehen",
+      "preview": "Vorschau",
+      "closePreview": "Vorschau schließen",
+      "delete": "Löschen",
+      "cancel": "Abbrechen"
+    },
+    "errors": {
+      "load": "Inhalt konnte nicht geladen werden.",
+      "save": "Speichern fehlgeschlagen.",
+      "preview": "Vorschau konnte nicht geladen werden.",
+      "unknownPage": "Unbekannte Seite."
+    },
+    "editor": {
+      "locale": "Sprache",
+      "unsaved": "Ungespeicherte Änderungen",
+      "newLocale": "In dieser Sprache gibt es noch keinen Inhalt. Das Formular wurde leer mit der Struktur einer anderen Sprache geöffnet; beim Speichern wird er angelegt.",
+      "discardConfirm": "Ungespeicherte Änderungen gehen verloren. Fortfahren?",
+      "savedDraft": "Gespeichert.",
+      "published": "Veröffentlicht.",
+      "unpublished": "Zurückgezogen; die Seite ist jetzt ein Entwurf.",
+      "previewNote": "Die Vorschau zeigt die gespeicherte Fassung mit den Komponenten der öffentlichen Website.",
+      "previewUnsaved": "Ungespeicherte Änderungen sind nicht in der Vorschau."
+    },
+    "form": {
+      "addItem": "Eintrag hinzufügen",
+      "removeItem": "Eintrag entfernen",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "empty": "Diese Seite hat keine bearbeitbaren Felder."
+    },
+    "blog": {
+      "locale": "Sprache",
+      "status": "Status",
+      "all": "Alle",
+      "new": "Neuer Beitrag",
+      "edit": "Beitrag bearbeiten",
+      "empty": "Noch keine Beiträge.",
+      "titleCol": "Titel",
+      "deleteTitle": "Beitrag löschen?",
+      "deleteMessage": "\"{title}\" wird endgültig gelöscht.",
+      "write": "Schreiben",
+      "preview": "Vorschau",
+      "markdownHint": "Markdown wird unterstützt; HTML wird nicht dargestellt.",
+      "fields": {
+        "title": "Titel",
+        "slug": "URL (Slug)",
+        "excerpt": "Kurzfassung",
+        "body": "Inhalt (Markdown)",
+        "category": "Kategorie",
+        "author": "Autor",
+        "cover": "Titelbild",
+        "metaTitle": "Meta-Titel",
+        "metaDescription": "Meta-Beschreibung"
+      }
+    },
+    "validation": {
+      "titleRequired": "Titel ist erforderlich.",
+      "titleTooLong": "Der Titel ist zu lang.",
+      "slugRequired": "URL ist erforderlich.",
+      "slugInvalid": "Die URL darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten.",
+      "slugTaken": "Diese URL wird in dieser Sprache bereits verwendet.",
+      "bodyRequired": "Inhalt ist erforderlich.",
+      "bodyTooLong": "Der Inhalt darf höchstens 100.000 Zeichen lang sein.",
+      "nameRequired": "Mindestens einen Namen eingeben."
+    },
+    "upload": {
+      "choose": "Bild auswählen",
+      "uploading": "Wird hochgeladen…",
+      "remove": "Bild entfernen",
+      "hint": "JPEG, PNG oder WebP, bis 5 MB.",
+      "wrongType": "Nur JPEG, PNG oder WebP können hochgeladen werden.",
+      "tooLarge": "Die Datei ist größer als 5 MB.",
+      "rejected": "Der Speicher hat die Datei abgelehnt (falscher Typ oder Link abgelaufen). Bitte erneut versuchen.",
+      "failed": "Der Upload ist fehlgeschlagen."
+    },
+    "categories": {
+      "description": "Kategorien für Blogbeiträge, mit einem Namen je Sprache.",
+      "new": "Neue Kategorie",
+      "edit": "Kategorie bearbeiten",
+      "name": "Name",
+      "empty": "Noch keine Kategorien.",
+      "deleteTitle": "Kategorie löschen?",
+      "deleteMessage": "Beiträge dieser Kategorie bleiben erhalten, ohne Kategorie."
+    },
+    "authors": {
+      "description": "Autoren, die bei Blogbeiträgen angezeigt werden.",
+      "new": "Neuer Autor",
+      "edit": "Autor bearbeiten",
+      "name": "Name",
+      "bio": "Kurzbiografie",
+      "avatar": "Profilbild",
+      "empty": "Noch keine Autoren.",
+      "deleteTitle": "Autor löschen?",
+      "deleteMessage": "Beiträge dieses Autors bleiben erhalten, ohne Autor."
     }
   }
 }

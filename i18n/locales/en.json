@@ -25,6 +25,11 @@
       "title": "Page not found",
       "description": "The page you're looking for may have moved or been removed.",
       "homeLink": "Back to Home"
+    },
+    "contentUnavailable": {
+      "title": "This content can't be loaded right now",
+      "description": "Please try again in a few minutes.",
+      "allCategories": "All"
     }
   },
   "footer": {
@@ -186,7 +191,8 @@
       "adminCourses": "Courses",
       "advisorCourses": "My Courses",
       "logout": "Log Out",
-      "kassenbuch": "Kassenbuch"
+      "kassenbuch": "Kassenbuch",
+      "siteContent": "Site Content"
     },
     "routes": {
       "dashboard": "Dashboard",
@@ -816,7 +822,9 @@
     "defaultTitle": "Advisor",
     "activated": "Activated",
     "deactivated": "Deactivated",
-    "deactivate": "Deactivate"
+    "deactivate": "Deactivate",
+    "contentPermission": "Can edit content",
+    "contentPermissionError": "Could not change the content permission."
   },
   "adminStudentsPage": {
     "deleted": "Student deleted.",
@@ -1005,6 +1013,146 @@
       "notAssignedDesc": "This page will remain empty until an advisor is assigned to you.",
       "assignedDate": "Assignment Date",
       "sendMessage": "Send Message"
+    }
+  },
+  "siteContent": {
+    "title": "Site Content",
+    "description": "Manage the text of the public pages, blog posts, categories and authors.",
+    "tabs": {
+      "pages": "Pages",
+      "blog": "Blog",
+      "categories": "Categories",
+      "authors": "Authors"
+    },
+    "forbidden": {
+      "title": "You don't have access to this area",
+      "description": "Only admins and consultants an admin has authorised can edit site content.",
+      "back": "Back to dashboard"
+    },
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "missing": "Missing"
+    },
+    "pages": {
+      "page": "Page",
+      "updatedAt": "Last updated",
+      "adminOnly": "Admin only"
+    },
+    "pageNames": {
+      "home": "Home",
+      "services": "Services",
+      "pricing": "Pricing",
+      "about": "About",
+      "contact": "Contact",
+      "success-stories": "Success stories",
+      "blog-page": "Blog page",
+      "header": "Header",
+      "footer": "Footer",
+      "global-seo": "Global SEO",
+      "impressum": "Impressum",
+      "datenschutz": "Datenschutz",
+      "agb": "AGB"
+    },
+    "actions": {
+      "edit": "Edit",
+      "save": "Save",
+      "saveDraft": "Save as draft",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "preview": "Preview",
+      "closePreview": "Close preview",
+      "delete": "Delete",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "load": "Could not load the content.",
+      "save": "Could not save.",
+      "preview": "Could not load the preview.",
+      "unknownPage": "Unknown page."
+    },
+    "editor": {
+      "locale": "Language",
+      "unsaved": "Unsaved changes",
+      "newLocale": "There is no content in this language yet. The form opened empty with another language's structure; it is created when you save.",
+      "discardConfirm": "Unsaved changes will be lost. Continue?",
+      "savedDraft": "Saved.",
+      "published": "Published.",
+      "unpublished": "Unpublished; the page is a draft now.",
+      "previewNote": "The preview shows the saved version with the public site's components.",
+      "previewUnsaved": "Unsaved changes are not in the preview."
+    },
+    "form": {
+      "addItem": "Add item",
+      "removeItem": "Remove item",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "empty": "This page has no fields to edit."
+    },
+    "blog": {
+      "locale": "Language",
+      "status": "Status",
+      "all": "All",
+      "new": "New post",
+      "edit": "Edit post",
+      "empty": "No posts yet.",
+      "titleCol": "Title",
+      "deleteTitle": "Delete this post?",
+      "deleteMessage": "\"{title}\" will be deleted permanently.",
+      "write": "Write",
+      "preview": "Preview",
+      "markdownHint": "Markdown is supported; HTML is not rendered.",
+      "fields": {
+        "title": "Title",
+        "slug": "URL (slug)",
+        "excerpt": "Excerpt",
+        "body": "Body (Markdown)",
+        "category": "Category",
+        "author": "Author",
+        "cover": "Cover image",
+        "metaTitle": "Meta title",
+        "metaDescription": "Meta description"
+      }
+    },
+    "validation": {
+      "titleRequired": "Title is required.",
+      "titleTooLong": "Title is too long.",
+      "slugRequired": "URL is required.",
+      "slugInvalid": "The URL may only contain lowercase letters, digits and hyphens.",
+      "slugTaken": "This URL is already used in this language.",
+      "bodyRequired": "Body is required.",
+      "bodyTooLong": "The body can be at most 100,000 characters.",
+      "nameRequired": "Enter at least one name."
+    },
+    "upload": {
+      "choose": "Choose image",
+      "uploading": "Uploading…",
+      "remove": "Remove image",
+      "hint": "JPEG, PNG or WebP, up to 5 MB.",
+      "wrongType": "Only JPEG, PNG or WebP can be uploaded.",
+      "tooLarge": "The file is larger than 5 MB.",
+      "rejected": "Storage refused the file (type mismatch or the link expired). Please try again.",
+      "failed": "The upload failed."
+    },
+    "categories": {
+      "description": "Blog post categories, with a name per language.",
+      "new": "New category",
+      "edit": "Edit category",
+      "name": "Name",
+      "empty": "No categories yet.",
+      "deleteTitle": "Delete this category?",
+      "deleteMessage": "Posts in this category are kept, without a category."
+    },
+    "authors": {
+      "description": "Authors shown on blog posts.",
+      "new": "New author",
+      "edit": "Edit author",
+      "name": "Name",
+      "bio": "Short bio",
+      "avatar": "Profile image",
+      "empty": "No authors yet.",
+      "deleteTitle": "Delete this author?",
+      "deleteMessage": "This author's posts are kept, without an author."
     }
   }
 }

@@ -12,6 +12,8 @@ export interface AdvisorInfo {
   assignedDate: string;
   password: string;
   isActive?: boolean;
+  /** Site content permission (AKK-322). */
+  canManageContent?: boolean;
 }
 
 export interface AdvisorNote {

@@ -17,12 +17,14 @@ import {
   UserCog,
   Users,
   Receipt,
+  Globe,
 } from "lucide-react";
 import { signOut, useSession } from "@/lib/auth-client";
 import { resetSocket } from "@/hooks/useSocket";
 import { getMyConsultant } from "@/lib/api/me";
 import { detachPushSubscriptionOnLogout } from "@/lib/api/push";
 import { SITE_NAME } from "@/lib/site-config";
+import { useContentAccess } from "@/components/site-content/admin/useContentAccess";
 
 interface MenuItem {
   key: string;
@@ -45,6 +47,9 @@ export default function DashboardSidebar() {
     ? (session.user as Record<string, unknown>)?.role as string | undefined
     : undefined;
   const hasConsultant = role !== "student" ? true : consultantState;
+  // "Site content": admins, and consultants an admin has granted it to.
+  const contentAccess = useContentAccess();
+  const siteContentItem: MenuItem = { key: 'siteContent', href: '/dashboard/site-content', icon: Globe };
 
   useEffect(() => {
     if (role !== "student") return;
@@ -63,6 +68,7 @@ export default function DashboardSidebar() {
     { key: 'adminPayments', href: '/dashboard/admin/payments', icon: CreditCard },
     { key: 'kassenbuch', href: '/dashboard/admin/kassenbuch', icon: Receipt, translationNs: 'kassenbuch' },
     { key: 'rechnung', href: '/dashboard/admin/rechnung', icon: FileText, label: 'Rechnung' },
+    siteContentItem,
     { key: 'profilim', href: '/dashboard/profile', icon: UserCog },
   ];
 
@@ -84,6 +90,7 @@ export default function DashboardSidebar() {
     { key: 'advisorStudents', href: '/dashboard/danisman-ogrenciler', icon: Users },
     { key: 'advisorAppointments', href: '/dashboard/danisman-randevular', icon: CalendarCheck },
     { key: 'advisorMessages', href: '/dashboard/danisman-mesajlar', icon: MessageSquare },
+    ...(contentAccess.status === "allowed" ? [siteContentItem] : []),
     { key: 'profilim', href: '/dashboard/profile', icon: UserCog },
   ];
 

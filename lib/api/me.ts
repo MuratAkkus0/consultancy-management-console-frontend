@@ -161,6 +161,8 @@ export interface MeResponse {
     [key: string]: unknown;
   } | null;
   adminProfile?: unknown | null;
+  /** Site content access (AKK-322): always true for admins. */
+  canManageContent?: boolean;
 }
 
 export async function getMe(): Promise<MeResponse> {

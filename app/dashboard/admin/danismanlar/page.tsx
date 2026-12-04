@@ -2,13 +2,15 @@
 
 import { useState, useEffect } from "react";
 import { useTranslations } from "@/i18n/client";
-import { loadAdvisors, addAdvisor, deleteAdvisor, updateAdvisor, toggleAdvisorActive } from "@/lib/adminStore";
+import { loadAdvisors, addAdvisor, deleteAdvisor, updateAdvisor, toggleAdvisorActive, setCachedAdvisorContentPermission } from "@/lib/adminStore";
 import { getConsultantById } from "@/lib/api/consultants";
 import type { AdvisorInfo } from "@/types/advisor";
 import { Users, Mail, Phone, Plus, X, Check, PowerOff, Power, Pencil, Trash2, Eye, EyeOff } from "lucide-react";
 import Link from "next/link";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import PageTitle from "@/app/dashboard/_component/PageTitle";
+import ContentPermissionSwitch from "@/components/site-content/admin/ContentPermissionSwitch";
+import { useSession } from "@/lib/auth-client";
 
 type AdvisorRow = AdvisorInfo & { studentCount: number };
 
@@ -23,6 +25,8 @@ export default function AdminAdvisors() {
   const [togglingId, setTogglingId] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<{ advisorId: string; advisorName: string } | null>(null);
   const [editing, setEditing] = useState<AdvisorRow | null>(null);
+  const { data: session } = useSession();
+  const viewerRole = (session?.user as { role?: string } | undefined)?.role;
 
   useEffect(() => {
     loadAdvisors().then((data) => {
@@ -293,6 +297,18 @@ export default function AdminAdvisors() {
                     </button>
                   </div>
                 </div>
+                <ContentPermissionSwitch
+                  // GET /consultants returns users, so `id` is the user id;
+                  // `userId` wins if a profile-shaped row ever carries one.
+                  consultantUserId={a.userId || a.id}
+                  viewerRole={viewerRole}
+                  viewerUserId={session?.user.id}
+                  checked={a.canManageContent === true}
+                  onChange={(next) => {
+                    setCachedAdvisorContentPermission(a.id, next);
+                    setAdvisors((rows) => rows.map((row) => (row.id === a.id ? { ...row, canManageContent: next } : row)));
+                  }}
+                />
               </div>
             );
           })}

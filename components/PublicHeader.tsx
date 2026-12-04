@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "@/i18n/client";
 import { isLocale, type Locale } from "@/i18n/config";
 import { SITE_NAME } from "@/lib/site-config";
+import { SiteNav, type NavLink } from "@/components/site-content/views/SiteChrome";
 
 const LANGUAGE_OPTIONS: { value: Locale; label: string }[] = [
   { value: "tr", label: "Türkçe" },
@@ -11,7 +12,7 @@ const LANGUAGE_OPTIONS: { value: Locale; label: string }[] = [
   { value: "de", label: "Deutsch" },
 ];
 
-export default function PublicHeader() {
+export default function PublicHeader({ navLinks = [] }: { navLinks?: NavLink[] }) {
   const t = useTranslations("footer");
   const { locale, setLocale, isPending } = useLocale();
 
@@ -25,6 +26,8 @@ export default function PublicHeader() {
             {SITE_NAME}
           </span>
         </Link>
+
+        <SiteNav links={navLinks} />
 
         <div>
           <label className="sr-only" htmlFor="public-language-select">

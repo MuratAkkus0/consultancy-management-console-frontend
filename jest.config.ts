@@ -220,4 +220,55 @@ const config: Config = {
   // watchman: true,
 };
 
-export default createJestConfig(config);
+// react-markdown and the unified/remark/rehype stack it pulls in ship as ESM
+// only. next/jest ignores node_modules when transforming, so these packages
+// are let through to the SWC transform (AKK-322 Markdown rendering).
+const ESM_PACKAGES = [
+  "react-markdown",
+  "remark-[^/]+",
+  "rehype-[^/]+",
+  "unified",
+  "bail",
+  "devlop",
+  "is-plain-obj",
+  "trough",
+  "vfile[^/]*",
+  "unist-[^/]+",
+  "mdast-[^/]+",
+  "micromark[^/]*",
+  "hast-[^/]+",
+  "hastscript",
+  "html-url-attributes",
+  "decode-named-character-reference",
+  "character-entities[^/]*",
+  "character-reference-invalid",
+  "is-alphabetical",
+  "is-alphanumerical",
+  "is-decimal",
+  "is-hexadecimal",
+  "property-information",
+  "space-separated-tokens",
+  "comma-separated-tokens",
+  "web-namespaces",
+  "zwitch",
+  "longest-streak",
+  "ccount",
+  "markdown-table",
+  "escape-string-regexp",
+  "trim-lines",
+  "estree-util-[^/]+",
+  "html-void-elements",
+];
+
+export default async function jestConfig(): Promise<Config> {
+  const resolved = await createJestConfig(config)();
+  const allow = ESM_PACKAGES.join("|");
+  return {
+    ...resolved,
+    transformIgnorePatterns: (resolved.transformIgnorePatterns ?? []).map((pattern) =>
+      pattern.startsWith("/node_modules/(?!.pnpm)(?!(")
+        ? pattern.replace("(?!(", `(?!(${allow}|`)
+        : pattern,
+    ),
+  };
+}

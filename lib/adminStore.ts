@@ -139,6 +139,11 @@ export async function loadAdvisors(): Promise<(AdvisorInfo & { studentCount: num
   return getAllAdvisors();
 }
 
+/** Keeps the cached list in step after the content-permission switch (AKK-322). */
+export function setCachedAdvisorContentPermission(id: string, canManageContent: boolean): void {
+  consultantsCache = consultantsCache.map((a) => (a.id === id ? { ...a, canManageContent } : a));
+}
+
 export function getAdvisorById(id: string): AdvisorInfo | null {
   return consultantsCache.find((a) => a.id === id) ?? null;
 }
@@ -302,6 +307,7 @@ async function refreshConsultants(): Promise<void> {
       assignedDate: "",
       password: "",
       isActive: u.isActive !== false,
+      canManageContent: u.consultantProfile?.canManageContent === true,
     }));
   } catch {
     consultantsCache = [];
