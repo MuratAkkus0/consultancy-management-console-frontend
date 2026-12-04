@@ -14,6 +14,18 @@ export class ApiError extends Error {
   }
 }
 
+// download-url answers 409 when the stored file no longer matches the confirmed
+// upload; the backend message tells the user to upload it again.
+export function isStoredFileChangedError(error: unknown): error is ApiError {
+  return error instanceof ApiError && error.status === 409;
+}
+
+// Confirm answers 422 when the stored file does not match the declared
+// size/type; the backend has discarded the upload, so it must be done again.
+export function isRejectedUploadError(error: unknown): error is ApiError {
+  return error instanceof ApiError && error.status === 422;
+}
+
 export async function apiFetch<T>(
   path: string,
   options: RequestInit = {}

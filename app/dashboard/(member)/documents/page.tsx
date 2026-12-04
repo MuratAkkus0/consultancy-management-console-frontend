@@ -25,6 +25,7 @@ import {
   type ApiDocument,
   type ApiRequiredDocument,
 } from "@/lib/api/documents";
+import { isStoredFileChangedError } from "@/lib/api/client";
 import { MASTER_DOCUMENT_LIST } from "@/types/documents";
 import { DOCUMENT_NAMES } from "@/types/document-translations";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
@@ -223,7 +224,16 @@ export default function DocumentsPage() {
     try {
       const { url } = await getDocumentDownloadUrl(docId);
       window.open(url, "_blank");
-    } catch {
+    } catch (err) {
+      if (isStoredFileChangedError(err)) {
+        // The stored file was changed after confirm: show the backend message
+        // and offer the regular upload flow for the same document request.
+        toast("error", err.message, {
+          label: t("actions.upload"),
+          onClick: () => handleFileUpload(docId),
+        });
+        return;
+      }
       toast("error", "The file could not be downloaded.");
     }
   };

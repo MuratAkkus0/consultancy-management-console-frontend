@@ -21,7 +21,7 @@ import {
   deleteKassenbuchEntry,
   getKassenbuchFileUrl,
 } from "@/lib/api/kassenbuch";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, isRejectedUploadError, isStoredFileChangedError } from "@/lib/api/client";
 import {
   isPendingEntry,
   listPendingEntries,
@@ -77,6 +77,21 @@ function apiMessage(reason: unknown): string {
   return reason instanceof Error ? reason.message : "Kassenbuch sunucusuna ulaşılamadı. İşlem tamamlanmadı.";
 }
 
+interface ReuploadNotice {
+  kind: "changed" | "rejected";
+  message: string;
+  entry: KassenbuchEntry;
+}
+
+// The upload form can only create a new invoice; there is no endpoint that
+// replaces an invoice's file. After a 422 the backend deleted the pending
+// invoice, so its number is free again. After a 409 the old invoice still
+// holds its number (numbers are unique, even after deletion), so a numbered
+// invoice cannot be uploaded again from here: show only the message.
+function canReupload(notice: ReuploadNotice): boolean {
+  return notice.kind === "rejected" || !notice.entry.invoiceNumber?.trim();
+}
+
 const emptyForm = {
   type: "income" as EntryType,
   title: "",
@@ -89,6 +104,7 @@ const emptyForm = {
 
 export default function KassenbuchPage() {
   const t = useTranslations("kassenbuch");
+  const documentT = useTranslations("documentPage");
   const { locale } = useLocale();
   const archiveLabels = archiveText[locale] ?? archiveText.tr;
   const offlineLabels = offlineText[locale] ?? offlineText.tr;
@@ -110,6 +126,13 @@ export default function KassenbuchPage() {
   const [syncing, setSyncing] = useState(false);
   const [editingPendingId, setEditingPendingId] = useState<string | null>(null);
   const [pendingInvoiceNumber, setPendingInvoiceNumber] = useState("");
+  // Invoices whose file must be uploaded again: 409 on download ("changed")
+  // or 422 on confirm ("rejected"). Keyed by entry id, one notice each.
+  const [reuploadNotices, setReuploadNotices] = useState<ReuploadNotice[]>([]);
+  const [reuploadSourceId, setReuploadSourceId] = useState<string | null>(null);
+  const addReuploadNotice = useCallback((notice: ReuploadNotice) => {
+    setReuploadNotices((previous) => [...previous.filter((item) => item.entry.id !== notice.entry.id), notice]);
+  }, []);
   const syncLocked = useRef(false);
 
   const refreshRecords = useCallback(async () => {
@@ -151,6 +174,15 @@ export default function KassenbuchPage() {
           await removePendingEntry(item.key);
           setAllEntries((previous) => [saved, ...previous.filter((entry) => entry.id !== item.entry.id && entry.id !== saved.id)]);
         } catch (reason) {
+          if (isRejectedUploadError(reason)) {
+            // Confirm rejected the stored file (size/type mismatch). The
+            // backend already removed the invoice and the upload, so retrying
+            // this copy is pointless: drop it and ask for a new upload.
+            await removePendingEntry(item.key);
+            setAllEntries((previous) => previous.filter((entry) => entry.id !== item.entry.id));
+            addReuploadNotice({ kind: "rejected", message: reason.message, entry: item.entry });
+            continue;
+          }
           const existing = reason instanceof ApiError && reason.status === 409 && item.entry.invoiceNumber
             ? remote.find((entry) => entry.invoiceNumber === item.entry.invoiceNumber)
             : undefined;
@@ -172,7 +204,7 @@ export default function KassenbuchPage() {
       setSyncing(false);
       syncLocked.current = false;
     }
-  }, [ownerId]);
+  }, [ownerId, addReuploadNotice]);
 
   useEffect(() => {
     if (!ownerId) return;
@@ -250,6 +282,10 @@ export default function KassenbuchPage() {
       setForm(emptyForm);
       setFile(null);
       setShowForm(false);
+      if (reuploadSourceId) {
+        setReuploadNotices((previous) => previous.filter((item) => item.entry.id !== reuploadSourceId));
+        setReuploadSourceId(null);
+      }
       window.setTimeout(() => { void refreshRecords(); }, 0);
     } catch {
       setError("Belge bu cihazda saklanamadı. Tarayıcı depolama alanını kontrol edin.");
@@ -318,8 +354,31 @@ export default function KassenbuchPage() {
       const url = await getKassenbuchFileUrl(id);
       window.open(url, "_blank", "noopener,noreferrer");
     } catch (reason) {
+      const entry = allEntries.find((item) => item.id === id);
+      if (isStoredFileChangedError(reason) && entry) {
+        addReuploadNotice({ kind: "changed", message: reason.message, entry });
+        return;
+      }
       setError(apiMessage(reason));
     }
+  };
+
+  // Opens the existing upload form, prefilled with the invoice whose file has
+  // to be uploaded again; only the PDF has to be chosen again.
+  const openReupload = (entry: KassenbuchEntry) => {
+    setReuploadSourceId(entry.id);
+    setForm({
+      type: entry.type,
+      title: entry.title,
+      description: entry.description ?? "",
+      invoiceNumber: entry.invoiceNumber ?? "",
+      amount: String(entry.amount),
+      currency: entry.currency,
+      date: entry.date,
+    });
+    setFile(null);
+    setError("");
+    setShowForm(true);
   };
 
   const downloadArchive = async () => {
@@ -342,7 +401,13 @@ export default function KassenbuchPage() {
           if (!local?.file) throw new Error("Local file missing");
           data = await local.file.arrayBuffer();
         } else {
-          const url = await getKassenbuchFileUrl(entry.id);
+          let url: string;
+          try {
+            url = await getKassenbuchFileUrl(entry.id);
+          } catch (reason) {
+            if (isStoredFileChangedError(reason)) addReuploadNotice({ kind: "changed", message: reason.message, entry });
+            throw reason;
+          }
           const parsed = new URL(url, window.location.href);
           const response = await fetch(parsed.href, {
             credentials: parsed.origin === window.location.origin ? "include" : "omit",
@@ -454,6 +519,14 @@ export default function KassenbuchPage() {
       />
 
       {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+      {reuploadNotices.map((notice) => (
+        <div key={notice.entry.id} role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <span>{notice.entry.title ? `${notice.entry.title}: ` : ""}{notice.message}</span>
+          {canReupload(notice) && (
+            <button type="button" onClick={() => openReupload(notice.entry)} className="rounded-lg border border-red-300 bg-white px-3 py-1.5 font-medium text-red-700 hover:bg-red-100">{documentT("actions.upload")}</button>
+          )}
+        </div>
+      ))}
       {pendingCount > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           <span>{pendingCount} {syncing ? offlineLabels.syncing : offlineLabels.pending}</span>
@@ -618,7 +691,7 @@ export default function KassenbuchPage() {
             <div className="flex items-center justify-between p-6 border-b border-gray-100">
               <h2 className="text-xl font-bold text-gray-900">{t("modalTitle")}</h2>
               <button
-                onClick={() => { setShowForm(false); setFile(null); setForm(emptyForm); }}
+                onClick={() => { setShowForm(false); setFile(null); setForm(emptyForm); setReuploadSourceId(null); }}
                 className="p-1 hover:bg-gray-100 rounded-lg"
               >
                 <X className="w-5 h-5 text-gray-500" />
@@ -754,7 +827,7 @@ export default function KassenbuchPage() {
             </div>
             <div className="flex gap-3 p-6 border-t border-gray-100">
               <button
-                onClick={() => { setShowForm(false); setFile(null); setForm(emptyForm); }}
+                onClick={() => { setShowForm(false); setFile(null); setForm(emptyForm); setReuploadSourceId(null); }}
                 className="flex-1 py-2.5 text-sm font-medium text-gray-700 bg-gray-100 rounded-xl hover:bg-gray-200 transition-colors"
               >
                 {t("cancel")}

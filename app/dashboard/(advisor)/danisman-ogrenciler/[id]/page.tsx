@@ -10,7 +10,7 @@ import { getStudentById, cancelAppointment, addPayment, updatePaymentStatus, rem
 import { getMyAssignments, createAssignment, updateMyAssignmentNotes } from "@/lib/api/assignments";
 import { getApplications, deleteApplication as apiDeleteApplication, type ApiApplication } from "@/lib/api/applications";
 import { getMe } from "@/lib/api/me";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, isStoredFileChangedError } from "@/lib/api/client";
 import { getRequiredDocuments, getStudentDocuments, getDocumentDownloadUrlForStudent, reviewDocument, removeRequiredDocument, requireDocumentForStudent, createDocumentForStudent, confirmDocumentUploadForStudent, uploadDocumentFile, uploadFailureKey, deleteDocumentForStudent, getDocumentTypes, isAdminOnlyDocumentType, approvalStateOf, type ApiRequiredDocument, type ApiDocument, type ApiDocumentType } from "@/lib/api/documents";
 import type { StudentData } from "@/types/advisor";
 import PageHelp from "@/app/dashboard/_component/PageHelp";
@@ -393,11 +393,23 @@ export default function StudentDetail() {
     }
   };
 
-  const handleOpenDocument = async (up: ApiDocument) => {
+  const handleOpenDocument = async (up: ApiDocument, doc?: DocRow) => {
     try {
       const { url } = await getDocumentDownloadUrlForStudent(up.id);
       window.open(url, "_blank");
-    } catch {
+    } catch (err) {
+      if (isStoredFileChangedError(err)) {
+        // The stored file was changed after confirm: show the backend message
+        // and offer the regular upload flow for the same document request.
+        toast(
+          "error",
+          err.message,
+          doc?.documentTypeId
+            ? { label: docLabels.upload, onClick: () => handleUploadDocument(doc) }
+            : undefined
+        );
+        return;
+      }
       toast("error", "The file could not be downloaded.");
     }
   };
@@ -620,10 +632,10 @@ export default function StudentDetail() {
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             {uploadButton}
-            <button onClick={() => handleOpenDocument(doc.uploaded!)} className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+            <button onClick={() => handleOpenDocument(doc.uploaded!, doc)} className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
               <Eye className="w-3.5 h-3.5" /> {docLabels.view}
             </button>
-            <button onClick={() => handleOpenDocument(doc.uploaded!)} className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+            <button onClick={() => handleOpenDocument(doc.uploaded!, doc)} className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
               <Download className="w-3.5 h-3.5" /> {docLabels.download}
             </button>
             {role === "admin" && (

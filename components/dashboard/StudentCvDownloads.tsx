@@ -14,6 +14,8 @@ import {
 } from "@/lib/api/documents";
 
 type Locale = "tr" | "de" | "en";
+
+class StoredFileChangedError extends Error {}
 type CvProfile = StudentProfile & {
   birthPlace?: string | null;
   studentProfile: (StudentProfile["studentProfile"] & {
@@ -100,7 +102,11 @@ export default function StudentCvDownloads({ studentId, role }: { studentId: str
     setBusy(true);
     setError("");
     try { await task(); }
-    catch (cause) { console.error("[student-cv-download]", cause); setError(t.error); }
+    catch (cause) {
+      console.error("[student-cv-download]", cause);
+      // A 409 carries the backend's "upload it again" message; show it as is.
+      setError(cause instanceof StoredFileChangedError ? cause.message : t.error);
+    }
     finally { setBusy(false); }
   }
 
@@ -135,6 +141,12 @@ export default function StudentCvDownloads({ studentId, role }: { studentId: str
       const { createStudentCvArchive } = await import("@/lib/studentCvArchive");
       const archive = await createStudentCvArchive(await (await buildPdf()).arrayBuffer(), chosen, async (id) => {
         const response = await fetch(`/api/student-document-file/${encodeURIComponent(id)}`, { credentials: "include" });
+        if (response.status === 409) {
+          const body = await response.json().catch(() => ({})) as { error?: unknown };
+          const name = chosen.find((doc) => doc.id === id)?.documentName;
+          const message = typeof body.error === "string" && body.error ? body.error : t.error;
+          throw new StoredFileChangedError(name ? `${name}: ${message}` : message);
+        }
         if (!response.ok) throw new Error(`Document download failed: ${id} (${response.status})`);
         return response.arrayBuffer();
       });
