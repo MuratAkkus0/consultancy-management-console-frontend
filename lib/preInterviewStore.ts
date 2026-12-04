@@ -71,10 +71,6 @@ export async function getPreInterviewFromBackend(): Promise<PreInterviewData | n
   }
 }
 
-export async function isPreInterviewCompleted(): Promise<boolean> {
-  return (await getPreInterviewFromBackend()) !== null;
-}
-
 export async function submitPreInterviewToAdmin(
   data: PreInterviewData
 ): Promise<void> {

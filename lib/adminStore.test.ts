@@ -11,6 +11,7 @@ const mockApi = {
   activateConsultant: jest.fn(),
   createConsultant: jest.fn(),
   getAssignments: jest.fn(),
+  getAllAssignmentsPage: jest.fn(),
   createAssignment: jest.fn(),
   permanentDeleteAssignment: jest.fn(),
 };
@@ -31,6 +32,7 @@ jest.mock("@/lib/api/consultants", () => ({
 }));
 jest.mock("@/lib/api/assignments", () => ({
   getAssignments: (...a: unknown[]) => mockApi.getAssignments(...a),
+  getAllAssignmentsPage: (...a: unknown[]) => mockApi.getAllAssignmentsPage(...a),
   createAssignment: (...a: unknown[]) => mockApi.createAssignment(...a),
   permanentDeleteAssignment: (...a: unknown[]) => mockApi.permanentDeleteAssignment(...a),
 }));
@@ -76,6 +78,10 @@ beforeEach(() => {
   mockApi.getConsultants.mockResolvedValue({ data: [consultant("c1", "cu1")], pagination: { page: 1, limit: 100, total: 1 } });
   mockApi.getConsultantById.mockResolvedValue(consultant("c1", "cu1"));
   // s1 is assigned to consultant user cu1; s2 has no assignment.
+  mockApi.getAllAssignmentsPage.mockResolvedValue({
+    data: [{ id: "as1", studentId: "s1", consultantId: "cu1" }],
+    pagination: { page: 1, limit: 100, total: 1 },
+  });
   mockApi.getAssignments.mockImplementation(async ({ studentId }: { studentId: string }) =>
     studentId === "s1" ? [{ id: "as1", studentId: "s1", consultantId: "cu1" }] : []
   );
@@ -117,6 +123,62 @@ describe("loading", () => {
     ]);
     expect(store.getAdvisorById("c1")?.email).toBe("c1@x");
     expect(store.getAdvisorById("nope")).toBeNull();
+  });
+
+  it("loads every student past 100 across pages with O(pages) requests, not O(students)", async () => {
+    // 250 students (3 pages), 150 consultants (2 pages), 250 assignments (3 pages).
+    const pageOf = <T,>(all: T[], total = all.length) => async (page: number, limit: number) => ({
+      data: all.slice((page - 1) * limit, page * limit),
+      pagination: { page, limit, total },
+    });
+    const students = Array.from({ length: 250 }, (_, i) => studentUser(`s${i}`));
+    const consultants = Array.from({ length: 150 }, (_, i) => consultant(`c${i}`, `cu${i}`));
+    const assignments = students.map((s, i) => ({ id: `as${i}`, studentId: s.id, consultantId: `cu${i % 150}` }));
+    mockApi.getStudents.mockImplementation(pageOf(students));
+    mockApi.getConsultants.mockImplementation(pageOf(consultants));
+    mockApi.getAllAssignmentsPage.mockImplementation(pageOf(assignments));
+    const store = load();
+
+    const loaded = await store.getAllStudents();
+
+    expect(loaded).toHaveLength(250);
+    expect(loaded[249]).toMatchObject({ id: "s249", assignedAdvisorId: "c99" });
+    expect(loaded[120]).toMatchObject({ id: "s120", assignedAdvisorId: "c120", advisorName: "Can Demir" });
+    expect(store.getAllAdvisors()).toHaveLength(150);
+    expect(mockApi.getStudents.mock.calls).toEqual([[1, 100], [2, 100], [3, 100]]);
+    expect(mockApi.getConsultants).toHaveBeenCalledTimes(2);
+    expect(mockApi.getAllAssignmentsPage).toHaveBeenCalledTimes(3);
+    // No per-student or per-consultant requests any more.
+    expect(mockApi.getAssignments).not.toHaveBeenCalled();
+    expect(mockApi.getConsultantById).not.toHaveBeenCalled();
+  });
+
+  it("maps assignments straight to the consultant id when the list returns user ids", async () => {
+    // The backend's consultant list returns user rows: `id` is the user id, no `userId`.
+    mockApi.getConsultants.mockResolvedValue({
+      data: [{ ...consultant("cu1", ""), userId: undefined }],
+      pagination: { page: 1, limit: 100, total: 1 },
+    });
+    const store = load();
+
+    const loaded = await store.getAllStudents();
+
+    expect(loaded.map((s) => [s.id, s.assignedAdvisorId, s.advisorName])).toEqual([
+      ["s1", "cu1", "Can Demir"],
+      ["s2", "", "Atanmamış"],
+    ]);
+  });
+
+  it("still lists every student, unassigned, when the assignment list fails", async () => {
+    mockApi.getAllAssignmentsPage.mockRejectedValue(new Error("500"));
+    const store = load();
+
+    const loaded = await store.getAllStudents();
+
+    expect(loaded.map((s) => [s.id, s.assignedAdvisorId])).toEqual([
+      ["s1", ""],
+      ["s2", ""],
+    ]);
   });
 
   it("degrades to empty caches when the student or consultant list fails", async () => {

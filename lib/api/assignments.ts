@@ -1,4 +1,5 @@
 import { apiFetch } from "./client";
+import type { PaginatedResponse } from "./students";
 
 export interface Assignment {
   id: string;
@@ -49,6 +50,26 @@ export async function getAssignments(filters?: {
   const qs = params.toString();
   const res = await apiFetch<{ data: Assignment[]; pagination?: unknown }>(`/api/v1/assignments${qs ? `?${qs}` : ""}`);
   return Array.isArray(res) ? res : res.data ?? [];
+}
+
+/** One live assignment as returned by the admin bulk list. */
+export interface AssignmentSummary {
+  id: string;
+  consultantId: string;
+  studentId: string;
+  createdAt?: string;
+}
+
+/** One page of every live assignment (admin only). */
+export async function getAllAssignmentsPage(
+  page = 1,
+  limit = 100
+): Promise<PaginatedResponse<AssignmentSummary>> {
+  const params = new URLSearchParams({
+    page: String(page),
+    limit: String(Math.min(limit, 100)),
+  });
+  return apiFetch<PaginatedResponse<AssignmentSummary>>(`/api/v1/assignments/all?${params}`);
 }
 
 export async function getMyAssignments(): Promise<Assignment[]> {

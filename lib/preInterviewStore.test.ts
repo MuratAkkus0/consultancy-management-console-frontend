@@ -3,7 +3,6 @@ import { submitOnboarding, updateOnboarding } from "@/lib/api/onboarding";
 import { ApiError } from "@/lib/api/client";
 import {
   getPreInterviewFromBackend,
-  isPreInterviewCompleted,
   submitPreInterviewToAdmin,
 } from "./preInterviewStore";
 import { defaultPreInterview } from "@/types/preInterview";
@@ -83,7 +82,6 @@ describe("getPreInterviewFromBackend", () => {
   it("returns null when /me fails, so the caller treats the interview as missing", async () => {
     getMeMock.mockRejectedValue(new ApiError(401, "Unauthorized"));
     await expect(getPreInterviewFromBackend()).resolves.toBeNull();
-    await expect(isPreInterviewCompleted()).resolves.toBe(false);
   });
 });
 

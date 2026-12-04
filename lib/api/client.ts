@@ -20,11 +20,12 @@ export async function apiFetch<T>(
 ): Promise<T> {
   const url = `${BASE_URL}${path}`;
 
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-  };
-  if (options.headers) {
-    Object.assign(headers, options.headers);
+  // Normalize first: Object.assign would drop the entries of a `Headers`
+  // instance (they are not own enumerable properties). Plain objects, tuple
+  // arrays and `Headers` all work; a caller's Content-Type wins.
+  const headers = new Headers(options.headers);
+  if (!headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
   }
 
   // `headers` goes last: spreading `options` after it would replace the merged

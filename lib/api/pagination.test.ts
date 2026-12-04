@@ -12,6 +12,7 @@ import {
   isAdminOnlyDocumentType,
 } from "./documents";
 import { getConsultants } from "./users";
+import { fetchAllPages, MAX_PAGES } from "./pagination";
 
 jest.mock("./client", () => ({ apiFetch: jest.fn() }));
 
@@ -173,5 +174,62 @@ describe("users.getConsultants", () => {
   it("returns an empty list when the request fails", async () => {
     fetchMock.mockRejectedValueOnce(new Error("500"));
     await expect(getConsultants()).resolves.toEqual([]);
+  });
+});
+
+describe("fetchAllPages", () => {
+  const pager = (total: number, serverLimit?: number) =>
+    jest.fn(async (p: number, limit: number) => {
+      const size = serverLimit ?? limit;
+      const start = (p - 1) * size;
+      return { data: items("r", Math.max(0, Math.min(size, total - start))), pagination: { page: p, limit: size, total } };
+    });
+
+  it("loads every row across pages, one request per page", async () => {
+    const fetchPage = pager(250);
+    await expect(fetchAllPages(fetchPage)).resolves.toHaveLength(250);
+    expect(fetchPage.mock.calls).toEqual([[1, 100], [2, 100], [3, 100]]);
+  });
+
+  it("stops when the total is reached on a full page, without an extra request", async () => {
+    const fetchPage = pager(200);
+    await expect(fetchAllPages(fetchPage)).resolves.toHaveLength(200);
+    expect(fetchPage).toHaveBeenCalledTimes(2);
+  });
+
+  it("stops on an empty first page", async () => {
+    const fetchPage = pager(0);
+    await expect(fetchAllPages(fetchPage)).resolves.toEqual([]);
+    expect(fetchPage).toHaveBeenCalledTimes(1);
+  });
+
+  it("uses the server's page limit when it clamps the requested size", async () => {
+    const fetchPage = pager(45, 20);
+    await expect(fetchAllPages(fetchPage)).resolves.toHaveLength(45);
+    expect(fetchPage).toHaveBeenCalledTimes(3);
+  });
+
+  it("stops at maxPages and reports the cap", async () => {
+    const error = jest.spyOn(console, "error").mockImplementation(() => {});
+    const fetchPage = jest.fn(async (p: number, limit: number) => ({
+      data: items("r", limit),
+      pagination: { page: p, limit, total: Number.MAX_SAFE_INTEGER },
+    }));
+
+    await expect(fetchAllPages(fetchPage, { limit: 10, maxPages: 3 })).resolves.toHaveLength(30);
+    expect(fetchPage).toHaveBeenCalledTimes(3);
+    expect(error).toHaveBeenCalledWith(expect.stringContaining("3-page cap"));
+    error.mockRestore();
+  });
+
+  it("defaults to MAX_PAGES", async () => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    const fetchPage = jest.fn(async (p: number, limit: number) => ({
+      data: items("r", limit),
+      pagination: { page: p, limit, total: Number.MAX_SAFE_INTEGER },
+    }));
+    await fetchAllPages(fetchPage, { limit: 1 });
+    expect(fetchPage).toHaveBeenCalledTimes(MAX_PAGES);
+    jest.restoreAllMocks();
   });
 });
