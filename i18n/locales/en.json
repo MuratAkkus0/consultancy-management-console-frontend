@@ -43,8 +43,20 @@
     },
     "sections": [
       {
-        "title": "Organisation-specific text",
-        "content": "The content of this page is supplied by the organisation during setup."
+        "title": "Information pursuant to § 5 DDG",
+        "content": "Murat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland"
+      },
+      {
+        "title": "Contact",
+        "content": "Email: murat.akkus@mail.akkusstudio.com"
+      },
+      {
+        "title": "Scope of activity",
+        "content": "Custom software development, IT consulting and development of client-specific web-based applications."
+      },
+      {
+        "title": "Note on the offer",
+        "content": "The offer on this website is aimed exclusively at businesses and commercial customers (B2B). The software shown demonstrates possible custom software solutions."
       }
     ]
   },

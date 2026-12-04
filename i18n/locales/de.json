@@ -43,8 +43,20 @@
     },
     "sections": [
       {
-        "title": "Organisationsspezifischer Text",
-        "content": "Der Inhalt dieser Seite wird bei der Einrichtung von der Organisation bereitgestellt."
+        "title": "Angaben gemäß § 5 DDG",
+        "content": "Murat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland"
+      },
+      {
+        "title": "Kontakt",
+        "content": "E-Mail: murat.akkus@mail.akkusstudio.com"
+      },
+      {
+        "title": "Tätigkeitsbereich",
+        "content": "Individuelle Softwareentwicklung, IT-Beratung und Entwicklung kundenspezifischer webbasierter Anwendungen."
+      },
+      {
+        "title": "Hinweis zum Angebot",
+        "content": "Das Angebot dieser Website richtet sich ausschließlich an Unternehmen und gewerbliche Kunden (B2B). Die dargestellte Software dient der Demonstration möglicher individueller Softwarelösungen."
       }
     ]
   },

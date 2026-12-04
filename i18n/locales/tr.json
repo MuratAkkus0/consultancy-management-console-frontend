@@ -37,14 +37,26 @@
   },
   "impressum": {
     "header": {
-      "badge": "Legal Notice",
-      "title": "Legal Notice",
-      "subtitle": "Information according to § 5 DDG"
+      "badge": "Künye",
+      "title": "Künye",
+      "subtitle": "§ 5 DDG uyarınca bilgiler"
     },
     "sections": [
       {
-        "title": "Kuruma özel metin",
-        "content": "Bu sayfanın içeriği kurulum sırasında kurum tarafından sağlanır."
+        "title": "§ 5 DDG uyarınca bilgiler",
+        "content": "Murat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland"
+      },
+      {
+        "title": "İletişim",
+        "content": "E-posta: murat.akkus@mail.akkusstudio.com"
+      },
+      {
+        "title": "Faaliyet alanı",
+        "content": "Müşteriye özel yazılım geliştirme, BT danışmanlığı ve müşteriye özel web tabanlı uygulamaların geliştirilmesi."
+      },
+      {
+        "title": "Teklife ilişkin not",
+        "content": "Bu web sitesindeki teklif yalnızca şirketlere ve ticari müşterilere (B2B) yöneliktir. Gösterilen yazılım, müşteriye özel olası yazılım çözümlerini tanıtmak amacıyla sunulmaktadır."
       }
     ]
   },
