@@ -72,6 +72,11 @@ describe("safeHref", () => {
     expect(safeHref(" JAVASCRIPT:alert(1)")).toBeNull();
     expect(safeHref("data:text/html,x")).toBeNull();
     expect(safeHref("//evil.example")).toBeNull();
+    // Vera (AKK-326, LOW): browsers turn these into //evil.example.
+    expect(safeHref("/\\evil.example")).toBeNull();
+    expect(safeHref("/\t/evil.example")).toBeNull();
+    expect(safeHref("/\n/evil.example")).toBeNull();
+    expect(safeHref("#\\x")).toBeNull();
     expect(safeHref("not a url")).toBeNull();
     expect(safeHref("")).toBeNull();
   });

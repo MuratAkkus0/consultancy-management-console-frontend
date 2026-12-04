@@ -74,15 +74,28 @@ export function isEmail(value: string): boolean {
   return EMAIL_PATTERN.test(value.trim());
 }
 
+// Backslashes and control characters (tab, newline, …): browsers drop or
+// rewrite them, so "/\evil.example" or "/<TAB>/evil.example" becomes the
+// off-site "//evil.example".
+const AMBIGUOUS_PATH_CHARS = /[\\\u0000-\u001f\u007f]/;
+const SAME_SITE_BASE = "https://same-site.invalid";
+
 /**
  * Only same-site paths, http(s), mailto and tel are allowed as hrefs from
- * content; everything else (javascript:, data:, …) becomes null.
+ * content; everything else (javascript:, data:, …) becomes null. A path
+ * counts as same-site only if it resolves to this origin.
  */
 export function safeHref(href: string): string | null {
   const value = href.trim();
   if (!value) return null;
-  if (value.startsWith("/") && !value.startsWith("//")) return value;
-  if (value.startsWith("#")) return value;
+  if (value.startsWith("/") || value.startsWith("#")) {
+    if (AMBIGUOUS_PATH_CHARS.test(value)) return null;
+    try {
+      return new URL(value, SAME_SITE_BASE).origin === SAME_SITE_BASE ? value : null;
+    } catch {
+      return null;
+    }
+  }
   try {
     const url = new URL(value);
     return ["http:", "https:", "mailto:", "tel:"].includes(url.protocol) ? value : null;

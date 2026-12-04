@@ -60,5 +60,7 @@ describe("Markdown sanitizer", () => {
     expect(markdownUrlTransform("tel:+49123", "href")).toBe("tel:+49123");
     expect(markdownUrlTransform("mailto:a@b.c", "src")).toBeNull();
     expect(markdownUrlTransform("//evil.example/x", "href")).toBeNull();
+    expect(markdownUrlTransform("/\\evil.example", "href")).toBeNull();
+    expect(markdownUrlTransform("/\t/evil.example", "href")).toBeNull();
   });
 });
