@@ -1,4 +1,4 @@
-import { apiFetch, ApiError } from "./client";
+import { apiFetch, ApiError, isRejectedUploadError, isStoredFileChangedError } from "./client";
 
 const json = (status: number, body: unknown) =>
   ({
@@ -88,5 +88,19 @@ describe("apiFetch", () => {
     fetchMock.mockRejectedValue(new TypeError("Failed to fetch"));
 
     await expect(apiFetch("/api/v1/me")).rejects.toThrow("Failed to fetch");
+  });
+});
+
+describe("upload error helpers", () => {
+  it("recognises a 409 as a changed stored file", () => {
+    expect(isStoredFileChangedError(new ApiError(409, "upload again"))).toBe(true);
+    expect(isStoredFileChangedError(new ApiError(422, "x"))).toBe(false);
+    expect(isStoredFileChangedError(new Error("409"))).toBe(false);
+  });
+
+  it("recognises a 422 as a rejected upload", () => {
+    expect(isRejectedUploadError(new ApiError(422, "upload again"))).toBe(true);
+    expect(isRejectedUploadError(new ApiError(409, "x"))).toBe(false);
+    expect(isRejectedUploadError(undefined)).toBe(false);
   });
 });

@@ -16,7 +16,14 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
     cache: "no-store",
   });
   if (!metadataResponse.ok) {
-    return NextResponse.json({ error: "Document is unavailable" }, { status: metadataResponse.status });
+    // Pass the backend status and message through (e.g. 409 "upload it
+    // again") instead of collapsing every failure into one generic error.
+    let message = "Document is unavailable";
+    try {
+      const body = await metadataResponse.json() as { error?: unknown };
+      if (typeof body.error === "string" && body.error) message = body.error;
+    } catch {}
+    return NextResponse.json({ error: message }, { status: metadataResponse.status });
   }
 
   const { url } = await metadataResponse.json() as { url?: string };

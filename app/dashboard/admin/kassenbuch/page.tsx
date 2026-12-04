@@ -21,7 +21,7 @@ import {
   deleteKassenbuchEntry,
   getKassenbuchFileUrl,
 } from "@/lib/api/kassenbuch";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, isRejectedUploadError, isStoredFileChangedError } from "@/lib/api/client";
 import {
   isPendingEntry,
   listPendingEntries,
@@ -110,6 +110,9 @@ export default function KassenbuchPage() {
   const [syncing, setSyncing] = useState(false);
   const [editingPendingId, setEditingPendingId] = useState<string | null>(null);
   const [pendingInvoiceNumber, setPendingInvoiceNumber] = useState("");
+  // Set when the server says an invoice file must be uploaded again (409 on
+  // download, 422 on confirm); the notice offers the upload form for it.
+  const [reuploadNotice, setReuploadNotice] = useState<{ message: string; entry: KassenbuchEntry } | null>(null);
   const syncLocked = useRef(false);
 
   const refreshRecords = useCallback(async () => {
@@ -151,6 +154,15 @@ export default function KassenbuchPage() {
           await removePendingEntry(item.key);
           setAllEntries((previous) => [saved, ...previous.filter((entry) => entry.id !== item.entry.id && entry.id !== saved.id)]);
         } catch (reason) {
+          if (isRejectedUploadError(reason)) {
+            // Confirm rejected the stored file (size/type mismatch). The
+            // backend already removed the invoice and the upload, so retrying
+            // this copy is pointless: drop it and ask for a new upload.
+            await removePendingEntry(item.key);
+            setAllEntries((previous) => previous.filter((entry) => entry.id !== item.entry.id));
+            setReuploadNotice({ message: reason.message, entry: item.entry });
+            continue;
+          }
           const existing = reason instanceof ApiError && reason.status === 409 && item.entry.invoiceNumber
             ? remote.find((entry) => entry.invoiceNumber === item.entry.invoiceNumber)
             : undefined;
@@ -250,6 +262,7 @@ export default function KassenbuchPage() {
       setForm(emptyForm);
       setFile(null);
       setShowForm(false);
+      setReuploadNotice(null);
       window.setTimeout(() => { void refreshRecords(); }, 0);
     } catch {
       setError("Belge bu cihazda saklanamadı. Tarayıcı depolama alanını kontrol edin.");
@@ -318,8 +331,30 @@ export default function KassenbuchPage() {
       const url = await getKassenbuchFileUrl(id);
       window.open(url, "_blank", "noopener,noreferrer");
     } catch (reason) {
+      const entry = allEntries.find((item) => item.id === id);
+      if (isStoredFileChangedError(reason) && entry) {
+        setReuploadNotice({ message: reason.message, entry });
+        return;
+      }
       setError(apiMessage(reason));
     }
+  };
+
+  // Opens the existing upload form, prefilled with the invoice whose file has
+  // to be uploaded again; only the PDF has to be chosen again.
+  const openReupload = (entry: KassenbuchEntry) => {
+    setForm({
+      type: entry.type,
+      title: entry.title,
+      description: entry.description ?? "",
+      invoiceNumber: entry.invoiceNumber ?? "",
+      amount: String(entry.amount),
+      currency: entry.currency,
+      date: entry.date,
+    });
+    setFile(null);
+    setError("");
+    setShowForm(true);
   };
 
   const downloadArchive = async () => {
@@ -342,7 +377,13 @@ export default function KassenbuchPage() {
           if (!local?.file) throw new Error("Local file missing");
           data = await local.file.arrayBuffer();
         } else {
-          const url = await getKassenbuchFileUrl(entry.id);
+          let url: string;
+          try {
+            url = await getKassenbuchFileUrl(entry.id);
+          } catch (reason) {
+            if (isStoredFileChangedError(reason)) setReuploadNotice({ message: reason.message, entry });
+            throw reason;
+          }
           const parsed = new URL(url, window.location.href);
           const response = await fetch(parsed.href, {
             credentials: parsed.origin === window.location.origin ? "include" : "omit",
@@ -454,6 +495,12 @@ export default function KassenbuchPage() {
       />
 
       {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+      {reuploadNotice && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <span>{reuploadNotice.entry.title ? `${reuploadNotice.entry.title}: ` : ""}{reuploadNotice.message}</span>
+          <button type="button" onClick={() => openReupload(reuploadNotice.entry)} className="rounded-lg border border-red-300 bg-white px-3 py-1.5 font-medium text-red-700 hover:bg-red-100">{t("fileAccept")}</button>
+        </div>
+      )}
       {pendingCount > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           <span>{pendingCount} {syncing ? offlineLabels.syncing : offlineLabels.pending}</span>

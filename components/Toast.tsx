@@ -5,13 +5,21 @@ import { CheckCircle2, XCircle, AlertTriangle, Info, X } from "lucide-react";
 
 type ToastType = "success" | "error" | "warning" | "info";
 
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
 interface ToastItem {
   id: number;
   type: ToastType;
   message: string;
+  action?: ToastAction;
 }
 
 const TOAST_DURATION = 4000;
+// A toast with a button stays longer so the user has time to use it.
+const ACTION_TOAST_DURATION = 10000;
 
 let toasts: ToastItem[] = [];
 let nextId = 1;
@@ -21,11 +29,11 @@ function publish() {
   for (const l of listeners) l([...toasts]);
 }
 
-export function toast(type: ToastType, message: string) {
-  const item: ToastItem = { id: nextId++, type, message };
+export function toast(type: ToastType, message: string, action?: ToastAction) {
+  const item: ToastItem = { id: nextId++, type, message, action };
   toasts = [...toasts, item];
   publish();
-  window.setTimeout(() => dismiss(item.id), TOAST_DURATION);
+  window.setTimeout(() => dismiss(item.id), action ? ACTION_TOAST_DURATION : TOAST_DURATION);
 }
 
 function dismiss(id: number) {
@@ -64,7 +72,21 @@ export function Toaster() {
             className={`pointer-events-auto flex items-start gap-3 rounded-xl border shadow-lg px-4 py-3 animate-[toast-in_.25s_ease-out] ${cfg.box}`}
           >
             <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${cfg.iconColor}`} />
-            <p className="text-sm text-gray-800 leading-snug flex-1 break-words">{item.message}</p>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm text-gray-800 leading-snug break-words">{item.message}</p>
+              {item.action && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    dismiss(item.id);
+                    item.action?.onClick();
+                  }}
+                  className="mt-2 text-sm font-medium text-orange-600 hover:text-orange-700 underline"
+                >
+                  {item.action.label}
+                </button>
+              )}
+            </div>
             <button
               onClick={() => dismiss(item.id)}
               className="p-0.5 hover:bg-gray-100 rounded-md text-gray-400 hover:text-gray-600"

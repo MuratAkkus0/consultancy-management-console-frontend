@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, FileText, Loader2, Plus, Save, Trash2, CheckCircle2 } from "lucide-react";
 import { useLocale } from "@/i18n/client";
 import { useSession } from "@/lib/auth-client";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, isRejectedUploadError } from "@/lib/api/client";
 import { createKassenbuchEntry, getKassenbuchEntries, getKassenbuchFileUrl } from "@/lib/api/kassenbuch";
 import { listPendingEntries, removePendingEntry, savePendingEntry } from "@/lib/kassenbuchOffline";
 import type { KassenbuchEntry } from "@/types/kassenbuch";
@@ -257,7 +257,15 @@ export default function RechnungPage() {
         setCurrentEntry(remote);
         setEntries((previous) => [remote, ...previous.filter((item) => item.id !== entry.id)]);
       } catch (reason) {
-        if (reason instanceof ApiError && reason.status === 409) {
+        if (isRejectedUploadError(reason)) {
+          // Confirm rejected the stored PDF and the backend discarded the
+          // invoice: drop the local copy and let the admin save it again.
+          await removePendingEntry(`${ownerId}:${clientId}`);
+          setCurrentEntry(null);
+          setEntries((previous) => previous.filter((item) => item.id !== entry.id));
+          setSuccess("");
+          setError(reason.message);
+        } else if (reason instanceof ApiError && reason.status === 409) {
           await removePendingEntry(`${ownerId}:${clientId}`);
           setCurrentEntry(null);
           setEntries((previous) => previous.filter((item) => item.id !== entry.id));
