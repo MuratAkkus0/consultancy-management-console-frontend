@@ -74,7 +74,7 @@ describe("Kassenbuch page: invoice confirm 422", () => {
 
     const message = await screen.findByText(`Office rent: ${REJECTED_MESSAGE}`);
     const alert = message.closest("[role=alert]") as HTMLElement;
-    expect(within(alert).getByRole("button", { name: "fileAccept" })).toBeTruthy();
+    expect(within(alert).getByRole("button", { name: "actions.upload" })).toBeTruthy();
     expect(store.removePendingEntry).toHaveBeenCalledWith("admin-1:client-1");
   });
 
@@ -85,7 +85,7 @@ describe("Kassenbuch page: invoice confirm 422", () => {
 
     const message = await screen.findByText(`Office rent: ${REJECTED_MESSAGE}`);
     fireEvent.click(
-      within(message.closest("[role=alert]") as HTMLElement).getByRole("button", { name: "fileAccept" })
+      within(message.closest("[role=alert]") as HTMLElement).getByRole("button", { name: "actions.upload" })
     );
 
     expect(screen.getByText("modalTitle")).toBeTruthy();
@@ -93,7 +93,42 @@ describe("Kassenbuch page: invoice confirm 422", () => {
   });
 });
 
+describe("Kassenbuch page: several confirm 422s in one sync", () => {
+  it("shows a notice for every rejected invoice", async () => {
+    const pendingEntry = (n: number, title: string) => ({
+      key: `admin-1:client-${n}`,
+      ownerId: "admin-1",
+      clientId: `client-${n}`,
+      entry: { ...invoice, id: `local:client-${n}`, title },
+      file: new Blob(["%PDF"], { type: "application/pdf" }),
+    });
+    store.listPendingEntries.mockResolvedValue([pendingEntry(1, "Office rent"), pendingEntry(2, "Phone bill")]);
+    api.createKassenbuchEntry.mockRejectedValue(new ApiError(422, REJECTED_MESSAGE));
+    render(<KassenbuchPage />);
+
+    expect(await screen.findByText(`Office rent: ${REJECTED_MESSAGE}`)).toBeTruthy();
+    expect(await screen.findByText(`Phone bill: ${REJECTED_MESSAGE}`)).toBeTruthy();
+    expect(store.removePendingEntry).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe("Kassenbuch page: invoice download-url 409", () => {
+  it("shows only the message for a numbered invoice, without a re-upload that would duplicate its number", async () => {
+    api.getKassenbuchEntries.mockResolvedValue([{ ...invoice, type: "income", invoiceNumber: "R-1" }]);
+    api.getKassenbuchFileUrl.mockRejectedValue(new ApiError(409, STALE_MESSAGE));
+    render(<KassenbuchPage />);
+
+    const download = await screen.findByRole("button", { name: "rent.pdf" });
+    await act(async () => {
+      fireEvent.click(download);
+    });
+
+    const message = await screen.findByText(`Office rent: ${STALE_MESSAGE}`);
+    const alert = message.closest("[role=alert]") as HTMLElement;
+    expect(within(alert).queryByRole("button")).toBeNull();
+    expect(screen.queryByText("modalTitle")).toBeNull();
+  });
+
   it("shows the backend message and opens the upload form for the same invoice", async () => {
     api.getKassenbuchEntries.mockResolvedValue([invoice]);
     api.getKassenbuchFileUrl.mockRejectedValue(new ApiError(409, STALE_MESSAGE));
@@ -107,7 +142,7 @@ describe("Kassenbuch page: invoice download-url 409", () => {
     expect(api.getKassenbuchFileUrl).toHaveBeenCalledWith("inv-1");
     const message = await screen.findByText(`Office rent: ${STALE_MESSAGE}`);
     fireEvent.click(
-      within(message.closest("[role=alert]") as HTMLElement).getByRole("button", { name: "fileAccept" })
+      within(message.closest("[role=alert]") as HTMLElement).getByRole("button", { name: "actions.upload" })
     );
 
     await waitFor(() => expect(screen.getByText("modalTitle")).toBeTruthy());
