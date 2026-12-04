@@ -7,6 +7,9 @@ const json = (status: number, body: unknown) =>
     json: () => Promise.resolve(body),
   }) as unknown as Response;
 
+// Header names are case-insensitive; compare the normalized entries.
+const headersOf = (init: RequestInit) => Object.fromEntries(new Headers(init.headers).entries());
+
 let fetchMock: jest.Mock;
 
 beforeEach(() => {
@@ -27,7 +30,7 @@ describe("apiFetch", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe(`${window.location.origin}/api/v1/me`);
     expect(init.credentials).toBe("include");
-    expect(init.headers).toEqual({ "Content-Type": "application/json" });
+    expect(headersOf(init)).toEqual({ "content-type": "application/json" });
   });
 
   it("passes method and body through", async () => {
@@ -40,16 +43,33 @@ describe("apiFetch", () => {
     expect(init.body).toBe('{"a":1}');
   });
 
-  it("merges caller headers with the JSON default instead of replacing it", async () => {
+  it.each([
+    ["a plain object", { "X-Request-Id": "r1" }],
+    ["an array of tuples", [["X-Request-Id", "r1"]] as [string, string][]],
+    ["a Headers instance", new Headers({ "X-Request-Id": "r1" })],
+  ])("merges caller headers given as %s with the JSON default", async (_kind, headers) => {
     fetchMock.mockResolvedValue(json(200, {}));
 
-    await apiFetch("/api/v1/me", { headers: { "X-Request-Id": "r1" } });
+    await apiFetch("/api/v1/me", { headers });
 
     const [, init] = fetchMock.mock.calls[0];
-    expect(init.headers).toEqual({
-      "Content-Type": "application/json",
-      "X-Request-Id": "r1",
+    expect(headersOf(init)).toEqual({
+      "content-type": "application/json",
+      "x-request-id": "r1",
     });
+  });
+
+  it.each([
+    ["a plain object", { "Content-Type": "text/plain" }],
+    ["an array of tuples", [["content-type", "text/plain"]] as [string, string][]],
+    ["a Headers instance", new Headers({ "Content-Type": "text/plain" })],
+  ])("keeps the caller's Content-Type given as %s", async (_kind, headers) => {
+    fetchMock.mockResolvedValue(json(200, {}));
+
+    await apiFetch("/api/v1/me", { headers });
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(headersOf(init)).toEqual({ "content-type": "text/plain" });
   });
 
   it("returns undefined for 204 No Content without reading the body", async () => {

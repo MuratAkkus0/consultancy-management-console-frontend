@@ -1,4 +1,5 @@
 import { apiFetch, ApiError } from "./client";
+import { fetchAllPages, PAGE_SIZE } from "./pagination";
 import {
   toUploadTarget,
   uploadToStorage,
@@ -60,15 +61,12 @@ export function toKassenbuchEntry(invoice: ApiInvoice): KassenbuchEntry {
 }
 
 export async function getKassenbuchEntries(): Promise<KassenbuchEntry[]> {
-  const entries: KassenbuchEntry[] = [];
-  let page = 1;
-  while (true) {
-    const result = await apiFetch<InvoiceList>(`${BASE}?page=${page}&limit=100`);
-    entries.push(...result.data.map(toKassenbuchEntry));
-    if (page * result.pagination.limit >= result.pagination.total || result.data.length === 0) break;
-    page += 1;
-  }
-  return entries;
+  // Bounded walk: stops on an empty or short page, at the total, or at MAX_PAGES.
+  const invoices = await fetchAllPages(
+    (page, limit) => apiFetch<InvoiceList>(`${BASE}?page=${page}&limit=${limit}`),
+    { limit: PAGE_SIZE }
+  );
+  return invoices.map(toKassenbuchEntry);
 }
 
 export async function createKassenbuchEntry(input: {

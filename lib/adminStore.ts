@@ -4,7 +4,8 @@ import type { ApiPayment, Payment } from "@/types/crm";
 import { getPayments } from "@/lib/api/payments";
 import { getStudents as getStudentsApi, deleteStudent as deleteStudentApi, type StudentProfile } from "@/lib/api/students";
 import { getConsultants, getConsultantById, deleteConsultant, updateConsultant, deactivateConsultant, activateConsultant, type UpdateConsultantBody } from "@/lib/api/consultants";
-import { getAssignments, createAssignment, permanentDeleteAssignment, type Assignment } from "@/lib/api/assignments";
+import { getAssignments, getAllAssignmentsPage, createAssignment, permanentDeleteAssignment, type Assignment, type AssignmentSummary } from "@/lib/api/assignments";
+import { fetchAllPages } from "@/lib/api/pagination";
 import { apiProfileToPreInterview } from "./mappers";
 
 let studentsCache: StudentData[] = [];
@@ -289,8 +290,8 @@ export function addPaymentRequest(
 
 async function refreshConsultants(): Promise<void> {
   try {
-    const response = await getConsultants(1, 100);
-    consultantsCache = response.data.map((u) => ({
+    const consultants = await fetchAllPages(getConsultants);
+    consultantsCache = consultants.map((u) => ({
       id: u.id,
       userId: u.userId ?? "",
       firstName: u.firstName,
@@ -310,32 +311,32 @@ async function refreshConsultants(): Promise<void> {
 
 async function refreshStudents(): Promise<void> {
   try {
-    const response = await getStudentsApi(1, 100);
-    studentsCache = response.data.map(mapProfileToStudentData);
+    // Every page of students, then every live assignment in bulk: requests
+    // grow with the number of pages, not with the number of students.
+    const students = await fetchAllPages(getStudentsApi);
+    studentsCache = students.map(mapProfileToStudentData);
 
     if (!consultantsLoaded) {
       await refreshConsultants();
     }
 
+    // Assignments point at the consultant's user id; the cache is keyed by the
+    // id the consultant list returned. Map between them when they differ.
     const consultantByUserId = new Map<string, string>();
     for (const c of consultantsCache) {
-      try {
-        const detail = await getConsultantById(c.id);
-        if (detail.userId) consultantByUserId.set(detail.userId, c.id);
-      } catch {}
+      if (c.userId) consultantByUserId.set(c.userId, c.id);
+    }
+
+    let assignments: AssignmentSummary[] = [];
+    try {
+      assignments = await fetchAllPages(getAllAssignmentsPage);
+    } catch (e) {
+      console.error("Failed to fetch assignments:", e);
     }
 
     const assignmentMap = new Map<string, string>();
-    for (const s of studentsCache) {
-      try {
-        const assignments = await getAssignments({ studentId: s.userId || s.id });
-        for (const a of assignments) {
-          const advisorProfileId = consultantByUserId.get(a.consultantId) ?? a.consultantId;
-          assignmentMap.set(a.studentId, advisorProfileId);
-        }
-      } catch (e) {
-        console.error(`Failed to fetch assignments for student ${s.id}:`, e);
-      }
+    for (const a of assignments) {
+      assignmentMap.set(a.studentId, consultantByUserId.get(a.consultantId) ?? a.consultantId);
     }
 
     for (const s of studentsCache) {

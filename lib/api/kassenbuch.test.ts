@@ -8,6 +8,7 @@ import {
   type ApiInvoice,
 } from "./kassenbuch";
 import { uploadToStorage } from "./upload";
+import { MAX_PAGES } from "./pagination";
 
 jest.mock("./client", () => {
   const actual = jest.requireActual("./client");
@@ -57,6 +58,8 @@ beforeEach(() => {
   uploadMock.mockReset();
 });
 
+afterEach(() => jest.restoreAllMocks());
+
 describe("toKassenbuchEntry", () => {
   it("converts amount to a number, the currency code to a symbol and the date to Berlin time", () => {
     expect(toKassenbuchEntry(invoice())).toEqual({
@@ -98,6 +101,29 @@ describe("getKassenbuchEntries", () => {
     fetchMock.mockResolvedValueOnce({ data: [], pagination: { page: 1, limit: 100, total: 5 }, summary: [] });
     await expect(getKassenbuchEntries()).resolves.toEqual([]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("stops on a short page even when the total claims more rows", async () => {
+    fetchMock.mockResolvedValueOnce({ data: [invoice({ id: "a" })], pagination: { page: 1, limit: 100, total: 500 }, summary: [] });
+    await expect(getKassenbuchEntries()).resolves.toHaveLength(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("stops at MAX_PAGES when the backend never runs out of full pages", async () => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    // A backend that ignores `page` and always reports more rows.
+    fetchMock.mockImplementation(async () => ({
+      data: Array.from({ length: 100 }, (_, i) => invoice({ id: `x${i}` })),
+      pagination: { page: 1, limit: 100, total: Number.MAX_SAFE_INTEGER },
+      summary: [],
+    }));
+
+    const entries = await getKassenbuchEntries();
+
+    expect(fetchMock).toHaveBeenCalledTimes(MAX_PAGES);
+    expect(entries).toHaveLength(MAX_PAGES * 100);
+    expect(fetchMock.mock.calls.at(-1)![0]).toBe(`/api/v1/invoices?page=${MAX_PAGES}&limit=100`);
+    expect(console.error).toHaveBeenCalledWith(expect.stringContaining("page cap"));
   });
 });
 
