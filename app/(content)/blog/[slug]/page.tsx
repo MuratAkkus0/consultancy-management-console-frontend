@@ -23,8 +23,8 @@ async function load(slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { post } = await load(slug);
-  // notFound() here too: metadata is resolved before the page streams for
-  // crawlers, so they get a real 404 status instead of a soft 404.
+  // A draft or missing post is a 404. The (content) group has no loading.tsx,
+  // so nothing is streamed before this runs and the response status is 404.
   if (!post.ok) {
     if (post.reason === "not-found") notFound();
     return { robots: NOINDEX };

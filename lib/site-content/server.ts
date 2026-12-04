@@ -52,8 +52,8 @@ export async function contentPageMetadata(
   { missingIsNotFound = true }: { missingIsNotFound?: boolean } = {},
 ): Promise<Metadata> {
   const { locale, result } = await loadPublicPage(pageKey);
-  // A missing/draft page is a 404; raising it from metadata gives crawlers a
-  // real 404 status (metadata resolves before the page streams for them).
+  // A missing/draft page is a 404. The status is only a real 404 because the
+  // (content) route group has no loading.tsx (nothing streams before this).
   // Pages that render without their content (the blog list) opt out.
   if (missingIsNotFound && !result.ok && result.reason === "not-found") notFound();
   let seo = result.ok ? seoFrom(result.data.content) : { title: "", description: "" };
