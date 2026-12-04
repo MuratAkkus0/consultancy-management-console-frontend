@@ -21,6 +21,7 @@ import {
   deleteKassenbuchEntry,
   getKassenbuchFileUrl,
 } from "@/lib/api/kassenbuch";
+import InvoiceFileRecoveryDialog, { useRecoveryLabels } from "./InvoiceFileRecoveryDialog";
 import { ApiError, isRejectedUploadError, isStoredFileChangedError } from "@/lib/api/client";
 import {
   isPendingEntry,
@@ -78,18 +79,31 @@ function apiMessage(reason: unknown): string {
 }
 
 interface ReuploadNotice {
-  kind: "changed" | "rejected";
+  kind: "changed" | "missing" | "rejected";
   message: string;
   entry: KassenbuchEntry;
 }
 
-// The upload form can only create a new invoice; there is no endpoint that
-// replaces an invoice's file. After a 422 the backend deleted the pending
-// invoice, so its number is free again. After a 409 the old invoice still
-// holds its number (numbers are unique, even after deletion), so a numbered
-// invoice cannot be uploaded again from here: show only the message.
-function canReupload(notice: ReuploadNotice): boolean {
-  return notice.kind === "rejected" || !notice.entry.invoiceNumber?.trim();
+function hasInvoiceNumber(entry: KassenbuchEntry): boolean {
+  return !!entry.invoiceNumber?.trim();
+}
+
+// How a notice offers a new upload:
+// - "recreate": the upload form, prefilled. After a 422 the backend deleted
+//   the pending invoice, so its number is free again; an invoice without a
+//   number can simply be created again (PR #12 / AKK-290 flow).
+// - "recover": a numbered invoice keeps its number (numbers are unique, even
+//   after deletion), so only its file is replaced through the recovery
+//   endpoints (AKK-302), after a 409 (damaged) or 404 (missing) download.
+function reuploadMode(notice: ReuploadNotice): "recreate" | "recover" {
+  return notice.kind === "rejected" || !hasInvoiceNumber(notice.entry) ? "recreate" : "recover";
+}
+
+// download-url answers 404 for a confirmed invoice whose object is gone. Only
+// a numbered, server-side invoice is offered the recovery for it; any other
+// 404 keeps the generic error.
+function isRecoverableMissingFile(reason: unknown, entry: KassenbuchEntry | undefined): entry is KassenbuchEntry {
+  return reason instanceof ApiError && reason.status === 404 && !!entry && !isPendingEntry(entry) && hasInvoiceNumber(entry);
 }
 
 const emptyForm = {
@@ -105,6 +119,7 @@ const emptyForm = {
 export default function KassenbuchPage() {
   const t = useTranslations("kassenbuch");
   const documentT = useTranslations("documentPage");
+  const recoveryLabels = useRecoveryLabels();
   const { locale } = useLocale();
   const archiveLabels = archiveText[locale] ?? archiveText.tr;
   const offlineLabels = offlineText[locale] ?? offlineText.tr;
@@ -130,6 +145,7 @@ export default function KassenbuchPage() {
   // or 422 on confirm ("rejected"). Keyed by entry id, one notice each.
   const [reuploadNotices, setReuploadNotices] = useState<ReuploadNotice[]>([]);
   const [reuploadSourceId, setReuploadSourceId] = useState<string | null>(null);
+  const [recoveringEntry, setRecoveringEntry] = useState<KassenbuchEntry | null>(null);
   const addReuploadNotice = useCallback((notice: ReuploadNotice) => {
     setReuploadNotices((previous) => [...previous.filter((item) => item.entry.id !== notice.entry.id), notice]);
   }, []);
@@ -359,8 +375,22 @@ export default function KassenbuchPage() {
         addReuploadNotice({ kind: "changed", message: reason.message, entry });
         return;
       }
+      if (isRecoverableMissingFile(reason, entry)) {
+        addReuploadNotice({ kind: "missing", message: recoveryLabels.missing, entry });
+        return;
+      }
       setError(apiMessage(reason));
     }
+  };
+
+  // The invoice keeps its id and number; swap in the confirmed row, drop its
+  // notice and reload so the row and its download reflect the new file.
+  const handleRecovered = (recovered: KassenbuchEntry) => {
+    setAllEntries((previous) => previous.map((entry) => (entry.id === recovered.id ? recovered : entry)));
+    setReuploadNotices((previous) => previous.filter((item) => item.entry.id !== recovered.id));
+    setRecoveringEntry(null);
+    setError("");
+    window.setTimeout(() => { void refreshRecords(); }, 0);
   };
 
   // Opens the existing upload form, prefilled with the invoice whose file has
@@ -406,6 +436,7 @@ export default function KassenbuchPage() {
             url = await getKassenbuchFileUrl(entry.id);
           } catch (reason) {
             if (isStoredFileChangedError(reason)) addReuploadNotice({ kind: "changed", message: reason.message, entry });
+            else if (isRecoverableMissingFile(reason, entry)) addReuploadNotice({ kind: "missing", message: recoveryLabels.missing, entry });
             throw reason;
           }
           const parsed = new URL(url, window.location.href);
@@ -522,8 +553,10 @@ export default function KassenbuchPage() {
       {reuploadNotices.map((notice) => (
         <div key={notice.entry.id} role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
           <span>{notice.entry.title ? `${notice.entry.title}: ` : ""}{notice.message}</span>
-          {canReupload(notice) && (
+          {reuploadMode(notice) === "recreate" ? (
             <button type="button" onClick={() => openReupload(notice.entry)} className="rounded-lg border border-red-300 bg-white px-3 py-1.5 font-medium text-red-700 hover:bg-red-100">{documentT("actions.upload")}</button>
+          ) : (
+            <button type="button" onClick={() => setRecoveringEntry(notice.entry)} className="rounded-lg border border-red-300 bg-white px-3 py-1.5 font-medium text-red-700 hover:bg-red-100">{recoveryLabels.action}</button>
           )}
         </div>
       ))}
@@ -683,6 +716,14 @@ export default function KassenbuchPage() {
             </div>
           ))}
         </div>
+      )}
+
+      {recoveringEntry && (
+        <InvoiceFileRecoveryDialog
+          entry={recoveringEntry}
+          onClose={() => setRecoveringEntry(null)}
+          onRecovered={handleRecovered}
+        />
       )}
 
       {showForm && (

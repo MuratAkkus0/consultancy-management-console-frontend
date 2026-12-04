@@ -11,6 +11,15 @@ ayrı `/api/v1/kassenbuch` API'sini artık çağırmaz; admin rolüne açık
   zorunludur. Yanıttaki S3 URL'sine credentials olmadan PDF PUT edilir; sonra
   `/confirm` çağrılır.
 - `GET /api/v1/invoices/{id}/download-url`: her indirmede yeni URL alınır.
+  409 (dosya bozuk) veya 404 (dosya eksik) gelirse: numaralı faturada
+  "Yeniden yükle" ile dosya kurtarma açılır; numarasız faturada eski akış
+  (formu ön doldurup yeniden oluşturma) korunur.
+- `POST /api/v1/invoices/{id}/file` (`{ fileName, mimeType, sizeBytes }` →
+  `201 { recoveryId, upload: { url, fields } }`), presigned POST ile yükleme,
+  sonra `POST /api/v1/invoices/{id}/file/confirm` (`{ recoveryId }` →
+  güncel fatura): yalnızca PDF değişir; id, numara, tutar ve tarih aynı kalır.
+  409 (dosya sağlam / eşzamanlı kurtarma), 422 (boyut/tür uyuşmazlığı) ve 404
+  hataları diyalogda gösterilir, diyalog açık kalır (AKK-302).
 - `DELETE /api/v1/invoices/{id}`: soft delete. Silinen fatura numarası tekrar
   kullanılmaz; kullanıcı silmeden önce uyarılır.
 

@@ -135,6 +135,37 @@ export async function createKassenbuchEntry(input: {
   return toKassenbuchEntry(confirmed);
 }
 
+// File recovery (AKK-302): replaces the damaged (409) or missing (404) PDF of a
+// confirmed invoice without touching its number, amounts or dates. The backend
+// stores the replacement under a new key and keeps the old object (GoBD).
+// Errors are ApiErrors: 409 file intact / concurrent recovery, 404 invoice
+// gone, 422 uploaded file does not match the declared size/type.
+export async function recoverKassenbuchFile(
+  id: string,
+  file: Blob,
+  fileName: string
+): Promise<KassenbuchEntry> {
+  if (file.type !== "application/pdf" || file.size > 10 * 1024 * 1024) {
+    throw new Error("PDF must be at most 10 MB");
+  }
+  const baseName = fileName.trim() || "beleg.pdf";
+  const name = /\.pdf$/i.test(baseName) ? baseName : `${baseName.replace(/\.[^.]+$/, "")}.pdf`;
+  const path = `${BASE}/${encodeURIComponent(id)}/file`;
+  const { recoveryId, ...uploadFields } = await apiFetch<{ recoveryId: string } & UploadResponseFields>(path, {
+    method: "POST",
+    body: JSON.stringify({ fileName: name, mimeType: "application/pdf", sizeBytes: file.size }),
+  });
+  const upload = await uploadToStorage(toUploadTarget(uploadFields), file, name);
+  if (!upload.ok) {
+    throw new ApiError(upload.status, UPLOAD_FAILURE_MESSAGES[upload.reason]);
+  }
+  const confirmed = await apiFetch<ApiInvoice>(`${path}/confirm`, {
+    method: "POST",
+    body: JSON.stringify({ recoveryId }),
+  });
+  return toKassenbuchEntry(confirmed);
+}
+
 export async function deleteKassenbuchEntry(id: string): Promise<void> {
   await apiFetch<ApiInvoice>(`${BASE}/${encodeURIComponent(id)}`, { method: "DELETE" });
 }

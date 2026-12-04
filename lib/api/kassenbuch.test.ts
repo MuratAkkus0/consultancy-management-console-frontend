@@ -4,6 +4,7 @@ import {
   deleteKassenbuchEntry,
   getKassenbuchEntries,
   getKassenbuchFileUrl,
+  recoverKassenbuchFile,
   toKassenbuchEntry,
   type ApiInvoice,
 } from "./kassenbuch";
@@ -205,6 +206,53 @@ describe("createKassenbuchEntry", () => {
     await expect(
       createKassenbuchEntry({ ...baseInput, invoiceNumber: "  ", file: pdf() })
     ).rejects.toThrow("Invoice number required for income");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("recoverKassenbuchFile", () => {
+  it("starts the recovery, uploads the PDF to the presigned POST and confirms with the recovery id", async () => {
+    fetchMock
+      .mockResolvedValueOnce({ recoveryId: "rec-1", upload: { url: "https://s3/b", fields: { key: "k2" } } })
+      .mockResolvedValueOnce(invoice({ fileName: "new.pdf" }));
+    uploadMock.mockResolvedValueOnce({ ok: true });
+    const file = pdf(7);
+
+    const entry = await recoverKassenbuchFile("inv-1", file, "new.pdf");
+
+    const [startPath, startInit] = fetchMock.mock.calls[0];
+    expect(startPath).toBe("/api/v1/invoices/inv-1/file");
+    expect(startInit.method).toBe("POST");
+    expect(JSON.parse(startInit.body)).toEqual({ fileName: "new.pdf", mimeType: "application/pdf", sizeBytes: 7 });
+    expect(uploadMock).toHaveBeenCalledWith({ method: "POST", url: "https://s3/b", fields: { key: "k2" } }, file, "new.pdf");
+    const [confirmPath, confirmInit] = fetchMock.mock.calls[1];
+    expect(confirmPath).toBe("/api/v1/invoices/inv-1/file/confirm");
+    expect(confirmInit.method).toBe("POST");
+    expect(JSON.parse(confirmInit.body)).toEqual({ recoveryId: "rec-1" });
+    expect(entry).toMatchObject({ id: "inv-1", invoiceNumber: "R-1", fileName: "new.pdf" });
+  });
+
+  it("maps a failed storage upload to an ApiError and does not confirm", async () => {
+    fetchMock.mockResolvedValueOnce({ recoveryId: "rec-1", upload: { url: "https://s3/b", fields: {} } });
+    uploadMock.mockResolvedValueOnce({ ok: false, reason: "tooLarge", status: 400 });
+
+    const err = await recoverKassenbuchFile("inv-1", pdf(), "a.pdf").catch((e: unknown) => e);
+
+    expect(err).toBeInstanceOf(ApiError);
+    expect(err).toMatchObject({ status: 400, message: "PDF en fazla 10 MB olabilir." });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("passes a 409 from the start request through without uploading", async () => {
+    fetchMock.mockRejectedValueOnce(new ApiError(409, "This invoice's file is intact and cannot be replaced."));
+
+    await expect(recoverKassenbuchFile("inv-1", pdf(), "a.pdf")).rejects.toMatchObject({ status: 409 });
+    expect(uploadMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects a non-PDF or oversize file before any request", async () => {
+    await expect(recoverKassenbuchFile("inv-1", new Blob(["x"], { type: "text/plain" }), "a.txt")).rejects.toThrow("PDF must be at most 10 MB");
+    await expect(recoverKassenbuchFile("inv-1", pdf(10 * 1024 * 1024 + 1), "a.pdf")).rejects.toThrow("PDF must be at most 10 MB");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
