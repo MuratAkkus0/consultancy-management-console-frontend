@@ -78,7 +78,7 @@ describe.each(pages)("%s locale fallback", (pageKey) => {
   });
 });
 
-describe("datenschutz locale fallback (AKK-383 rev9 Part A)", () => {
+describe("datenschutz locale fallback (AKK-383 rev10 Part A)", () => {
   it("has the 13 sections of Part A, numbered in order, in every locale", () => {
     for (const [, messages] of locales) {
       const titles = messages.datenschutz.sections.map((s) => s.title);
@@ -110,10 +110,38 @@ describe("datenschutz locale fallback (AKK-383 rev9 Part A)", () => {
     }
   });
 
-  it("keeps internal checklists (Part B/C) off the page", () => {
+  it("keeps internal checklists (Part B/C/D) off the page", () => {
     for (const [, messages] of locales) {
       const text = pageTexts(messages.datenschutz).join("\n");
-      expect(text).not.toMatch(/Teil [ABC]\b|Root-Switch|AKK-\d+|Owner:/);
+      expect(text).not.toMatch(/Teil [ABCD]\b|Root-Switch|AKK-\d+|Owner:|Paperclip|Ledger|Runner/);
     }
+  });
+
+  it.each(locales)("describes the AI-assisted demo request chain of rev10 (%s)", (_locale, messages) => {
+    const sections = messages.datenschutz.sections;
+    const text = pageTexts(messages.datenschutz).join("\n");
+    for (const fact of ["Anthropic", "Claude", "Composio", "Sampark, Inc. (Composio)", "Art. 22", "jonas.mueller@mail.akkusstudio.com"]) {
+      expect(text).toContain(fact);
+    }
+    // Section 6: the four processing steps, in order.
+    const steps = sections[5].content.split("\n").filter((line) => /^\d+\. /.test(line));
+    expect(steps.map((line) => line.slice(0, 3))).toEqual(["1. ", "2. ", "3. ", "4. "]);
+    // Section 8: both new recipients are table rows.
+    expect(sections[7].content).toMatch(/^\| Anthropic \|/m);
+    expect(sections[7].content).toMatch(/^\| Sampark, Inc\. \(Composio\), (USA|ABD) \|/m);
+    // Section 9: third-country list names all five US recipients.
+    for (const name of ["Cloudflare", "Amazon Web Services", "AgentMail", "Anthropic", "Composio"]) {
+      expect(sections[8].content).toContain(name);
+    }
+  });
+
+  it("no longer claims that demo requests are only read and answered by humans (rev10)", () => {
+    expect(pageTexts(de.datenschutz).join("\n")).not.toContain("von Menschen gelesen");
+    expect(pageTexts(en.datenschutz).join("\n")).not.toContain("read and answered by people");
+    expect(pageTexts(tr.datenschutz).join("\n")).not.toContain("insanlar tarafından okunur");
+    expect(de.datenschutz.sections[1].content).toContain("(bei Demo-Anfragen mit Unterstützung eines KI-Modells)");
+    expect(de.datenschutz.sections[5].content).toContain("Sie können dieser Verarbeitung nach Abschnitt 11 widersprechen.");
+    expect(en.datenschutz.sections[5].content).toContain("Section 11");
+    expect(tr.datenschutz.sections[5].content).toContain("Bölüm 11");
   });
 });
