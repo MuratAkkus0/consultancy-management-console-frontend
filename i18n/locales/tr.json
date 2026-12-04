@@ -1130,7 +1130,8 @@
       "load": "İçerik yüklenemedi.",
       "save": "Kaydedilemedi.",
       "preview": "Önizleme yüklenemedi.",
-      "unknownPage": "Bilinmeyen sayfa."
+      "unknownPage": "Bilinmeyen sayfa.",
+      "listUnavailable": "İçerik servisi yanıt vermedi (HTTP {status}). Sayfalar listeleniyor, ancak durumları bilinmiyor ve backend güncellenene kadar değişiklikler kaydedilemez."
     },
     "editor": {
       "locale": "Dil",

@@ -1130,7 +1130,8 @@
       "load": "Inhalt konnte nicht geladen werden.",
       "save": "Speichern fehlgeschlagen.",
       "preview": "Vorschau konnte nicht geladen werden.",
-      "unknownPage": "Unbekannte Seite."
+      "unknownPage": "Unbekannte Seite.",
+      "listUnavailable": "Der Inhaltsdienst hat nicht geantwortet (HTTP {status}). Die Seiten werden angezeigt, ihr Status ist aber unbekannt und Änderungen können erst nach einem Backend-Update gespeichert werden."
     },
     "editor": {
       "locale": "Sprache",
