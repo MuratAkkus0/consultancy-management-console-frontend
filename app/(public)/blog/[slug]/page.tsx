@@ -5,7 +5,7 @@ import { BlogPostView } from "@/components/site-content/views/BlogViews";
 import { ContentUnavailable } from "@/components/site-content/views/common";
 import { SLUG_PATTERN } from "@/lib/site-content/constants";
 import { fetchPublicBlogPost, fetchPublicPage } from "@/lib/site-content/public";
-import { seoMetadata } from "@/lib/site-content/server";
+import { NOINDEX, seoMetadata } from "@/lib/site-content/server";
 import { SITE_URL } from "@/lib/site-config";
 
 export const revalidate = 60;
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // crawlers, so they get a real 404 status instead of a soft 404.
   if (!post.ok) {
     if (post.reason === "not-found") notFound();
-    return {};
+    return { robots: NOINDEX };
   }
   const p = post.data;
   const meta = seoMetadata(

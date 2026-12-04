@@ -1,14 +1,12 @@
-import { list, str, strings } from "@/lib/site-content/read";
+import { isEmail, list, str, strings } from "@/lib/site-content/read";
 import type { PageContent } from "@/lib/site-content/types";
 import { ContentBanner, ContentIcon, SectionHeading } from "./common";
 import ContactForm from "./ContactForm";
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 /** The first e-mail address listed on a contact card, if any. */
 export function contactEmail(content: PageContent): string {
   for (const card of list(content, "cards")) {
-    const found = strings(card, "details").find((d) => EMAIL.test(d.trim()));
+    const found = strings(card, "details").find((d) => isEmail(d));
     if (found) return found.trim();
   }
   return "";

@@ -43,16 +43,25 @@ export function seoFrom(content: PageContent | null | undefined, path = "seo") {
   };
 }
 
-export async function contentPageMetadata(pageKey: PageKey, path: string): Promise<Metadata> {
+/** Keeps a "content unavailable" response (backend down) out of search indexes. */
+export const NOINDEX: Metadata["robots"] = { index: false, follow: false };
+
+export async function contentPageMetadata(
+  pageKey: PageKey,
+  path: string,
+  { missingIsNotFound = true }: { missingIsNotFound?: boolean } = {},
+): Promise<Metadata> {
   const { locale, result } = await loadPublicPage(pageKey);
   // A missing/draft page is a 404; raising it from metadata gives crawlers a
   // real 404 status (metadata resolves before the page streams for them).
-  if (!result.ok && result.reason === "not-found") notFound();
+  // Pages that render without their content (the blog list) opt out.
+  if (missingIsNotFound && !result.ok && result.reason === "not-found") notFound();
   let seo = result.ok ? seoFrom(result.data.content) : { title: "", description: "" };
   if (!seo.title || !seo.description) {
     const global = await fetchPublicPage("global-seo", locale);
     const fallback = global.ok ? seoFrom(global.data.content, "") : { title: "", description: "" };
     seo = { title: seo.title || fallback.title, description: seo.description || fallback.description };
   }
-  return seoMetadata(seo, path);
+  const meta = seoMetadata(seo, path);
+  return !result.ok && result.reason === "unavailable" ? { ...meta, robots: NOINDEX } : meta;
 }

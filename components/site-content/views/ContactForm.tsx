@@ -1,16 +1,33 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { list, obj, str } from "@/lib/site-content/read";
+import { isEmail, list, obj, str } from "@/lib/site-content/read";
 import type { JsonValue } from "@/lib/site-content/types";
 
 // There is no contact endpoint in the backend, so the form opens the
 // visitor's mail client with the message pre-filled (mailto:). Nothing is
 // sent by this site.
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/**
+ * The mailto: URL for a submission. `to` must pass isEmail() (no URL
+ * metacharacters), so it goes in as is: an encoded "@" (%40) is valid per
+ * RFC 6068 but some mail clients mishandle it. Subject and body are encoded.
+ */
+export function buildMailto(
+  to: string,
+  values: { fullname: string; email: string; phone: string; interest: string; message: string },
+): string {
+  const subject = values.interest ? `${values.fullname} — ${values.interest}` : values.fullname;
+  const body = [values.message, "", values.fullname, values.email, values.phone].join("\n");
+  return `mailto:${to.trim()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export default function ContactForm({ form, to }: { form: JsonValue | undefined; to: string }) {
+  if (!isEmail(to)) return null;
+  return <Form form={form} to={to} />;
+}
+
+function Form({ form, to }: { form: JsonValue | undefined; to: string }) {
   const fields = obj(form, "fields");
   const [values, setValues] = useState({ fullname: "", email: "", phone: "", interest: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -26,16 +43,14 @@ export default function ContactForm({ form, to }: { form: JsonValue | undefined;
     const next: Record<string, string> = {};
     if (!values.fullname.trim()) next.fullname = str(fields, "fullname.error");
     if (!values.email.trim()) next.email = str(fields, "email.errorRequired");
-    else if (!EMAIL.test(values.email.trim())) next.email = str(fields, "email.errorInvalid");
+    else if (!isEmail(values.email)) next.email = str(fields, "email.errorInvalid");
     if (!values.interest) next.interest = str(fields, "interest.error");
     if (!values.message.trim()) next.message = str(fields, "message.error");
     if (Object.values(next).some(Boolean)) {
       setErrors(next);
       return;
     }
-    const subject = values.interest ? `${values.fullname} — ${values.interest}` : values.fullname;
-    const body = [values.message, "", values.fullname, values.email, values.phone].filter((l) => l !== undefined).join("\n");
-    window.location.assign(`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+    window.location.assign(buildMailto(to, values));
     setDone(true);
   };
 

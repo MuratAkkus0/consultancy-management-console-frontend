@@ -1,4 +1,4 @@
-import { entries, list, num, obj, paragraphs, safeHref, str, strings } from "./read";
+import { entries, isEmail, list, num, obj, paragraphs, safeHref, str, strings } from "./read";
 import {
   isContentLocale,
   isLegalPageKey,
@@ -43,6 +43,18 @@ describe("content readers", () => {
 
   it("splits paragraphs", () => {
     expect(paragraphs(" a \n\n b\n")).toEqual(["a", "b"]);
+  });
+});
+
+describe("isEmail", () => {
+  it("accepts plain addresses only", () => {
+    expect(isEmail(" info@example.com ")).toBe(true);
+    expect(isEmail("first.last+tag@mail.example.co")).toBe(true);
+    expect(isEmail("a@b")).toBe(false);
+    expect(isEmail("a@example.com?cc=evil@x.com")).toBe(false);
+    expect(isEmail("a@example.com&body=x")).toBe(false);
+    expect(isEmail("a b@example.com")).toBe(false);
+    expect(isEmail("a%40b@example.com")).toBe(false);
   });
 });
 

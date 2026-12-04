@@ -65,6 +65,16 @@ export function paragraphs(text: string): string[] {
 }
 
 /**
+ * A plain e-mail address. Strict on purpose: it is placed unencoded in a
+ * `mailto:` URL, so it may not contain `?`, `&`, `#`, `%`-escapes or spaces.
+ */
+export const EMAIL_PATTERN = /^[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+
+export function isEmail(value: string): boolean {
+  return EMAIL_PATTERN.test(value.trim());
+}
+
+/**
  * Only same-site paths, http(s), mailto and tel are allowed as hrefs from
  * content; everything else (javascript:, data:, …) becomes null.
  */

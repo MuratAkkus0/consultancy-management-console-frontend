@@ -58,10 +58,18 @@ describe("contentPageMetadata", () => {
     await expect(contentPageMetadata("home", "/home")).rejects.toThrow();
   });
 
-  it("returns canonical-only metadata when nothing is reachable", async () => {
+  it("keeps a missing page renderable when the caller opts out of the 404", async () => {
+    mockFetchPublicPage.mockResolvedValue({ ok: false, reason: "not-found" });
+    const meta = await contentPageMetadata("blog-page", "/blog", { missingIsNotFound: false });
+    expect(meta.alternates).toEqual({ canonical: `${SITE_URL}/blog` });
+    expect(meta.robots).toBeUndefined();
+  });
+
+  it("marks the page noindex when the backend is unreachable", async () => {
     mockFetchPublicPage.mockResolvedValue({ ok: false, reason: "unavailable" });
     const meta = await contentPageMetadata("home", "/home");
     expect(meta.title).toBeUndefined();
     expect(meta.alternates).toEqual({ canonical: `${SITE_URL}/home` });
+    expect(meta.robots).toEqual({ index: false, follow: false });
   });
 });
