@@ -1037,7 +1037,8 @@
     "pages": {
       "page": "Page",
       "updatedAt": "Last updated",
-      "adminOnly": "Admin only"
+      "adminOnly": "Admin only",
+      "retiredHome": "Not used. The home page is / (landing)."
     },
     "pageNames": {
       "home": "Home",

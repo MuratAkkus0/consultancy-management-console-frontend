@@ -23,7 +23,6 @@ describe("sitemap", () => {
     const now = new Date("2026-12-04T00:00:00.000Z");
     const urls = buildSitemap([{ slug: "post", locale: "tr", updatedAt: now.toISOString() }], now).map((e) => e.url);
     expect(urls).toEqual([
-      `${SITE_URL}/home`,
       `${SITE_URL}/services`,
       `${SITE_URL}/pricing`,
       `${SITE_URL}/about`,
@@ -35,5 +34,11 @@ describe("sitemap", () => {
       `${SITE_URL}/datenschutz`,
       `${SITE_URL}/agb`,
     ]);
+  });
+
+  it("never lists /home, the retired CMS home page (AKK-369)", () => {
+    const urls = buildSitemap([], new Date()).map((e) => e.url);
+    expect(urls).not.toContain(`${SITE_URL}/home`);
+    expect(urls.some((url) => new URL(url).pathname.startsWith("/home"))).toBe(false);
   });
 });

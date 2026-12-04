@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // `/` is the public marketing landing page (app/(marketing)/page.tsx). It
   // redirects to /dashboard itself when NEXT_PUBLIC_MARKETING_LANDING=false.
+  // It is the only home page: the old CMS page at /home permanently (308)
+  // redirects to it; Next.js keeps the query string (AKK-369).
+  async redirects() {
+    return [{ source: "/home", destination: "/", permanent: true }];
+  },
   async headers() {
     return [
       {

@@ -53,6 +53,15 @@ describe("PageEditor access", () => {
     expect(api.getPage).toHaveBeenCalledWith("impressum", "tr");
   });
 
+  it("shows the retired home page read-only, without editor or save/publish (AKK-369)", () => {
+    renderAs({ role: "admin", canManageContent: true }, "home");
+    expect(screen.getByRole("note")).toHaveTextContent("pages.retiredHome");
+    expect(screen.queryByText("actions.saveDraft")).not.toBeInTheDocument();
+    expect(screen.queryByText("actions.publish")).not.toBeInTheDocument();
+    expect(api.getPage).not.toHaveBeenCalled();
+    expect(api.savePage).not.toHaveBeenCalled();
+  });
+
   it("rejects unknown page keys", () => {
     renderAs({ role: "admin", canManageContent: true }, "nope");
     expect(screen.getByRole("alert")).toHaveTextContent("errors.unknownPage");

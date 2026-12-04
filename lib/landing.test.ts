@@ -222,6 +222,15 @@ describe("landingSitemapEntries", () => {
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls.filter((url) => url.endsWith("/impressum"))).toHaveLength(1);
   });
+
+  it("lists / as the only home page and never /home (AKK-369)", () => {
+    const urls = [
+      ...landingSitemapEntries(true, SITE_URL, now),
+      ...buildSitemap([], now),
+    ].map((entry) => entry.url);
+    expect(urls).toContain(`${SITE_URL}/`);
+    expect(urls).not.toContain(`${SITE_URL}/home`);
+  });
 });
 
 describe("landingPath", () => {

@@ -1037,7 +1037,8 @@
     "pages": {
       "page": "Seite",
       "updatedAt": "Zuletzt geändert",
-      "adminOnly": "Nur Administratoren"
+      "adminOnly": "Nur Administratoren",
+      "retiredHome": "Wird nicht verwendet. Die Startseite ist / (Landingpage)."
     },
     "pageNames": {
       "home": "Startseite",

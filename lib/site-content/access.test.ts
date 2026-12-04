@@ -1,5 +1,7 @@
 import { canAccessSiteContent, canEditPage, editablePageKeys } from "./access";
-import { LEGAL_PAGE_KEYS, PUBLIC_PAGE_KEYS } from "./constants";
+import { LEGAL_PAGE_KEYS, PUBLIC_PAGE_KEYS, RETIRED_PAGE_KEYS, isRetiredPageKey } from "./constants";
+
+const ACTIVE_PUBLIC_KEYS = PUBLIC_PAGE_KEYS.filter((key) => !isRetiredPageKey(key));
 
 const admin = { role: "admin", canManageContent: true };
 const editor = { role: "consultant", canManageContent: true };
@@ -28,7 +30,7 @@ describe("canEditPage", () => {
   });
 
   it("lets permitted consultants edit the other pages", () => {
-    for (const key of PUBLIC_PAGE_KEYS) {
+    for (const key of ACTIVE_PUBLIC_KEYS) {
       expect(canEditPage(editor, key)).toBe(true);
       expect(canEditPage(consultant, key)).toBe(false);
     }
@@ -37,12 +39,25 @@ describe("canEditPage", () => {
   it("rejects unknown page keys", () => {
     expect(canEditPage(admin, "secret")).toBe(false);
   });
+
+  it("lets nobody edit the retired home page (AKK-369)", () => {
+    expect(RETIRED_PAGE_KEYS).toEqual(["home"]);
+    expect(canEditPage(admin, "home")).toBe(false);
+    expect(canEditPage(editor, "home")).toBe(false);
+    expect(canEditPage(admin, "about")).toBe(true);
+  });
 });
 
 describe("editablePageKeys", () => {
   it("lists legal pages for admins only", () => {
-    expect(editablePageKeys(admin)).toEqual([...PUBLIC_PAGE_KEYS, ...LEGAL_PAGE_KEYS]);
-    expect(editablePageKeys(editor)).toEqual([...PUBLIC_PAGE_KEYS]);
+    expect(editablePageKeys(admin)).toEqual([...ACTIVE_PUBLIC_KEYS, ...LEGAL_PAGE_KEYS]);
+    expect(editablePageKeys(editor)).toEqual(ACTIVE_PUBLIC_KEYS);
     expect(editablePageKeys(student)).toEqual([]);
+  });
+
+  it("hides the retired home page from everyone (AKK-369)", () => {
+    expect(editablePageKeys(admin)).not.toContain("home");
+    expect(editablePageKeys(editor)).not.toContain("home");
+    expect(editablePageKeys(admin)).toContain("services");
   });
 });

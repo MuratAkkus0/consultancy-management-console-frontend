@@ -3,8 +3,9 @@ import { SITE_URL } from "@/lib/site-config";
 import { PAGE_PATHS } from "./constants";
 import type { SitemapEntry } from "./types";
 
+// `/` (the landing page) is listed by app/sitemap.ts; `/home` redirects to it
+// and is never listed (AKK-369).
 export const CONTENT_PATHS = [
-  PAGE_PATHS.home,
   PAGE_PATHS.services,
   PAGE_PATHS.pricing,
   PAGE_PATHS.about,
