@@ -31,7 +31,7 @@ jobs:
       matrix:
         # Push runs check these targets. app. is DNS-only (no Cloudflare proxy),
         # so no RUM beacon is expected there; the apex is proxied.
-        target: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('[{{"url":"{0}","rum":{1}}}]', inputs.url, inputs.expect_rum)) || fromJSON('[{"url":"https://app.akkusstudio.com","rum":false}]') }}
+        target: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('[{{"url":"{0}","rum":{1}}}]', inputs.url, inputs.expect_rum)) || fromJSON('[{"url":"https://app.akkusstudio.com","rum":false},{"url":"https://akkusstudio.com","rum":true}]') }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -55,5 +55,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: privacy-storage-report-${{ strategy.job-index }}
-          path: /tmp/pw/privacy-storage-report.json
+          path: |
+            /tmp/pw/privacy-storage-report.json
+            /tmp/pw/screenshot-root.png
           if-no-files-found: warn

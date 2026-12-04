@@ -96,6 +96,7 @@ const mainResponse = await page.goto(`${base}/`, { waitUntil: "networkidle" });
 report.rootStatus = mainResponse?.status();
 report.rootSetCookie = (await mainResponse?.headerValue("set-cookie"))?.split("\n").map((v) => v.split(";").slice(0, 1).join("").split("=")[0]) ?? [];
 await page.waitForTimeout(4000);
+await page.screenshot({ path: "screenshot-root.png", fullPage: false });
 const first = await snapshot(page, "1 first visit /");
 checkStep(first, { pwaAllowed: false });
 const swOk = Array.isArray(first.serviceWorkers) && first.serviceWorkers.some((r) => r.script?.endsWith("/sw.js"));
