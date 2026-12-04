@@ -125,6 +125,9 @@ if (report.pwaPromptShown) {
 report.requestHosts = [...requestHosts].sort();
 report.rumRequests = [...new Set(rumRequests)];
 for (const h of report.requestHosts) {
+  // Our own subdomains are first party (same controller and server, section 3); /dashboard on the
+  // apex redirects to app.akkusstudio.com.
+  if (h === "akkusstudio.com" || h.endsWith(".akkusstudio.com")) continue;
   if (!ALLOWED_HOSTS.has(h)) deviations.push(`third-party request host ${h} is not covered by sections 2-4`);
 }
 const rumPresent = report.rumRequests.some((r) => r.includes("beacon") || r.includes("/cdn-cgi/rum"));
