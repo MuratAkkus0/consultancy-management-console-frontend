@@ -1,8 +1,10 @@
 import { DEFAULT_LOCALE } from "./config";
 import {
   MARKETING_DEFAULT_LOCALE,
+  GERMAN_FALLBACK_PATHS,
   decideProxyLocale,
   isMarketingPath,
+  usesMarketingDefault,
 } from "./marketing-locale";
 import { pickLocaleFromAcceptLanguage } from "./negotiate";
 
@@ -28,7 +30,7 @@ describe("marketing locale fallback", () => {
   });
 
   it("keeps the tr fallback on every other route", () => {
-    for (const pathname of ["/dashboard", "/auth/login", "/onboarding/contract", "/impressum"]) {
+    for (const pathname of ["/dashboard", "/auth/login", "/auth/register", "/onboarding/contract", "/agb"]) {
       expect(decideProxyLocale({ ...base, pathname })).toBe("tr");
       expect(decideProxyLocale({ ...base, pathname, acceptLanguage: "fr" })).toBe("tr");
     }
@@ -52,6 +54,51 @@ describe("marketing locale fallback", () => {
     expect(decideProxyLocale({ ...base, pathname: "/", langParam: "de", cookieLocale: "de" })).toBeNull();
     expect(decideProxyLocale({ ...base, pathname: "/", langParam: "fr", cookieLocale: "tr" })).toBeNull();
     expect(decideProxyLocale({ ...base, pathname: "/dashboard", langParam: "en", cookieLocale: "tr" })).toBeNull();
+  });
+});
+
+describe("German fallback on the legal pages (AKK-439 item 2)", () => {
+  const legal = ["/impressum", "/datenschutz"];
+
+  it("covers exactly /, /impressum and /datenschutz", () => {
+    expect([...GERMAN_FALLBACK_PATHS].sort()).toEqual(["/", "/datenschutz", "/impressum"]);
+    for (const pathname of ["/", ...legal, "/impressum/", "/datenschutz/"]) {
+      expect(usesMarketingDefault(pathname)).toBe(true);
+    }
+    for (const pathname of ["/dashboard", "/auth/login", "/agb", "/impressum-x", "/blog"]) {
+      expect(usesMarketingDefault(pathname)).toBe(false);
+    }
+  });
+
+  it("falls back to de with no cookie and no / unsupported Accept-Language", () => {
+    for (const pathname of ["/", ...legal]) {
+      expect(decideProxyLocale({ ...base, pathname })).toBe("de");
+      expect(decideProxyLocale({ ...base, pathname, acceptLanguage: "fr-FR,fr;q=0.9" })).toBe("de");
+    }
+  });
+
+  it("lets a supported Accept-Language win on the first visit", () => {
+    for (const pathname of legal) {
+      expect(decideProxyLocale({ ...base, pathname, acceptLanguage: "en-US,en;q=0.9" })).toBe("en");
+      expect(decideProxyLocale({ ...base, pathname, acceptLanguage: "tr" })).toBe("tr");
+    }
+  });
+
+  it("never overrides an existing cookie", () => {
+    for (const pathname of legal) {
+      expect(decideProxyLocale({ ...base, pathname, cookieLocale: "tr" })).toBeNull();
+      expect(decideProxyLocale({ ...base, pathname, cookieLocale: "en", acceptLanguage: "de" })).toBeNull();
+    }
+  });
+
+  it("does not accept ?lang= on the legal pages (only / has hreflang URLs)", () => {
+    expect(decideProxyLocale({ ...base, pathname: "/impressum", langParam: "en", cookieLocale: "tr" })).toBeNull();
+  });
+
+  it("keeps tr on product routes (no regression)", () => {
+    for (const pathname of ["/dashboard", "/auth/login", "/auth/register"]) {
+      expect(decideProxyLocale({ ...base, pathname })).toBe(DEFAULT_LOCALE);
+    }
   });
 });
 

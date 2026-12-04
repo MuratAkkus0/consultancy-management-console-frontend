@@ -145,3 +145,21 @@ describe("datenschutz locale fallback (AKK-383 rev10 Part A)", () => {
     expect(tr.datenschutz.sections[5].content).toContain("Bölüm 11");
   });
 });
+
+// AKK-439 item 3: the root layout's title template already appends the brand
+// (`%s | <metadata.title>`), so a legal page title must not carry it again.
+describe("legal page titles", () => {
+  type Meta = { metadata: Record<string, { title: string }> & { title: string } };
+  const brand = "{{siteName}}";
+  const count = (s: string, sub: string) => s.split(sub).length - 1;
+
+  it.each(locales)("%s: brand appears exactly once in the rendered <title>", (_, messages) => {
+    const meta = (messages as unknown as Meta).metadata;
+    expect(count(meta.title, brand)).toBe(1);
+    for (const page of [...pages, "agb"]) {
+      const own = meta[page].title;
+      expect(count(own, brand)).toBe(0);
+      expect(count(`${own} | ${meta.title}`, brand)).toBe(1);
+    }
+  });
+});

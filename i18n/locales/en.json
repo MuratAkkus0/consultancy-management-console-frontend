@@ -3,15 +3,15 @@
     "title": "{{siteName}} — Study Abroad Consultancy",
     "description": "Shape your future with study abroad consultancy, visa support, and language courses.",
     "impressum": {
-      "title": "Legal Notice | {{siteName}}",
+      "title": "Legal Notice",
       "description": "Impressum content"
     },
     "datenschutz": {
-      "title": "Privacy Policy | {{siteName}}",
+      "title": "Privacy Policy",
       "description": "Information about privacy at {{siteName}}."
     },
     "agb": {
-      "title": "Terms and Conditions | {{siteName}}",
+      "title": "Terms and Conditions",
       "description": "Terms and conditions for {{siteName}} services."
     }
   },

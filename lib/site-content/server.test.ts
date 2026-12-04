@@ -4,7 +4,7 @@ const mockFetchPublicPage = jest.fn();
 jest.mock("@/i18n/server", () => ({ getLocale: async () => "en" }));
 jest.mock("./public", () => ({ fetchPublicPage: (...args: unknown[]) => mockFetchPublicPage(...args) }));
 
-import { SITE_URL } from "@/lib/site-config";
+import { PUBLIC_SITE_URL } from "@/lib/site-config";
 import { contentPageMetadata, loadPublicPage, seoFrom, seoMetadata } from "./server";
 
 beforeEach(() => mockFetchPublicPage.mockReset());
@@ -20,8 +20,8 @@ describe("seo helpers", () => {
   it("builds canonical and Open Graph metadata, omitting empty values", () => {
     expect(seoMetadata({ title: "T", description: "" }, "/about")).toEqual({
       title: "T",
-      alternates: { canonical: `${SITE_URL}/about` },
-      openGraph: { title: "T", url: `${SITE_URL}/about`, type: "website" },
+      alternates: { canonical: `${PUBLIC_SITE_URL}/about` },
+      openGraph: { title: "T", url: `${PUBLIC_SITE_URL}/about`, type: "website" },
     });
   });
 });
@@ -61,7 +61,7 @@ describe("contentPageMetadata", () => {
   it("keeps a missing page renderable when the caller opts out of the 404", async () => {
     mockFetchPublicPage.mockResolvedValue({ ok: false, reason: "not-found" });
     const meta = await contentPageMetadata("blog-page", "/blog", { missingIsNotFound: false });
-    expect(meta.alternates).toEqual({ canonical: `${SITE_URL}/blog` });
+    expect(meta.alternates).toEqual({ canonical: `${PUBLIC_SITE_URL}/blog` });
     expect(meta.robots).toBeUndefined();
   });
 
@@ -69,7 +69,7 @@ describe("contentPageMetadata", () => {
     mockFetchPublicPage.mockResolvedValue({ ok: false, reason: "unavailable" });
     const meta = await contentPageMetadata("services", "/services");
     expect(meta.title).toBeUndefined();
-    expect(meta.alternates).toEqual({ canonical: `${SITE_URL}/services` });
+    expect(meta.alternates).toEqual({ canonical: `${PUBLIC_SITE_URL}/services` });
     expect(meta.robots).toEqual({ index: false, follow: false });
   });
 });

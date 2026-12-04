@@ -16,6 +16,19 @@ export function isMarketingPath(pathname: string): boolean {
   return pathname === "/";
 }
 
+/**
+ * Public pages whose first-visit fallback is {@link MARKETING_DEFAULT_LOCALE}:
+ * the landing page and the German-market legal pages (AKK-439 item 2), so a
+ * visitor or crawler without cookie or matching `Accept-Language` gets the
+ * same language on `/`, `/impressum` and `/datenschutz`.
+ */
+export const GERMAN_FALLBACK_PATHS: readonly string[] = ["/", "/impressum", "/datenschutz"];
+
+export function usesMarketingDefault(pathname: string): boolean {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return GERMAN_FALLBACK_PATHS.includes(path);
+}
+
 export type ProxyLocaleInput = {
   pathname: string;
   /** Current value of the locale cookie, if the visitor has one. */
@@ -34,8 +47,8 @@ export type ProxyLocaleInput = {
  * 2. Otherwise an existing cookie always wins, so returning users keep their
  *    language whatever the defaults are.
  * 3. A first visit is negotiated from `Accept-Language`; without a match the
- *    marketing page falls back to German and every other route to
- *    {@link DEFAULT_LOCALE}.
+ *    marketing page and the legal pages (see {@link usesMarketingDefault})
+ *    fall back to German and every other route to {@link DEFAULT_LOCALE}.
  */
 export function decideProxyLocale({
   pathname,
@@ -52,6 +65,6 @@ export function decideProxyLocale({
 
   return pickLocaleFromAcceptLanguage(
     acceptLanguage,
-    marketing ? MARKETING_DEFAULT_LOCALE : DEFAULT_LOCALE,
+    usesMarketingDefault(pathname) ? MARKETING_DEFAULT_LOCALE : DEFAULT_LOCALE,
   );
 }

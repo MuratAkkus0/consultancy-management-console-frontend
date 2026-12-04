@@ -2,7 +2,7 @@ import "server-only";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale } from "@/i18n/server";
-import { SITE_URL } from "@/lib/site-config";
+import { PUBLIC_SITE_URL } from "@/lib/site-config";
 import type { PageKey } from "./constants";
 import { fetchPublicPage, type FetchResult } from "./public";
 import { str } from "./read";
@@ -20,7 +20,7 @@ export function seoMetadata(
   seo: { title: string; description: string },
   path: string,
 ): Metadata {
-  const url = `${SITE_URL}${path}`;
+  const url = `${PUBLIC_SITE_URL}${path}`;
   return {
     ...(seo.title ? { title: seo.title } : {}),
     ...(seo.description ? { description: seo.description } : {}),

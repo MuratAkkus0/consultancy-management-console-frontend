@@ -1,5 +1,5 @@
 import { buildSitemap } from "@/lib/site-content/sitemap";
-import { SITE_URL } from "@/lib/site-config";
+import { PUBLIC_SITE_URL } from "@/lib/site-config";
 import {
   activeStepIndex,
   buildContactHref,
@@ -216,7 +216,7 @@ describe("landingSitemapEntries", () => {
 
   it("does not duplicate any URL of the content sitemap (legal pages listed once)", () => {
     const urls = [
-      ...landingSitemapEntries(true, SITE_URL, now),
+      ...landingSitemapEntries(true, PUBLIC_SITE_URL, now),
       ...buildSitemap([], now),
     ].map((entry) => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
@@ -225,11 +225,11 @@ describe("landingSitemapEntries", () => {
 
   it("lists / as the only home page and never /home (AKK-369)", () => {
     const urls = [
-      ...landingSitemapEntries(true, SITE_URL, now),
+      ...landingSitemapEntries(true, PUBLIC_SITE_URL, now),
       ...buildSitemap([], now),
     ].map((entry) => entry.url);
-    expect(urls).toContain(`${SITE_URL}/`);
-    expect(urls).not.toContain(`${SITE_URL}/home`);
+    expect(urls).toContain(`${PUBLIC_SITE_URL}/`);
+    expect(urls).not.toContain(`${PUBLIC_SITE_URL}/home`);
   });
 });
 

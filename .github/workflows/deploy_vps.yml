@@ -59,6 +59,10 @@ jobs:
       - name: Write build environment
         env:
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          # Public marketing host for canonical/og:url/sitemap/robots (AKK-439).
+          # Not a secret; a repository variable of the same name overrides it.
+          # NEXT_PUBLIC_SITE_URL stays the app host: it is the auth/API base.
+          NEXT_PUBLIC_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_PUBLIC_SITE_URL || 'https://akkusstudio.com' }}
           NEXT_PUBLIC_BACKEND_URL: ${{ vars.NEXT_PUBLIC_BACKEND_URL }}
           NEXT_PUBLIC_SOCKET_URL: ${{ vars.NEXT_PUBLIC_SOCKET_URL }}
           BACKEND_URL: ${{ vars.BACKEND_URL }}
@@ -82,7 +86,8 @@ jobs:
           umask 077
           : > .env
           for key in \
-            NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_BACKEND_URL NEXT_PUBLIC_SOCKET_URL \
+            NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_PUBLIC_SITE_URL \
+            NEXT_PUBLIC_BACKEND_URL NEXT_PUBLIC_SOCKET_URL \
             BACKEND_URL
           do
             value="${!key}"
