@@ -7,7 +7,13 @@ import { useTranslations } from "@/i18n/client";
 import { ApiError } from "@/lib/api/client";
 import { getPage, publishPage, savePage, unpublishPage } from "@/lib/api/siteContent";
 import { canEditPage } from "@/lib/site-content/access";
-import { CONTENT_LOCALES, isPageKey, type ContentLocale, type PageKey } from "@/lib/site-content/constants";
+import {
+  CONTENT_LOCALES,
+  isPageKey,
+  isRetiredPageKey,
+  type ContentLocale,
+  type PageKey,
+} from "@/lib/site-content/constants";
 import type { PageContent, PageRow } from "@/lib/site-content/types";
 import PageView from "../views/PageView";
 import ContentForm, { blankCopy } from "./ContentForm";
@@ -50,9 +56,26 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
   if (!isPageKey(pageKey)) {
     return <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{t("errors.unknownPage")}</p>;
   }
+  // Retired pages (`home`, AKK-369): read-only note, no editor, no save/publish.
+  if (isRetiredPageKey(pageKey)) return <RetiredPage pageKey={pageKey} />;
   // Legal pages: admin only (the backend answers 403 as well).
   if (!canEditPage(subject, pageKey)) return <Forbidden />;
   return <Editor pageKey={pageKey} />;
+}
+
+function RetiredPage({ pageKey }: { pageKey: PageKey }) {
+  const t = useTranslations("siteContent");
+  return (
+    <div className="space-y-4">
+      <Link href={SITE_CONTENT_BASE} className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-800">
+        <ArrowLeft className="h-4 w-4" /> {t("tabs.pages")}
+      </Link>
+      <h2 className="text-xl font-bold text-gray-900">{t(`pageNames.${pageKey}`)}</h2>
+      <p role="note" className="rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700">
+        {t("pages.retiredHome")}
+      </p>
+    </div>
+  );
 }
 
 function Editor({ pageKey }: { pageKey: PageKey }) {

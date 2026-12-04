@@ -1037,7 +1037,8 @@
     "pages": {
       "page": "Sayfa",
       "updatedAt": "Son güncelleme",
-      "adminOnly": "Yalnızca yönetici"
+      "adminOnly": "Yalnızca yönetici",
+      "retiredHome": "Kullanılmıyor. Ana sayfa / (açılış sayfası)."
     },
     "pageNames": {
       "home": "Ana sayfa",

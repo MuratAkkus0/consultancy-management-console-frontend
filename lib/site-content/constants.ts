@@ -29,6 +29,20 @@ export type PageKey = (typeof PAGE_KEYS)[number];
 
 export type ContentStatus = "draft" | "published";
 
+/**
+ * Stored page keys that are no longer rendered or edited (AKK-369, decision B
+ * of AKK-367): `/` (the landing page) is the only home page and `/home`
+ * permanently redirects to it (next.config.ts). The stored rows stay in the
+ * backend, so the key remains valid for the API, but it has no public path and
+ * the "Site content" admin hides it.
+ */
+export const RETIRED_PAGE_KEYS = ["home"] as const satisfies readonly PageKey[];
+export type RetiredPageKey = (typeof RETIRED_PAGE_KEYS)[number];
+
+export function isRetiredPageKey(value: unknown): value is RetiredPageKey {
+  return typeof value === "string" && (RETIRED_PAGE_KEYS as readonly string[]).includes(value);
+}
+
 export function isPageKey(value: unknown): value is PageKey {
   return typeof value === "string" && (PAGE_KEYS as readonly string[]).includes(value);
 }
@@ -45,10 +59,9 @@ export function isContentLocale(value: unknown): value is ContentLocale {
  * Public path of each page key that renders as its own page. header, footer,
  * global-seo and blog-page are fragments used by other pages.
  *
- * `home` lives at /home: `/` is the product landing page (AKK-334).
+ * `home` has no path: it is retired and `/` is the landing page (AKK-369).
  */
 export const PAGE_PATHS: Partial<Record<PageKey, string>> = {
-  home: "/home",
   services: "/services",
   pricing: "/pricing",
   about: "/about",

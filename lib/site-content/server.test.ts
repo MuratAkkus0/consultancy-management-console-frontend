@@ -55,7 +55,7 @@ describe("contentPageMetadata", () => {
 
   it("raises notFound for a missing or draft page", async () => {
     mockFetchPublicPage.mockResolvedValue({ ok: false, reason: "not-found" });
-    await expect(contentPageMetadata("home", "/home")).rejects.toThrow();
+    await expect(contentPageMetadata("services", "/services")).rejects.toThrow();
   });
 
   it("keeps a missing page renderable when the caller opts out of the 404", async () => {
@@ -67,9 +67,9 @@ describe("contentPageMetadata", () => {
 
   it("marks the page noindex when the backend is unreachable", async () => {
     mockFetchPublicPage.mockResolvedValue({ ok: false, reason: "unavailable" });
-    const meta = await contentPageMetadata("home", "/home");
+    const meta = await contentPageMetadata("services", "/services");
     expect(meta.title).toBeUndefined();
-    expect(meta.alternates).toEqual({ canonical: `${SITE_URL}/home` });
+    expect(meta.alternates).toEqual({ canonical: `${SITE_URL}/services` });
     expect(meta.robots).toEqual({ index: false, follow: false });
   });
 });

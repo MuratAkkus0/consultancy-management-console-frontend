@@ -10,9 +10,12 @@ export interface NavLink {
   label: string;
 }
 
-/** The CMS links "/" to the home page; `/` is the product landing (AKK-334). */
-function mapHref(href: string): string {
-  return href === "/" ? (PAGE_PATHS.home ?? "/") : href;
+/**
+ * `/` is the only home page (AKK-369). Stored header/footer content may still
+ * link the retired CMS home path; point it at `/` instead of a redirect hop.
+ */
+export function mapHref(href: string): string {
+  return /^\/home\/?(?=$|[?#])/.test(href) ? `/${href.replace(/^\/home\/?/, "")}` : href;
 }
 
 export function navLinksFrom(content: PageContent | null, path = "navLinks"): NavLink[] {
