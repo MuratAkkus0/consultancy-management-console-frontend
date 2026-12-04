@@ -5,12 +5,14 @@ import { ContentBanner } from "./common";
 
 // impressum / datenschutz / agb: `{ header, sections: [{ title, content }] }`.
 // `content` is plain text with a small, safe subset of Markdown: lines starting
-// with "- " become a list, consecutive lines starting with "|" a table (the
+// with "- " become a bulleted list, lines starting with "1. ", "2. " … a numbered
+// list, consecutive lines starting with "|" a table (the
 // "|---|" separator row is skipped), `**bold**` and `` `code` `` are styled, and
 // email addresses become mailto links. A blank line ends a list. Everything is
 // rendered as React text nodes, never as HTML.
 
 const EMAIL = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+const NUMBERED = /^\d+\. /;
 const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi;
 
 function renderInline(text: string): ReactNode[] {
@@ -63,17 +65,22 @@ function renderTable(rows: string[], key: string): ReactNode {
 function renderText(text: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   let items: string[] = [];
+  let ordered = false;
   let rows: string[] = [];
   const flush = () => {
     if (items.length) {
+      const List = ordered ? "ol" : "ul";
       nodes.push(
-        <ul key={`ul-${nodes.length}`} className="mb-4 list-disc space-y-1 pl-6 text-muted">
+        <List
+          key={`${List}-${nodes.length}`}
+          className={`mb-4 ${ordered ? "list-decimal" : "list-disc"} space-y-1 pl-6 text-muted`}
+        >
           {items.map((item, k) => (
             <li key={k} className="leading-relaxed">
               {renderInline(item)}
             </li>
           ))}
-        </ul>,
+        </List>,
       );
       items = [];
     }
@@ -85,9 +92,11 @@ function renderText(text: string): ReactNode[] {
   for (const line of text.split("\n").map((l) => l.trim())) {
     if (!line) {
       flush();
-    } else if (line.startsWith("- ")) {
-      if (rows.length) flush();
-      items.push(line.slice(2));
+    } else if (line.startsWith("- ") || NUMBERED.test(line)) {
+      const isOrdered = !line.startsWith("- ");
+      if (rows.length || (items.length && ordered !== isOrdered)) flush();
+      ordered = isOrdered;
+      items.push(line.replace(isOrdered ? NUMBERED : /^- /, ""));
     } else if (line.startsWith("|")) {
       if (items.length) flush();
       rows.push(line);

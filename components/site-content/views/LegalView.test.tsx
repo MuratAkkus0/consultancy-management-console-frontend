@@ -31,6 +31,15 @@ describe.each([["de", de], ["en", en], ["tr", tr]] as const)("%s Datenschutz fal
     expect(screen.getByText("NEXT_LOCALE").tagName).toBe("CODE");
     expect(container.textContent).not.toMatch(/\*\*|\||`|---/);
   });
+
+  it("renders the four AI-processing steps of section 6 as a numbered list (rev10)", () => {
+    const { container } = render(<LegalView content={messages.datenschutz} />);
+    const lists = container.querySelectorAll("ol");
+    expect(lists).toHaveLength(1);
+    expect(lists[0].querySelectorAll("li")).toHaveLength(4);
+    expect(lists[0].textContent).toContain("AgentMail");
+    expect(lists[0].textContent).not.toMatch(/(^|\s)\d\. /);
+  });
 });
 
 it("renders bold, code, tables and a blank-line list break", () => {
@@ -51,6 +60,18 @@ it("renders bold, code, tables and a blank-line list break", () => {
   expect(screen.getAllByRole("row")).toHaveLength(2);
   expect(screen.getByText("x").tagName).toBe("CODE");
   expect(screen.getByRole("link", { name: "y@example.com" })).toHaveAttribute("href", "mailto:y@example.com");
+});
+
+it("renders numbered lines as an ordered list and splits mixed list types", () => {
+  const { container } = render(
+    <LegalView content={{ sections: [{ content: "Ablauf:\n1. eins\n2. **zwei**\n- bullet\n21073 Hamburg" }] }} />,
+  );
+  const ol = container.querySelector("ol");
+  expect(ol).not.toBeNull();
+  expect(Array.from(ol!.querySelectorAll("li")).map((li) => li.textContent)).toEqual(["eins", "zwei"]);
+  expect(screen.getByText("zwei").tagName).toBe("STRONG");
+  expect(container.querySelector("ul li")?.textContent).toBe("bullet");
+  expect(screen.getByText("21073 Hamburg").tagName).toBe("P");
 });
 
 it("keeps supplied markup as text", () => {
