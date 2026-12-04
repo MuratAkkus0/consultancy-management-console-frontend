@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { useLocale, useTranslations } from "@/i18n/client";
+import { useTranslations } from "@/i18n/client";
 import { isLocale, type Locale } from "@/i18n/config";
+import { useLandingLocaleSwitch } from "./useLandingLocaleSwitch";
 
 const LANGUAGE_OPTIONS: { value: Locale; label: string }[] = [
   { value: "de", label: "DE" },
@@ -23,7 +24,7 @@ type Props = {
 export default function LandingHeader({ loggedIn, contactHref }: Props) {
   const t = useTranslations("landing.nav");
   const brand = useTranslations("landing")("brand");
-  const { locale, setLocale, isPending } = useLocale();
+  const { locale, switchLocale, isPending } = useLandingLocaleSwitch();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -81,7 +82,7 @@ export default function LandingHeader({ loggedIn, contactHref }: Props) {
             locale={locale}
             disabled={isPending}
             dark={dark}
-            onChange={setLocale}
+            onChange={switchLocale}
           />
           <Link
             href={accountHref}

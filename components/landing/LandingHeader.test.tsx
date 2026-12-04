@@ -1,14 +1,27 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import LandingHeader from "./LandingHeader";
 
-const setLocale = jest.fn();
+const setLocaleAction = jest.fn<Promise<void>, [string]>(() => Promise.resolve());
+const replace = jest.fn();
+const refresh = jest.fn();
 
 jest.mock("@/i18n/client", () => ({
   useTranslations: () => (key: string) => key,
-  useLocale: () => ({ locale: "en", setLocale, isPending: false }),
+  useLocale: () => ({ locale: "en", setLocale: jest.fn(), isPending: false }),
+}));
+jest.mock("@/i18n/actions", () => ({
+  setLocaleAction: (locale: string) => setLocaleAction(locale),
+}));
+jest.mock("next/navigation", () => ({
+  useRouter: () => ({ replace, refresh }),
 }));
 
-beforeEach(() => setLocale.mockClear());
+beforeEach(() => {
+  setLocaleAction.mockClear();
+  replace.mockClear();
+  refresh.mockClear();
+  window.history.replaceState(null, "", "/");
+});
 
 describe("LandingHeader", () => {
   it("links to the login page for visitors", () => {
@@ -41,10 +54,42 @@ describe("LandingHeader", () => {
     expect(document.getElementById("landing-mobile-menu")).toBeNull();
   });
 
-  it("switches the locale only to supported values", () => {
+  it("leaves an outdated ?lang= URL when switching language (QA AKK-339 #1)", async () => {
+    window.history.replaceState(null, "", "/?lang=en");
     render(<LandingHeader loggedIn={false} contactHref="/impressum" />);
-    const select = screen.getByLabelText("language");
-    fireEvent.change(select, { target: { value: "de" } });
-    expect(setLocale).toHaveBeenCalledWith("de");
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText("language"), { target: { value: "tr" } });
+    });
+    expect(setLocaleAction).toHaveBeenCalledWith("tr");
+    expect(replace).toHaveBeenCalledWith("/?lang=tr", { scroll: false });
+    expect(refresh).not.toHaveBeenCalled();
+  });
+
+  it("goes to the bare domain for German", async () => {
+    window.history.replaceState(null, "", "/?lang=en");
+    render(<LandingHeader loggedIn={false} contactHref="/impressum" />);
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText("language"), { target: { value: "de" } });
+    });
+    expect(setLocaleAction).toHaveBeenCalledWith("de");
+    expect(replace).toHaveBeenCalledWith("/", { scroll: false });
+  });
+
+  it("only refreshes when already on the target URL", async () => {
+    window.history.replaceState(null, "", "/?lang=tr");
+    render(<LandingHeader loggedIn={false} contactHref="/impressum" />);
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText("language"), { target: { value: "tr" } });
+    });
+    expect(refresh).toHaveBeenCalled();
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it("ignores unsupported values", async () => {
+    render(<LandingHeader loggedIn={false} contactHref="/impressum" />);
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText("language"), { target: { value: "fr" } });
+    });
+    expect(setLocaleAction).not.toHaveBeenCalled();
   });
 });

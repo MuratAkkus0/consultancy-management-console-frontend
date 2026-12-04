@@ -55,7 +55,7 @@ export default function VaultDemo() {
   const foreignStage = elapsed > RUN_MS * 0.55;
 
   return (
-    <div ref={ref} className="l-reveal-scale relative mx-auto w-full max-w-md" aria-hidden>
+    <div ref={ref} className="l-reveal-scale relative mx-auto w-full min-w-0 max-w-md" aria-hidden>
       <div className="l-glass overflow-hidden p-5 sm:p-6">
         <div className="relative aspect-[2/1] overflow-hidden rounded-2xl">
           <Image

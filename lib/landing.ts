@@ -114,10 +114,18 @@ export function activeStepIndex(progress: number, stepCount: number): number {
  * into the locale cookie. Used for the canonical link and hreflang.
  */
 export function landingUrl(siteUrl: string, locale: Locale): string {
-  const root = `${siteUrl.replace(/\/$/, "")}/`;
+  return `${siteUrl.replace(/\/$/, "")}${landingPath(locale)}`;
+}
+
+/**
+ * Site-relative path of the landing page in one language: `/` for German,
+ * `/?lang=xx` otherwise. The language switcher navigates here, so a visitor on
+ * `/?lang=en` who picks TR does not keep an outdated `?lang=en` in the URL.
+ */
+export function landingPath(locale: Locale): string {
   return locale === MARKETING_DEFAULT_LOCALE
-    ? root
-    : `${root}?${MARKETING_LANG_PARAM}=${locale}`;
+    ? "/"
+    : `/?${MARKETING_LANG_PARAM}=${locale}`;
 }
 
 /** hreflang map for the landing page, including `x-default` (German). */

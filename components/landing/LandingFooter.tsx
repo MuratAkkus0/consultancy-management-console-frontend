@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useLocale, useTranslations } from "@/i18n/client";
+import { useTranslations } from "@/i18n/client";
 import { LanguageSelect } from "./LandingHeader";
+import { useLandingLocaleSwitch } from "./useLandingLocaleSwitch";
 
 /** Footer of the marketing page: legal links (existing pages), language, imprint line. */
 export default function LandingFooter() {
   const t = useTranslations("landing.footer");
-  const { locale, setLocale, isPending } = useLocale();
+  const { locale, switchLocale, isPending } = useLandingLocaleSwitch();
 
   const links = [
     { href: "/impressum", label: t("impressum") },
@@ -37,7 +38,7 @@ export default function LandingFooter() {
               locale={locale}
               disabled={isPending}
               dark={false}
-              onChange={setLocale}
+              onChange={switchLocale}
             />
           </div>
         </div>

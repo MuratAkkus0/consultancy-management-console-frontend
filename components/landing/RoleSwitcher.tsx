@@ -15,8 +15,8 @@ const AUTO_ADVANCE_MS = 4500;
  * "One system, three views": the same case list as the admin sees it (every
  * case), as a consultant sees it (only assigned students; the rest fade out,
  * visualising the access rule) and as a student sees it (their own case on
- * the phone). Advances by itself while on screen until the visitor picks a
- * tab; reduced motion never auto-advances.
+ * the phone). Advances by itself while on screen (pausing while hovered or
+ * focused) until the visitor picks a tab; reduced motion never auto-advances.
  */
 export default function RoleSwitcher() {
   const t = useTranslations("landing.solution");
@@ -24,6 +24,8 @@ export default function RoleSwitcher() {
   const [active, setActive] = useState(0);
   const [pinned, setPinned] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  // Auto-advance waits while the pointer or keyboard focus is inside the section.
+  const pausedRef = useRef(false);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
@@ -35,7 +37,9 @@ export default function RoleSwitcher() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting && !timer) {
-          timer = setInterval(() => setActive((i) => (i + 1) % roles.length), AUTO_ADVANCE_MS);
+          timer = setInterval(() => {
+            if (!pausedRef.current) setActive((i) => (i + 1) % roles.length);
+          }, AUTO_ADVANCE_MS);
         } else if (!entry?.isIntersecting && timer) {
           clearInterval(timer);
           timer = undefined;
@@ -75,8 +79,16 @@ export default function RoleSwitcher() {
   const role = roles[active] ?? roles[0]!;
 
   return (
-    <section ref={sectionRef} id="solution" className="overflow-hidden bg-white py-24 sm:py-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+    <section
+      ref={sectionRef}
+      id="solution"
+      className="overflow-hidden bg-white py-24 sm:py-32"
+      onPointerEnter={() => (pausedRef.current = true)}
+      onPointerLeave={() => (pausedRef.current = false)}
+      onFocus={() => (pausedRef.current = true)}
+      onBlur={() => (pausedRef.current = false)}
+    >
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <div>
           <h2 className="l-h2">{t("title")}</h2>
           <p className="l-lead mt-4 max-w-xl">{t("subtitle")}</p>

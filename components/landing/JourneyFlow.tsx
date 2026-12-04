@@ -45,7 +45,7 @@ export default function JourneyFlow() {
 
   return (
     <section id="how" className="bg-white py-24 sm:py-32">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="l-eyebrow">{t("nav.how")}</p>
           <h2 className="l-h2 mt-4">{t("how.title")}</h2>

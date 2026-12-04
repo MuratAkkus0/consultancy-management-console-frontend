@@ -19,7 +19,7 @@ export default async function Problem() {
   return (
     <section id="problem" className="bg-[var(--l-paper)] pt-24 sm:pt-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
           <div className="l-reveal">
             <h2 className="l-h2">{t("title")}</h2>
             <p className="l-lead mt-4 max-w-xl">{t("intro")}</p>

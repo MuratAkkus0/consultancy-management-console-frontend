@@ -7,6 +7,7 @@ import {
   formatCountdown,
   linkSecondsLeft,
   landingAlternates,
+  landingPath,
   landingSitemapEntries,
   landingUrl,
   serializeJsonLd,
@@ -220,5 +221,13 @@ describe("landingSitemapEntries", () => {
     ].map((entry) => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls.filter((url) => url.endsWith("/impressum"))).toHaveLength(1);
+  });
+});
+
+describe("landingPath", () => {
+  it("is / for German and /?lang=xx otherwise", () => {
+    expect(landingPath("de")).toBe("/");
+    expect(landingPath("en")).toBe("/?lang=en");
+    expect(landingPath("tr")).toBe("/?lang=tr");
   });
 });

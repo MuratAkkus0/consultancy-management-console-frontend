@@ -17,7 +17,7 @@ export default async function Hero({ contactHref }: { contactHref: string }) {
       <div className="l-aurora l-aurora-2" aria-hidden />
       <div className="l-aurora l-aurora-3" aria-hidden />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
         <div>
           <p className="l-eyebrow l-hero-fade" style={{ color: "var(--l-amber)" }}>
             {t("eyebrow")}

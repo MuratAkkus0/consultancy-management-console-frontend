@@ -9,7 +9,7 @@ export default async function Closing({ contactHref }: { contactHref: string }) 
 
   return (
     <section id="contact" className="px-5 pb-24 pt-4 sm:px-8 sm:pb-32">
-      <div className="l-dark l-cta l-reveal-scale relative isolate mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] lg:grid-cols-[1.25fr_0.75fr]">
+      <div className="l-dark l-cta l-reveal-scale relative isolate mx-auto grid max-w-6xl grid-cols-1 overflow-hidden rounded-[2rem] lg:grid-cols-[1.25fr_0.75fr]">
         <div className="l-hero-grid" aria-hidden />
         <div className="l-cta-mesh" aria-hidden />
         <div className="px-6 py-16 text-center sm:px-12 sm:py-20 lg:text-left">
