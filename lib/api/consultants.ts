@@ -31,6 +31,8 @@ export interface ConsultantProfile {
   }>;
   isAvailable?: boolean;
   user?: ConsultantUser;
+  /** Nested profile in GET /api/v1/consultants (the list returns users). */
+  consultantProfile?: { canManageContent?: boolean } | null;
 }
 
 export interface CreateConsultantBody {

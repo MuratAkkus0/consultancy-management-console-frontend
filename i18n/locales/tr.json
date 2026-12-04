@@ -25,6 +25,11 @@
       "title": "Sayfa bulunamadı",
       "description": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",
       "homeLink": "Ana Sayfaya Dön"
+    },
+    "contentUnavailable": {
+      "title": "İçerik şu anda yüklenemiyor",
+      "description": "Lütfen birkaç dakika sonra tekrar deneyin.",
+      "allCategories": "Tümü"
     }
   },
   "footer": {
@@ -186,7 +191,8 @@
       "adminCourses": "Kurslar",
       "advisorCourses": "Kurslarım",
       "logout": "Çıkış Yap",
-      "kassenbuch": "Kassenbuch"
+      "kassenbuch": "Kassenbuch",
+      "siteContent": "Site İçeriği"
     },
     "routes": {
       "dashboard": "Gösterge Paneli",
@@ -816,7 +822,9 @@
     "defaultTitle": "Danışman",
     "activated": "Aktif edildi",
     "deactivated": "Pasif edildi",
-    "deactivate": "Pasif Et"
+    "deactivate": "Pasif Et",
+    "contentPermission": "İçerik düzenleyebilir",
+    "contentPermissionError": "İçerik izni değiştirilemedi."
   },
   "adminStudentsPage": {
     "deleted": "Öğrenci silindi.",
@@ -1005,6 +1013,146 @@
       "notAssignedDesc": "Size bir danışman atanana kadar bu sayfa boş kalacaktır.",
       "assignedDate": "Atanma Tarihi",
       "sendMessage": "Mesaj Gönder"
+    }
+  },
+  "siteContent": {
+    "title": "Site İçeriği",
+    "description": "Herkese açık sayfaların metinlerini, blog yazılarını, kategorileri ve yazarları yönetin.",
+    "tabs": {
+      "pages": "Sayfalar",
+      "blog": "Blog",
+      "categories": "Kategoriler",
+      "authors": "Yazarlar"
+    },
+    "forbidden": {
+      "title": "Bu alana erişiminiz yok",
+      "description": "Site içeriğini yalnızca yöneticiler ve yöneticinin yetki verdiği danışmanlar düzenleyebilir.",
+      "back": "Panele dön"
+    },
+    "status": {
+      "draft": "Taslak",
+      "published": "Yayında",
+      "missing": "Yok"
+    },
+    "pages": {
+      "page": "Sayfa",
+      "updatedAt": "Son güncelleme",
+      "adminOnly": "Yalnızca yönetici"
+    },
+    "pageNames": {
+      "home": "Ana sayfa",
+      "services": "Hizmetler",
+      "pricing": "Fiyatlar",
+      "about": "Hakkımızda",
+      "contact": "İletişim",
+      "success-stories": "Başarı hikâyeleri",
+      "blog-page": "Blog sayfası",
+      "header": "Üst menü",
+      "footer": "Alt bilgi",
+      "global-seo": "Genel SEO",
+      "impressum": "Impressum",
+      "datenschutz": "Datenschutz",
+      "agb": "AGB"
+    },
+    "actions": {
+      "edit": "Düzenle",
+      "save": "Kaydet",
+      "saveDraft": "Taslak olarak kaydet",
+      "publish": "Yayınla",
+      "unpublish": "Yayından kaldır",
+      "preview": "Önizleme",
+      "closePreview": "Önizlemeyi kapat",
+      "delete": "Sil",
+      "cancel": "Vazgeç"
+    },
+    "errors": {
+      "load": "İçerik yüklenemedi.",
+      "save": "Kaydedilemedi.",
+      "preview": "Önizleme yüklenemedi.",
+      "unknownPage": "Bilinmeyen sayfa."
+    },
+    "editor": {
+      "locale": "Dil",
+      "unsaved": "Kaydedilmemiş değişiklikler",
+      "newLocale": "Bu dilde henüz içerik yok. Form başka bir dilin yapısıyla boş olarak açıldı; kaydettiğinizde oluşturulur.",
+      "discardConfirm": "Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?",
+      "savedDraft": "Kaydedildi.",
+      "published": "Yayınlandı.",
+      "unpublished": "Yayından kaldırıldı; sayfa artık taslak.",
+      "previewNote": "Önizleme, kaydedilmiş sürümü herkese açık sitedeki bileşenlerle gösterir.",
+      "previewUnsaved": "Kaydedilmemiş değişiklikler önizlemede yok."
+    },
+    "form": {
+      "addItem": "Öğe ekle",
+      "removeItem": "Öğeyi kaldır",
+      "moveUp": "Yukarı taşı",
+      "moveDown": "Aşağı taşı",
+      "empty": "Bu sayfanın düzenlenecek alanı yok."
+    },
+    "blog": {
+      "locale": "Dil",
+      "status": "Durum",
+      "all": "Tümü",
+      "new": "Yeni yazı",
+      "edit": "Yazıyı düzenle",
+      "empty": "Henüz yazı yok.",
+      "titleCol": "Başlık",
+      "deleteTitle": "Yazı silinsin mi?",
+      "deleteMessage": "\"{title}\" kalıcı olarak silinecek.",
+      "write": "Yaz",
+      "preview": "Önizleme",
+      "markdownHint": "Markdown desteklenir; HTML gösterilmez.",
+      "fields": {
+        "title": "Başlık",
+        "slug": "Adres (slug)",
+        "excerpt": "Kısa özet",
+        "body": "İçerik (Markdown)",
+        "category": "Kategori",
+        "author": "Yazar",
+        "cover": "Kapak görseli",
+        "metaTitle": "Meta başlık",
+        "metaDescription": "Meta açıklama"
+      }
+    },
+    "validation": {
+      "titleRequired": "Başlık gerekli.",
+      "titleTooLong": "Başlık çok uzun.",
+      "slugRequired": "Adres gerekli.",
+      "slugInvalid": "Adres yalnızca küçük harf, rakam ve tire içerebilir.",
+      "slugTaken": "Bu adres bu dilde zaten kullanılıyor.",
+      "bodyRequired": "İçerik gerekli.",
+      "bodyTooLong": "İçerik en fazla 100.000 karakter olabilir.",
+      "nameRequired": "En az bir ad girin."
+    },
+    "upload": {
+      "choose": "Görsel seç",
+      "uploading": "Yükleniyor…",
+      "remove": "Görseli kaldır",
+      "hint": "JPEG, PNG veya WebP, en fazla 5 MB.",
+      "wrongType": "Yalnızca JPEG, PNG veya WebP yüklenebilir.",
+      "tooLarge": "Dosya 5 MB'tan büyük.",
+      "rejected": "Depolama dosyayı reddetti (tür uyuşmuyor veya bağlantının süresi doldu). Tekrar deneyin.",
+      "failed": "Yükleme başarısız oldu."
+    },
+    "categories": {
+      "description": "Blog yazılarının kategorileri; her dil için ayrı ad.",
+      "new": "Yeni kategori",
+      "edit": "Kategoriyi düzenle",
+      "name": "Ad",
+      "empty": "Henüz kategori yok.",
+      "deleteTitle": "Kategori silinsin mi?",
+      "deleteMessage": "Bu kategorideki yazılar silinmez, kategorisiz kalır."
+    },
+    "authors": {
+      "description": "Blog yazılarında gösterilen yazarlar.",
+      "new": "Yeni yazar",
+      "edit": "Yazarı düzenle",
+      "name": "Ad",
+      "bio": "Kısa biyografi",
+      "avatar": "Profil görseli",
+      "empty": "Henüz yazar yok.",
+      "deleteTitle": "Yazar silinsin mi?",
+      "deleteMessage": "Bu yazarın yazıları silinmez, yazarsız kalır."
     }
   }
 }

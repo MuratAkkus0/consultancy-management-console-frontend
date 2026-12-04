@@ -125,6 +125,28 @@ describe("loading", () => {
     expect(store.getAdvisorById("nope")).toBeNull();
   });
 
+  it("maps the content permission and keeps the cache in step after a toggle", async () => {
+    mockApi.getConsultants.mockResolvedValue({
+      data: [
+        { ...consultant("c1", "cu1"), consultantProfile: { canManageContent: true } },
+        consultant("c2", "cu2"),
+      ],
+      pagination: { page: 1, limit: 100, total: 2 },
+    });
+    const store = load();
+    const advisors = await store.loadAdvisors();
+    expect(advisors.map((a) => [a.id, a.canManageContent])).toEqual([
+      ["c1", true],
+      ["c2", false],
+    ]);
+
+    store.setCachedAdvisorContentPermission("c2", true);
+    store.setCachedAdvisorContentPermission("c1", false);
+
+    expect(store.getAdvisorById("c1")?.canManageContent).toBe(false);
+    expect(store.getAdvisorById("c2")?.canManageContent).toBe(true);
+  });
+
   it("loads every student past 100 across pages with O(pages) requests, not O(students)", async () => {
     // 250 students (3 pages), 150 consultants (2 pages), 250 assignments (3 pages).
     const pageOf = <T,>(all: T[], total = all.length) => async (page: number, limit: number) => ({
