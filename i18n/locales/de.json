@@ -1154,5 +1154,289 @@
       "deleteTitle": "Autor löschen?",
       "deleteMessage": "Beiträge dieses Autors bleiben erhalten, ohne Autor."
     }
+  },
+  "landing": {
+    "brand": "Akkus Studio",
+    "productName": "Beratungsplattform",
+    "meta": {
+      "title": "Beratungsplattform für Studienberatungen | Akkus Studio",
+      "description": "Dokumente anfordern und prüfen, Bewerbungen, Termine und Nachrichten verwalten: eine Plattform für Studienberatungen, DSGVO-bewusst und in Ihrer Marke.",
+      "ogTitle": "Jeder Fall. Jedes Dokument. Ein System.",
+      "ogDescription": "Schluss mit WhatsApp, Excel und E-Mail-Ketten: die Plattform, auf der Studierende, Berater und Büro zusammenarbeiten."
+    },
+    "nav": {
+      "skip": "Zum Inhalt springen",
+      "features": "Funktionen",
+      "how": "Ablauf",
+      "security": "Sicherheit",
+      "faq": "FAQ",
+      "login": "Anmelden",
+      "dashboard": "Zum Dashboard",
+      "cta": "Demo anfragen",
+      "menu": "Menü",
+      "close": "Menü schließen",
+      "language": "Sprache"
+    },
+    "hero": {
+      "eyebrow": "Plattform für Studien- und Bildungsberatungen",
+      "titleLead": "Jeder Fall. Jedes Dokument.",
+      "titleHighlight": "Ein System.",
+      "subtitle": "Studierende, Berater und Büro arbeiten an einem Ort, von der Registrierung bis zur Zusage der Hochschule. Schluss mit WhatsApp-Gruppen, E-Mail-Ketten und Excel-Listen.",
+      "primaryCta": "Demo anfragen",
+      "secondaryCta": "So funktioniert's",
+      "points": [
+        "Rollenbasierte Rechte",
+        "Privater Dokumentenspeicher",
+        "Oberfläche auf Deutsch, Englisch und Türkisch"
+      ]
+    },
+    "problem": {
+      "title": "Schluss mit WhatsApp, Excel und E-Mail-Ketten.",
+      "intro": "So geht in vielen Beratungen heute Zeit verloren:",
+      "cards": [
+        {
+          "title": "Verstreute Informationen",
+          "text": "Der Fall steckt in Chats, Postfächern und Tabellen. Niemand sieht das Gesamtbild."
+        },
+        {
+          "title": "Verlorene Dokumente",
+          "text": "Welcher Pass fehlt noch? Welches Zeugnis ist geprüft? Wer hat was geschickt?"
+        },
+        {
+          "title": "Endloses Nachfassen",
+          "text": "Berater erinnern manuell, und Studierende fragen ständig nach dem Stand."
+        },
+        {
+          "title": "Datenschutz-Risiko",
+          "text": "Passkopien im Messenger, und jeder im Team sieht alles."
+        }
+      ],
+      "bridge": "Es geht auch anders."
+    },
+    "solution": {
+      "title": "Ein System. Drei klare Rollen.",
+      "subtitle": "Jede Person sieht genau das, was sie braucht, und nicht mehr.",
+      "roles": [
+        {
+          "name": "Admin",
+          "text": "Legt Berater an, weist Studierende zu, legt Kapazitäten fest, erfasst Zahlungen und sieht den Monats- und Jahresumsatz. Behält den Überblick über alle Fälle."
+        },
+        {
+          "name": "Berater",
+          "text": "Arbeitet nur mit den eigenen, zugewiesenen Studierenden: fordert Dokumente an, prüft sie, legt Bewerbungen an, plant Termine und schreibt Nachrichten."
+        },
+        {
+          "name": "Studierende",
+          "text": "Füllt das Aufnahmeformular aus, lädt Dokumente vom Handy hoch und verfolgt Bewerbungen, Termine, Zahlungen und Kurse. Ohne nachzufragen."
+        }
+      ]
+    },
+    "features": {
+      "title": "Alles, was ein Fall braucht.",
+      "items": [
+        {
+          "key": "checklist",
+          "title": "Dokumenten-Checkliste",
+          "text": "Dokumente gezielt anfordern, auf Wunsch mit Hinweis („muss beglaubigt sein“). Die Checkliste hakt Uploads automatisch ab."
+        },
+        {
+          "key": "review",
+          "title": "Prüfen & freigeben",
+          "text": "Jedes Dokument mit einem Klick freigeben oder ablehnen. Studierende werden per E-Mail und Push benachrichtigt."
+        },
+        {
+          "key": "applications",
+          "title": "Bewerbungen im Blick",
+          "text": "Hochschule, Programm, Stadt, Startdatum und Status (Beworben → Zusage/Absage), dazu eine interne Notiz, die Studierende nie sehen."
+        },
+        {
+          "key": "appointments",
+          "title": "Termine ohne Doppelbuchung",
+          "text": "Online oder vor Ort, mit Meeting-Link. Das System verhindert Überschneidungen, auch bei gleichzeitigen Buchungen."
+        },
+        {
+          "key": "messages",
+          "title": "Nachrichten 1:1",
+          "text": "Live-Chat zwischen Studierenden und ihrem Berater, statt privater WhatsApp-Nummern."
+        },
+        {
+          "key": "capacity",
+          "title": "Kapazität & Zuweisung",
+          "text": "Jeder Berater hat eine Kapazität. Beim Beraterwechsel ziehen Bewerbungen, künftige Termine und Dokumente automatisch mit um."
+        },
+        {
+          "key": "courses",
+          "title": "Kurse",
+          "text": "Sprach- und Vorbereitungskurse anlegen, Kursleitung zuweisen, Teilnehmende einschreiben, Meeting-Link verwalten."
+        },
+        {
+          "key": "payments",
+          "title": "Zahlungen & Kassenbuch",
+          "text": "Zahlungen erfassen und als bezahlt markieren, Umsatzbericht pro Monat/Jahr, Einnahmen- und Ausgabenbelege als PDF, Rechnungen erstellen."
+        }
+      ]
+    },
+    "how": {
+      "title": "Vom ersten Klick bis zur Zusage.",
+      "steps": [
+        {
+          "title": "Registrieren",
+          "text": "Studierende registrieren sich selbst und bestätigen ihre E-Mail."
+        },
+        {
+          "title": "Aufnahmeformular",
+          "text": "Bildung, Zielländer, Sprachen, Budget, Visa-Historie, mit verpflichtender Einwilligung zur Datenverarbeitung."
+        },
+        {
+          "title": "Zuweisen",
+          "text": "Das Büro weist einen verfügbaren Berater zu."
+        },
+        {
+          "title": "Dokumente",
+          "text": "Der Berater fordert Dokumente an. Studierende laden sie hoch, der Berater prüft sie."
+        },
+        {
+          "title": "Bewerben & Termine",
+          "text": "Bewerbungen werden angelegt und Termine geplant, und alle Beteiligten werden benachrichtigt."
+        },
+        {
+          "title": "Entscheidung",
+          "text": "Zusage oder Absage wird eingetragen, und Studierende erfahren es sofort."
+        }
+      ]
+    },
+    "security": {
+      "title": "Datenschutz ist eingebaut, nicht nachgerüstet.",
+      "subtitle": "Beratungen arbeiten mit Pässen, Zeugnissen und Visa-Daten. Darum gelten klare Regeln:",
+      "points": [
+        {
+          "title": "Strikte Rechte",
+          "text": "Berater sehen nur zugewiesene Studierende. Für alle anderen existiert ein Datensatz nicht einmal."
+        },
+        {
+          "title": "Privater Speicher",
+          "text": "Dokumente liegen in einem nicht öffentlichen, S3-kompatiblen Speicher, mit eigenem Ordner pro Studierenden."
+        },
+        {
+          "title": "Kurzlebige Links",
+          "text": "Jeder Download-Link ist persönlich und nur 5 Minuten gültig."
+        },
+        {
+          "title": "Vertrauliche Nachrichten",
+          "text": "Selbst der Admin kann die Nachrichten zwischen Studierenden und Beratern nicht lesen."
+        },
+        {
+          "title": "Löschen auf Wunsch",
+          "text": "Konto schließen oder Daten dauerhaft löschen (anonymisieren). Buchhaltungsdaten bleiben dabei intakt."
+        },
+        {
+          "title": "Geschützte Anmeldung",
+          "text": "E-Mail-Bestätigung, Schutz vor Passwort-Raten, und die Einwilligung wird mit Zeitpunkt gespeichert."
+        }
+      ]
+    },
+    "value": {
+      "title": "Weniger Suchen. Weniger Nachfragen. Mehr Beratung.",
+      "before": "Vorher",
+      "after": "Mit der Plattform",
+      "rows": [
+        {
+          "before": "Dokumente in Chats und Postfächern",
+          "after": "Eine Checkliste pro Studierenden, Uploads werden automatisch abgehakt"
+        },
+        {
+          "before": "„Ist mein Pass angekommen?“",
+          "after": "Studierende sehen den Status selbst und werden benachrichtigt"
+        },
+        {
+          "before": "Termine im Kopf oder Kalender jedes Einzelnen",
+          "after": "Ein Terminplan, Überschneidungen werden blockiert"
+        },
+        {
+          "before": "Beraterwechsel = Wissensverlust",
+          "after": "Bewerbungen, Termine und Dokumente ziehen automatisch mit um"
+        },
+        {
+          "before": "Jeder sieht alles",
+          "after": "Jeder sieht nur, was er sehen darf"
+        }
+      ],
+      "note": "Ihre Zahlen hängen von Ihrer Beratung ab. In der Demo rechnen wir mit Ihren Abläufen, nicht mit Fantasiewerten.",
+      "facts": [
+        {
+          "value": 3,
+          "label": "Rollen"
+        },
+        {
+          "value": 3,
+          "label": "Oberflächensprachen"
+        },
+        {
+          "value": 5,
+          "label": "Minuten gültige Download-Links"
+        },
+        {
+          "value": 1,
+          "label": "System"
+        }
+      ]
+    },
+    "brandSection": {
+      "title": "Ihre Plattform. Ihre Marke.",
+      "subtitle": "Jede Beratung erhält eine eigene Installation, mit eigenem Namen, Logo, eigener Web-Adresse und eigenen Kontaktdaten.",
+      "points": [
+        "Oberfläche auf Deutsch, Englisch und Türkisch",
+        "Als App auf den Startbildschirm (Android & iOS), mit Push-Benachrichtigungen",
+        "Funktioniert auf Handy und Computer"
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Für wen ist die Plattform gedacht?",
+          "a": "Für Studien- und Bildungsberatungen sowie Vermittlungsagenturen, die viele Fälle mit Dokumenten, Bewerbungen und Terminen gleichzeitig betreuen."
+        },
+        {
+          "q": "Müssen meine Studierenden etwas installieren?",
+          "a": "Nein. Die Plattform läuft im Browser. Wer möchte, legt sie als App auf den Startbildschirm und erhält Push-Benachrichtigungen."
+        },
+        {
+          "q": "In welchen Sprachen gibt es die Plattform?",
+          "a": "Die Oberfläche ist auf Deutsch, Englisch und Türkisch verfügbar. Automatische System-E-Mails werden derzeit auf Türkisch versendet."
+        },
+        {
+          "q": "Wo liegen unsere Dokumente?",
+          "a": "In einem privaten, S3-kompatiblen Objektspeicher, der nicht öffentlich ist. Dateien werden nur über persönliche Links geöffnet, die 5 Minuten gültig sind."
+        },
+        {
+          "q": "Können Studierende online bezahlen?",
+          "a": "Nein. Zahlungen nehmen Sie wie gewohnt an (bar, Überweisung, Karte). Das Büro erfasst sie, und Studierende sehen ihren Zahlungsstatus."
+        },
+        {
+          "q": "Prüft die Plattform Dokumente automatisch (z. B. für uni-assist)?",
+          "a": "Nein. Die fachliche Prüfung bleibt bei Ihren Beratern. Die Plattform organisiert Anforderung, Upload, Freigabe und Benachrichtigung."
+        },
+        {
+          "q": "Können Studierende selbst Termine buchen?",
+          "a": "Aktuell plant der Berater oder das Büro die Termine. Studierende sehen sie und werden bei Änderungen benachrichtigt."
+        },
+        {
+          "q": "Wie starten wir?",
+          "a": "Schreiben Sie uns. In einer Demo zeigen wir die Plattform anhand Ihrer Abläufe und besprechen die Einrichtung Ihrer eigenen Installation."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Bereit für Ordnung in Ihrer Beratung?",
+      "text": "Zeigen Sie uns Ihre Abläufe, und wir zeigen Ihnen, wie sie in einem System aussehen.",
+      "primary": "Demo anfragen"
+    },
+    "footer": {
+      "impressum": "Impressum",
+      "datenschutz": "Datenschutz",
+      "agb": "AGB",
+      "language": "Sprache",
+      "copyright": "© 2026 Akkus Studio · Helmsweg 30, 21073 Hamburg"
+    }
   }
 }

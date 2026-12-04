@@ -92,7 +92,7 @@ export default async function RootLayout({
     "@type": "WebSite",
     name: SITE_NAME,
     url: SITE_URL,
-    inLanguage: "tr",
+    inLanguage: locale,
   };
 
   return (

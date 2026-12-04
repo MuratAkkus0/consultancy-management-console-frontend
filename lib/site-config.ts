@@ -16,6 +16,12 @@ export const SITE_URL = value(
   "http://localhost:3000",
 ).replace(/\/$/, "");
 
+/**
+ * Whether `/` renders the marketing landing page (default) or redirects to
+ * the dashboard. Read through `isLandingEnabled` in `lib/landing.ts`.
+ */
+export const MARKETING_LANDING_FLAG = process.env.NEXT_PUBLIC_MARKETING_LANDING;
+
 export const ORGANIZATION = {
   name: value(process.env.NEXT_PUBLIC_ORG_NAME, SITE_NAME),
   address: value(process.env.NEXT_PUBLIC_ORG_ADDRESS),
@@ -29,3 +35,14 @@ export const ORGANIZATION = {
   iban: value(process.env.NEXT_PUBLIC_ORG_IBAN),
   bic: value(process.env.NEXT_PUBLIC_ORG_BIC),
 } as const;
+
+/**
+ * The one address every "request a demo" link on the marketing page writes
+ * to (CTA buttons, header, footer). It is deploy configuration, never a
+ * hard-coded address: set `NEXT_PUBLIC_ORG_EMAIL` to a mailbox that really
+ * receives mail. Empty → the CTA falls back to the legal notice page.
+ */
+export const CONTACT_EMAIL = ORGANIZATION.email;
+
+/** Subject line of the demo request e-mail (AKK-332 `landing-content` §2). */
+export const DEMO_MAIL_SUBJECT = "Demo-Anfrage: Beratungsplattform";
