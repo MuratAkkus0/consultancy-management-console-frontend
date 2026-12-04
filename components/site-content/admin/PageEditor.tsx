@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Eye, EyeOff, Save, Send, Undo2 } from "lucide-react";
 import { useTranslations } from "@/i18n/client";
 import { ApiError } from "@/lib/api/client";
+import { getFormErrorSummary } from "@/lib/formErrors";
 import { getPage, publishPage, savePage, unpublishPage } from "@/lib/api/siteContent";
 import { canEditPage } from "@/lib/site-content/access";
 import {
@@ -80,6 +81,7 @@ function RetiredPage({ pageKey }: { pageKey: PageKey }) {
 
 function Editor({ pageKey }: { pageKey: PageKey }) {
   const t = useTranslations("siteContent");
+  const tf = useTranslations("formErrors");
   const [locale, setLocale] = useState<ContentLocale>("tr");
   const [row, setRow] = useState<PageRow | null>(null);
   const [draft, setDraft] = useState<PageContent>({});
@@ -137,7 +139,7 @@ function Editor({ pageKey }: { pageKey: PageKey }) {
       setPreview(null);
       setNotice(success);
     } catch (e) {
-      setError(errorMessage(e, t("errors.save")));
+      setError(getFormErrorSummary(e, { t: tf, fallback: t("errors.save") }));
     } finally {
       setBusy(false);
     }

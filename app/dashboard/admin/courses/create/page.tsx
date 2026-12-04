@@ -6,7 +6,16 @@ import Link from "next/link";
 import { Save, Loader2 } from "lucide-react";
 import { createCourse } from "@/lib/api/courses";
 import { getConsultants } from "@/lib/api/users";
-import { ApiError } from "@/lib/api/client";
+import { useTranslations } from "@/i18n/client";
+import { FieldError, fieldAria, fieldBorder } from "@/components/FieldError";
+import {
+  getFieldErrors,
+  getFormErrorSummary,
+  hasFieldErrors,
+  omitBlank,
+  requiredFieldErrors,
+  type FieldErrors,
+} from "@/lib/formErrors";
 import type { CreateCourseBody } from "@/types/crm";
 import PageTitle from "@/app/dashboard/_component/PageTitle";
 
@@ -16,8 +25,24 @@ interface ConsultantOption {
   lastName: string;
 }
 
+const FIELDS = ["courseName", "consultantId", "level", "startDate", "endDate", "schedule", "courseDescription"] as const;
+
+const LABELS: Record<string, string> = {
+  courseName: "Kurs Adı",
+  consultantId: "Danışman",
+  level: "Seviye",
+  startDate: "Başlangıç Tarihi",
+  endDate: "Bitiş Tarihi",
+  schedule: "Program / Schedule",
+  courseDescription: "Açıklama",
+};
+
+const inputClass = (invalid: boolean) =>
+  `w-full px-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${fieldBorder(invalid)}`;
+
 export default function CreateCoursePage() {
   const router = useRouter();
+  const tf = useTranslations("formErrors");
   const [form, setForm] = useState<CreateCourseBody>({
     courseName: "",
     courseDescription: "",
@@ -31,6 +56,7 @@ export default function CreateCoursePage() {
   const [loading, setLoading] = useState(false);
   const [loadingConsultants, setLoadingConsultants] = useState(true);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
   useEffect(() => {
     getConsultants()
@@ -43,17 +69,38 @@ export default function CreateCoursePage() {
 
   const handleChange = (key: keyof CreateCourseBody, value: string) => {
     setForm((prev) => ({ ...prev, [key]: value }));
+    // The user is fixing this field; drop its stale message.
+    setFieldErrors((prev) => {
+      if (!(key in prev)) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const missing = requiredFieldErrors(form, ["courseName"], tf);
+    if (form.startDate && form.endDate && form.endDate < form.startDate) {
+      missing.endDate = tf("endBeforeStart");
+    }
+    setFieldErrors(missing);
+    if (hasFieldErrors(missing)) {
+      setError(tf("summary"));
+      return;
+    }
     setLoading(true);
     setError("");
     try {
-      await createCourse(form);
+      // Empty optional fields are left out: the API reads "" as a value and
+      // would reject it as an invalid consultant or date.
+      await createCourse({ ...omitBlank(form), courseName: form.courseName.trim() });
       router.push("/dashboard/admin/courses");
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Kurs oluşturulamadı.");
+      setFieldErrors(getFieldErrors(e, tf));
+      setError(
+        getFormErrorSummary(e, { t: tf, fallback: "Kurs oluşturulamadı.", shownFields: FIELDS, labels: LABELS })
+      );
     } finally {
       setLoading(false);
     }
@@ -69,23 +116,26 @@ export default function CreateCoursePage() {
       />
 
       {error && (
-        <div className="bg-red-50 text-red-700 text-sm font-medium px-4 py-3 rounded-xl">
+        <div role="alert" className="bg-red-50 text-red-700 text-sm font-medium px-4 py-3 rounded-xl">
           {error}
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="md:col-span-2">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Kurs Adı *</label>
+            <label htmlFor="courseName" className="block text-sm font-medium text-gray-700 mb-1">Kurs Adı *</label>
             <input
               type="text"
+              id="courseName"
               required
               value={form.courseName}
               onChange={(e) => handleChange("courseName", e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className={inputClass(!!fieldErrors.courseName)}
+              {...fieldAria("courseName-error", fieldErrors.courseName)}
               placeholder="Örn: Almanca A1 Başlangıç"
             />
+            <FieldError id="courseName-error" message={fieldErrors.courseName} />
           </div>
 
           <div>
@@ -98,7 +148,8 @@ export default function CreateCoursePage() {
               <select
                 value={form.consultantId || ""}
                 onChange={(e) => handleChange("consultantId", e.target.value)}
-                className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                className={inputClass(!!fieldErrors.consultantId)}
+                {...fieldAria("consultantId-error", fieldErrors.consultantId)}
               >
                 <option value="">Danışman seçin...</option>
                 {consultants.map((c) => (
@@ -108,6 +159,7 @@ export default function CreateCoursePage() {
                 ))}
               </select>
             )}
+            <FieldError id="consultantId-error" message={fieldErrors.consultantId} />
           </div>
 
           <div>
@@ -116,9 +168,11 @@ export default function CreateCoursePage() {
               type="text"
               value={form.level || ""}
               onChange={(e) => handleChange("level", e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className={inputClass(!!fieldErrors.level)}
+              {...fieldAria("level-error", fieldErrors.level)}
               placeholder="Örn: A1, B2, IELTS"
             />
+            <FieldError id="level-error" message={fieldErrors.level} />
           </div>
 
           <div>
@@ -127,8 +181,10 @@ export default function CreateCoursePage() {
               type="date"
               value={form.startDate || ""}
               onChange={(e) => handleChange("startDate", e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className={inputClass(!!fieldErrors.startDate)}
+              {...fieldAria("startDate-error", fieldErrors.startDate)}
             />
+            <FieldError id="startDate-error" message={fieldErrors.startDate} />
           </div>
 
           <div>
@@ -137,8 +193,10 @@ export default function CreateCoursePage() {
               type="date"
               value={form.endDate || ""}
               onChange={(e) => handleChange("endDate", e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className={inputClass(!!fieldErrors.endDate)}
+              {...fieldAria("endDate-error", fieldErrors.endDate)}
             />
+            <FieldError id="endDate-error" message={fieldErrors.endDate} />
           </div>
 
           <div className="md:col-span-2">
@@ -147,9 +205,11 @@ export default function CreateCoursePage() {
               type="text"
               value={form.schedule || ""}
               onChange={(e) => handleChange("schedule", e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className={inputClass(!!fieldErrors.schedule)}
+              {...fieldAria("schedule-error", fieldErrors.schedule)}
               placeholder="Örn: Pazartesi-Cuma 18:00-20:00"
             />
+            <FieldError id="schedule-error" message={fieldErrors.schedule} />
           </div>
 
           <div className="md:col-span-2">
@@ -158,9 +218,11 @@ export default function CreateCoursePage() {
               rows={3}
               value={form.courseDescription || ""}
               onChange={(e) => handleChange("courseDescription", e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className={inputClass(!!fieldErrors.courseDescription)}
+              {...fieldAria("courseDescription-error", fieldErrors.courseDescription)}
               placeholder="Kurs açıklaması..."
             />
+            <FieldError id="courseDescription-error" message={fieldErrors.courseDescription} />
           </div>
         </div>
 

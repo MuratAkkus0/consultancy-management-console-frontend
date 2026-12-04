@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { useTranslations } from "@/i18n/client";
+import { getFormErrorSummary } from "@/lib/formErrors";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { createAuthor, deleteAuthor, listAuthors, updateAuthor } from "@/lib/api/siteContent";
 import type { BlogAuthor } from "@/lib/site-content/types";
@@ -17,6 +18,7 @@ const inputClass = "w-full rounded-lg border border-gray-200 px-3 py-2 text-sm t
 
 export default function AuthorManager() {
   const t = useTranslations("siteContent");
+  const tf = useTranslations("formErrors");
   const [items, setItems] = useState<BlogAuthor[] | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [error, setError] = useState("");
@@ -56,7 +58,7 @@ export default function AuthorManager() {
       setDraft(null);
       await load();
     } catch (e) {
-      setFormError(e instanceof Error && e.message ? e.message : t("errors.save"));
+      setFormError(getFormErrorSummary(e, { t: tf, fallback: t("errors.save") }));
     } finally {
       setBusy(false);
     }

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ImagePlus, X } from "lucide-react";
 import { useTranslations } from "@/i18n/client";
+import { getFormErrorSummary } from "@/lib/formErrors";
 import { uploadContentImage } from "@/lib/api/siteContent";
 import { IMAGE_MIME_TYPES, MAX_IMAGE_BYTES } from "@/lib/site-content/constants";
 import type { UploadPurpose } from "@/lib/site-content/types";
@@ -26,6 +27,7 @@ export default function ImageUpload({
   disabled?: boolean;
 }) {
   const t = useTranslations("siteContent.upload");
+  const tf = useTranslations("formErrors");
   const input = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
@@ -52,7 +54,7 @@ export default function ImageUpload({
       setLocalPreview(URL.createObjectURL(file));
       onUploaded(result.key, result.url);
     } catch (e) {
-      setError(e instanceof Error && e.message ? e.message : t("failed"));
+      setError(getFormErrorSummary(e, { t: tf, fallback: t("failed") }));
     } finally {
       setUploading(false);
       if (input.current) input.current.value = "";

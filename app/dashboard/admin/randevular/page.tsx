@@ -20,6 +20,7 @@ import {
   type ApiAppointment,
 } from "@/lib/api/appointments";
 import { ApiError } from "@/lib/api/client";
+import { getFormErrorSummary, type FormErrorTranslator } from "@/lib/formErrors";
 import AdvisorAppointmentForm from "@/components/dashboard/AdvisorAppointmentForm";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { toast, Toaster } from "@/components/Toast";
@@ -48,7 +49,26 @@ const fmtTime = (iso: string) => {
   return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 };
 
+// Labels of the edit form's fields, used when the API rejects one of them.
+const APPOINTMENT_LABELS: Record<string, string> = {
+  studentId: "Öğrenci",
+  title: "Başlık",
+  scheduledAt: "Tarih",
+  durationMinutes: "Süre",
+  appointmentType: "Randevu Tipi",
+  meetingLink: "Toplantı Linki",
+  description: "Notlar",
+};
+
+// "Could not update." plus what the API said, field errors listed readably.
+function describeError(err: unknown, fallback: string, tf: FormErrorTranslator): string {
+  if (!(err instanceof ApiError)) return fallback;
+  const summary = getFormErrorSummary(err, { t: tf, fallback, labels: APPOINTMENT_LABELS });
+  return summary === fallback ? fallback : `${fallback} ${summary}`;
+}
+
 export default function AdminAppointmentsPage() {
+  const tf = useTranslations("formErrors");
   const tFilters = useTranslations("appointmentPage");
   const [allAppointments, setAllAppointments] = useState<ApiAppointment[]>([]);
   const [page, setPage] = useState(1);
@@ -97,7 +117,7 @@ export default function AdminAppointmentsPage() {
       toast("success", "Randevu güncellendi.");
     } catch (err) {
       console.error("Failed to update appointment:", err);
-      toast("error", err instanceof ApiError ? `Randevu güncellenemedi (${err.status}: ${err.message}).` : "Randevu güncellenemedi.");
+      toast("error", describeError(err, "Randevu güncellenemedi.", tf));
     } finally {
       setSaving(false);
     }
@@ -114,7 +134,7 @@ export default function AdminAppointmentsPage() {
       toast("success", "Randevu silindi.");
     } catch (err) {
       console.error("Failed to delete appointment:", err);
-      toast("error", err instanceof ApiError ? `Randevu silinemedi (${err.status}: ${err.message}).` : "Randevu silinemedi.");
+      toast("error", describeError(err, "Randevu silinemedi.", tf));
     } finally {
       setDeleting(false);
     }

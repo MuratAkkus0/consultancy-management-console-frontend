@@ -1500,5 +1500,32 @@
       "language": "Language",
       "copyright": "© 2026 Akkus Studio · Helmsweg 30, 21073 Hamburg"
     }
+  },
+  "formErrors": {
+    "summary": "Please correct the highlighted fields.",
+    "summaryList": "Please check the following: {list}",
+    "endBeforeStart": "The end date cannot be before the start date.",
+    "rules": {
+      "required": "This field is required.",
+      "too_short": "Must be at least {min} characters.",
+      "too_long": "Must be at most {max} characters.",
+      "too_small": "Must be at least {min}.",
+      "greater_than": "Must be greater than {min}.",
+      "too_big": "Must be at most {max}.",
+      "less_than": "Must be less than {max}.",
+      "min_items": "Select at least {min}.",
+      "max_items": "Select at most {max}.",
+      "invalid_email": "Enter a valid email address.",
+      "invalid_url": "Enter a valid link, e.g. https://example.com.",
+      "invalid_date": "Enter a valid date.",
+      "invalid_datetime": "Enter a valid date and time.",
+      "invalid_time": "Enter a valid time.",
+      "invalid_phone": "Enter a valid phone number, e.g. +491701234567.",
+      "invalid_option": "Select a valid option.",
+      "invalid_number": "Enter a number.",
+      "invalid_type": "This value is invalid.",
+      "invalid_format": "This value has an invalid format.",
+      "invalid": "This value is invalid."
+    }
   }
 }

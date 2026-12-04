@@ -23,6 +23,7 @@ import {
 } from "@/lib/api/kassenbuch";
 import InvoiceFileRecoveryDialog, { useRecoveryLabels } from "./InvoiceFileRecoveryDialog";
 import { ApiError, isRejectedUploadError, isStoredFileChangedError } from "@/lib/api/client";
+import { getFormErrorSummary, type FormErrorTranslator } from "@/lib/formErrors";
 import {
   isPendingEntry,
   listPendingEntries,
@@ -65,15 +66,24 @@ function safeArchiveName(entry: KassenbuchEntry, index: number): string {
   return `${String(index + 1).padStart(3, "0")}_${entry.date}_${entry.type}_${name}`;
 }
 
-function apiMessage(reason: unknown): string {
+interface ApiMessageOptions {
+  t?: FormErrorTranslator;
+  /** Field path → visible label, to name the fields the API rejected. */
+  labels?: Record<string, string>;
+}
+
+function apiMessage(reason: unknown, options: ApiMessageOptions = {}): string {
   if (reason instanceof ApiError) {
+    // Current backends send per-field errors: list each with its label.
+    if (reason.fieldErrors?.length) return getFormErrorSummary(reason, { ...options, fallback: reason.message });
     if (reason.status === 400 && Array.isArray(reason.issues)) {
       const details = reason.issues.filter((issue): issue is { message: string } =>
         !!issue && typeof issue === "object" && "message" in issue && typeof issue.message === "string"
       ).map((issue) => issue.message);
       if (details.length) return details.join(" ");
     }
-    return reason.message;
+    // Never the bare "Validation failed" of old backends.
+    return getFormErrorSummary(reason, { ...options, fallback: reason.message });
   }
   return reason instanceof Error ? reason.message : "Kassenbuch sunucusuna ulaşılamadı. İşlem tamamlanmadı.";
 }
@@ -119,6 +129,7 @@ const emptyForm = {
 export default function KassenbuchPage() {
   const t = useTranslations("kassenbuch");
   const documentT = useTranslations("documentPage");
+  const tf = useTranslations("formErrors");
   const recoveryLabels = useRecoveryLabels();
   const { locale } = useLocale();
   const archiveLabels = archiveText[locale] ?? archiveText.tr;
@@ -150,6 +161,28 @@ export default function KassenbuchPage() {
     setReuploadNotices((previous) => [...previous.filter((item) => item.entry.id !== notice.entry.id), notice]);
   }, []);
   const syncLocked = useRef(false);
+  // apiMessage with the current translator and field labels. Kept in a ref so
+  // the memoised sync callback below does not depend on them.
+  const errorText = useRef<(reason: unknown) => string>((reason) => apiMessage(reason));
+  useEffect(() => {
+    const fileLabel = t("invoiceFile");
+    errorText.current = (reason) =>
+      apiMessage(reason, {
+        t: tf,
+        labels: {
+          type: t("type"),
+          title: t("titleField"),
+          description: t("descriptionField"),
+          invoiceNumber: invoiceLabels.number,
+          amount: t("amount"),
+          currency: t("currency"),
+          invoiceDate: t("date"),
+          fileName: fileLabel,
+          mimeType: fileLabel,
+          sizeBytes: fileLabel,
+        },
+      });
+  });
 
   const refreshRecords = useCallback(async () => {
     if (!ownerId || syncLocked.current) return;
@@ -165,7 +198,7 @@ export default function KassenbuchPage() {
         remote = await getKassenbuchEntries();
       } catch (reason) {
         if (!(reason instanceof ApiError && (reason.status === 404 || reason.status === 405))) {
-          setError(apiMessage(reason));
+          setError(errorText.current(reason));
         }
         return;
       }
@@ -207,7 +240,7 @@ export default function KassenbuchPage() {
             setAllEntries((previous) => [existing, ...previous.filter((entry) => entry.id !== item.entry.id && entry.id !== existing.id)]);
             continue;
           }
-          setError(apiMessage(reason));
+          setError(errorText.current(reason));
           if (reason instanceof ApiError && [400, 409].includes(reason.status)) continue;
           if (reason instanceof Error && reason.message.includes("Invoice number required")) continue;
           break;
@@ -326,7 +359,7 @@ export default function KassenbuchPage() {
       }
       setAllEntries((items) => items.filter((item) => item.id !== id));
     } catch (reason) {
-      setError(apiMessage(reason));
+      setError(errorText.current(reason));
     }
   };
 
@@ -347,7 +380,7 @@ export default function KassenbuchPage() {
       setError("");
       window.setTimeout(() => { void refreshRecords(); }, 0);
     } catch (reason) {
-      setError(apiMessage(reason));
+      setError(errorText.current(reason));
     }
   };
 
@@ -379,7 +412,7 @@ export default function KassenbuchPage() {
         addReuploadNotice({ kind: "missing", message: recoveryLabels.missing, entry });
         return;
       }
-      setError(apiMessage(reason));
+      setError(errorText.current(reason));
     }
   };
 

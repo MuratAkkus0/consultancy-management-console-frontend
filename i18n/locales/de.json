@@ -1500,5 +1500,32 @@
       "language": "Sprache",
       "copyright": "© 2026 Akkus Studio · Helmsweg 30, 21073 Hamburg"
     }
+  },
+  "formErrors": {
+    "summary": "Bitte korrigieren Sie die markierten Felder.",
+    "summaryList": "Bitte prüfen Sie Folgendes: {list}",
+    "endBeforeStart": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+    "rules": {
+      "required": "Dieses Feld ist erforderlich.",
+      "too_short": "Mindestens {min} Zeichen erforderlich.",
+      "too_long": "Höchstens {max} Zeichen erlaubt.",
+      "too_small": "Muss mindestens {min} sein.",
+      "greater_than": "Muss größer als {min} sein.",
+      "too_big": "Darf höchstens {max} sein.",
+      "less_than": "Muss kleiner als {max} sein.",
+      "min_items": "Wählen Sie mindestens {min} aus.",
+      "max_items": "Wählen Sie höchstens {max} aus.",
+      "invalid_email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "invalid_url": "Geben Sie einen gültigen Link ein, z. B. https://example.com.",
+      "invalid_date": "Geben Sie ein gültiges Datum ein.",
+      "invalid_datetime": "Geben Sie ein gültiges Datum mit Uhrzeit ein.",
+      "invalid_time": "Geben Sie eine gültige Uhrzeit ein.",
+      "invalid_phone": "Geben Sie eine gültige Telefonnummer ein, z. B. +491701234567.",
+      "invalid_option": "Wählen Sie eine gültige Option.",
+      "invalid_number": "Geben Sie eine Zahl ein.",
+      "invalid_type": "Dieser Wert ist ungültig.",
+      "invalid_format": "Dieser Wert hat ein ungültiges Format.",
+      "invalid": "Dieser Wert ist ungültig."
+    }
   }
 }

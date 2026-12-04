@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { useTranslations } from "@/i18n/client";
+import { getFormErrorSummary } from "@/lib/formErrors";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ApiError } from "@/lib/api/client";
 import { createCategory, deleteCategory, listCategories, updateCategory } from "@/lib/api/siteContent";
@@ -24,6 +25,7 @@ const inputClass = "w-full rounded-lg border border-gray-200 px-3 py-2 text-sm t
 
 export default function CategoryManager() {
   const t = useTranslations("siteContent");
+  const tf = useTranslations("formErrors");
   const [items, setItems] = useState<BlogCategory[] | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [error, setError] = useState("");
@@ -66,7 +68,7 @@ export default function CategoryManager() {
       setDraft(null);
       await load();
     } catch (e) {
-      setFormError(e instanceof ApiError && e.status === 409 ? t("validation.slugTaken") : e instanceof Error ? e.message : t("errors.save"));
+      setFormError(e instanceof ApiError && e.status === 409 ? t("validation.slugTaken") : getFormErrorSummary(e, { t: tf, fallback: t("errors.save") }));
     } finally {
       setBusy(false);
     }

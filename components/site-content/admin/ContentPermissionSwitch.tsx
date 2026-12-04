@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "@/i18n/client";
+import { getFormErrorSummary } from "@/lib/formErrors";
 import { setConsultantContentPermission } from "@/lib/api/siteContent";
 
 /**
@@ -23,6 +24,7 @@ export default function ContentPermissionSwitch({
   onChange: (next: boolean) => void;
 }) {
   const t = useTranslations("adminAdvisorsPage");
+  const tf = useTranslations("formErrors");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -36,7 +38,7 @@ export default function ContentPermissionSwitch({
       const res = await setConsultantContentPermission(consultantUserId, next);
       onChange(res?.canManageContent ?? next);
     } catch (e) {
-      setError(e instanceof Error && e.message ? e.message : t("contentPermissionError"));
+      setError(getFormErrorSummary(e, { t: tf, fallback: t("contentPermissionError") }));
     } finally {
       setBusy(false);
     }

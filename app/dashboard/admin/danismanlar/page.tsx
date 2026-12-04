@@ -11,12 +11,51 @@ import { ConfirmDialog } from "@/components/ConfirmDialog";
 import PageTitle from "@/app/dashboard/_component/PageTitle";
 import ContentPermissionSwitch from "@/components/site-content/admin/ContentPermissionSwitch";
 import { useSession } from "@/lib/auth-client";
+import { FieldError, fieldAria, fieldBorder } from "@/components/FieldError";
+import {
+  getFieldErrors,
+  getFormErrorSummary,
+  hasFieldErrors,
+  requiredFieldErrors,
+  type FieldErrors,
+} from "@/lib/formErrors";
 
 type AdvisorRow = AdvisorInfo & { studentCount: number };
+
+const CREATE_FIELDS = ["firstName", "lastName", "email", "password", "phone"] as const;
+
+// The edit request nests the values (see editConsultantSchema), so the API
+// reports e.g. "user.email"; these are the paths the edit form shows inline.
+const EDIT_FIELDS = [
+  "user.firstName",
+  "user.lastName",
+  "user.email",
+  "user.phone",
+  "consultantProfile.maxActiveStudents",
+] as const;
+
+const EDIT_LABELS: Record<string, string> = {
+  "user.firstName": "Ad",
+  "user.lastName": "Soyad",
+  "user.email": "E-posta",
+  "user.phone": "Telefon",
+  "consultantProfile.maxActiveStudents": "Maks. Aktif Öğrenci",
+};
+
+const inputClass = (invalid: boolean) =>
+  `w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 ${fieldBorder(invalid)}`;
+
+function withoutField(errors: FieldErrors, field: string): FieldErrors {
+  if (!(field in errors)) return errors;
+  const next = { ...errors };
+  delete next[field];
+  return next;
+}
 
 export default function AdminAdvisors() {
   const t = useTranslations("adminAdvisorsPage");
   const tCreate = useTranslations("adminAdvisorsPage.createAdvisor");
+  const tf = useTranslations("formErrors");
   const [advisors, setAdvisors] = useState<AdvisorRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -46,6 +85,7 @@ export default function AdminAdvisors() {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
+  const [formFieldErrors, setFormFieldErrors] = useState<FieldErrors>({});
 
   const [editForm, setEditForm] = useState({
     firstName: "",
@@ -55,26 +95,34 @@ export default function AdminAdvisors() {
     maxActiveStudents: "",
   });
   const [editError, setEditError] = useState("");
+  const [editFieldErrors, setEditFieldErrors] = useState<FieldErrors>({});
   const [editSaving, setEditSaving] = useState(false);
 
   const handleChange = (key: string, value: string) => {
     setForm((prev) => ({ ...prev, [key]: value }));
     setFormError("");
+    // The user is fixing this field; drop its stale message.
+    setFormFieldErrors((prev) => withoutField(prev, key));
   };
 
   const resetForm = () => {
     setForm({ firstName: "", lastName: "", email: "", password: "", confirmPassword: "", phone: "" });
     setShowPassword(false);
     setFormError("");
+    setFormFieldErrors({});
   };
 
   const handleSubmit = async () => {
-    if (form.password.length < 12) {
-      setFormError("Password must be at least 12 characters.");
-      return;
+    const missing = requiredFieldErrors(form, ["firstName", "lastName", "email", "password", "confirmPassword"], tf);
+    if (!missing.password && form.password.trim().length < 12) {
+      missing.password = tf("rules.too_short").replace("{min}", "12");
     }
-    if (form.password !== form.confirmPassword) {
-      setFormError("Passwords do not match.");
+    if (!missing.confirmPassword && form.password !== form.confirmPassword) {
+      missing.confirmPassword = "Passwords do not match.";
+    }
+    setFormFieldErrors(missing);
+    if (hasFieldErrors(missing)) {
+      setFormError(tf("summary"));
       return;
     }
     setIsSubmitting(true);
@@ -82,11 +130,12 @@ export default function AdminAdvisors() {
 
     try {
       await addAdvisor({
-        firstName: form.firstName,
-        lastName: form.lastName,
-        email: form.email,
+        firstName: form.firstName.trim(),
+        lastName: form.lastName.trim(),
+        email: form.email.trim(),
         password: form.password,
-        phone: form.phone,
+        // An empty phone is left out rather than sent as "".
+        phone: form.phone.trim() || undefined,
       });
 
       const data = await loadAdvisors();
@@ -96,8 +145,21 @@ export default function AdminAdvisors() {
       setSuccessMsg(tCreate("success"));
       setTimeout(() => setSuccessMsg(""), 3000);
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : "Bir hata oluştu";
-      setFormError(msg);
+      setFormFieldErrors(getFieldErrors(e, tf));
+      setFormError(
+        getFormErrorSummary(e, {
+          t: tf,
+          fallback: "Bir hata oluştu",
+          shownFields: CREATE_FIELDS,
+          labels: {
+            firstName: tCreate("firstName"),
+            lastName: tCreate("lastName"),
+            email: tCreate("email"),
+            password: tCreate("password"),
+            phone: tCreate("phone"),
+          },
+        })
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -112,7 +174,7 @@ export default function AdminAdvisors() {
       setSuccessMsg(isActive ? t("deactivated") : t("activated"));
       setTimeout(() => setSuccessMsg(""), 3000);
     } catch (e) {
-      setErrorMsg(e instanceof Error ? e.message : "İşlem başarısız oldu");
+      setErrorMsg(getFormErrorSummary(e, { t: tf, fallback: "İşlem başarısız oldu" }));
       setTimeout(() => setErrorMsg(""), 5000);
     } finally {
       setTogglingId(null);
@@ -142,6 +204,7 @@ export default function AdminAdvisors() {
   const handleEditClick = async (a: AdvisorRow) => {
     setEditing(a);
     setEditError("");
+    setEditFieldErrors({});
     setEditForm({
       firstName: a.firstName,
       lastName: a.lastName,
@@ -166,19 +229,29 @@ export default function AdminAdvisors() {
   const handleEditChange = (key: string, value: string) => {
     setEditForm((prev) => ({ ...prev, [key]: value }));
     setEditError("");
+    const path = key === "maxActiveStudents" ? `consultantProfile.${key}` : `user.${key}`;
+    setEditFieldErrors((prev) => withoutField(prev, path));
   };
 
   const handleEditSubmit = async () => {
     if (!editing) return;
+    const missing = requiredFieldErrors(editForm, ["firstName", "lastName", "email"], tf);
+    const nextErrors: FieldErrors = {};
+    for (const [field, message] of Object.entries(missing)) nextErrors[`user.${field}`] = message;
+    setEditFieldErrors(nextErrors);
+    if (hasFieldErrors(nextErrors)) {
+      setEditError(tf("summary"));
+      return;
+    }
     setEditSaving(true);
     setEditError("");
     try {
       await updateAdvisor(editing.id, {
         user: {
-          firstName: editForm.firstName,
-          lastName: editForm.lastName,
-          email: editForm.email,
-          phone: editForm.phone || undefined,
+          firstName: editForm.firstName.trim(),
+          lastName: editForm.lastName.trim(),
+          email: editForm.email.trim(),
+          phone: editForm.phone.trim() || undefined,
         },
         consultantProfile: {
           maxActiveStudents: editForm.maxActiveStudents ? Number(editForm.maxActiveStudents) : undefined,
@@ -190,7 +263,15 @@ export default function AdminAdvisors() {
       setSuccessMsg("Danışman güncellendi");
       setTimeout(() => setSuccessMsg(""), 3000);
     } catch (e) {
-      setEditError(e instanceof Error ? e.message : "Güncelleme başarısız oldu");
+      setEditFieldErrors(getFieldErrors(e, tf));
+      setEditError(
+        getFormErrorSummary(e, {
+          t: tf,
+          fallback: "Güncelleme başarısız oldu",
+          shownFields: EDIT_FIELDS,
+          labels: EDIT_LABELS,
+        })
+      );
     } finally {
       setEditSaving(false);
     }
@@ -332,48 +413,57 @@ export default function AdminAdvisors() {
               <p className="text-sm text-gray-500">{tCreate("description")}</p>
 
               {formError && (
-                <div className="p-3 bg-red-50 text-red-700 text-sm rounded-xl border border-red-200">
+                <div role="alert" className="p-3 bg-red-50 text-red-700 text-sm rounded-xl border border-red-200">
                   {formError}
                 </div>
               )}
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">{tCreate("firstName")}</label>
-                  <input type="text" value={form.firstName} onChange={(e) => handleChange("firstName", e.target.value)}
+                  <label htmlFor="advisor-firstName" className="block text-xs font-medium text-gray-700 mb-1">{tCreate("firstName")} *</label>
+                  <input id="advisor-firstName" type="text" value={form.firstName} onChange={(e) => handleChange("firstName", e.target.value)}
                     placeholder={tCreate("firstNamePlaceholder")}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className={inputClass(!!formFieldErrors.firstName)}
+                    {...fieldAria("advisor-firstName-error", formFieldErrors.firstName)} />
+                  <FieldError id="advisor-firstName-error" message={formFieldErrors.firstName} />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">{tCreate("lastName")}</label>
-                  <input type="text" value={form.lastName} onChange={(e) => handleChange("lastName", e.target.value)}
+                  <label htmlFor="advisor-lastName" className="block text-xs font-medium text-gray-700 mb-1">{tCreate("lastName")} *</label>
+                  <input id="advisor-lastName" type="text" value={form.lastName} onChange={(e) => handleChange("lastName", e.target.value)}
                     placeholder={tCreate("lastNamePlaceholder")}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className={inputClass(!!formFieldErrors.lastName)}
+                    {...fieldAria("advisor-lastName-error", formFieldErrors.lastName)} />
+                  <FieldError id="advisor-lastName-error" message={formFieldErrors.lastName} />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">{tCreate("email")}</label>
-                  <input type="email" value={form.email} onChange={(e) => handleChange("email", e.target.value)}
+                  <label htmlFor="advisor-email" className="block text-xs font-medium text-gray-700 mb-1">{tCreate("email")} *</label>
+                  <input id="advisor-email" type="email" value={form.email} onChange={(e) => handleChange("email", e.target.value)}
                     placeholder={tCreate("emailPlaceholder")}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className={inputClass(!!formFieldErrors.email)}
+                    {...fieldAria("advisor-email-error", formFieldErrors.email)} />
+                  <FieldError id="advisor-email-error" message={formFieldErrors.email} />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">{tCreate("password")}</label>
-                  <input type="password" value={form.password} onChange={(e) => handleChange("password", e.target.value)}
-                    placeholder={tCreate("passwordPlaceholder")}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                  <label htmlFor="advisor-phone" className="block text-xs font-medium text-gray-700 mb-1">{tCreate("phone")}</label>
+                  <input id="advisor-phone" type="text" value={form.phone} onChange={(e) => handleChange("phone", e.target.value)}
+                    placeholder={tCreate("phonePlaceholder")}
+                    className={inputClass(!!formFieldErrors.phone)}
+                    {...fieldAria("advisor-phone-error", formFieldErrors.phone)} />
+                  <FieldError id="advisor-phone-error" message={formFieldErrors.phone} />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">{tCreate("password")}</label>
+                  <label htmlFor="advisor-password" className="block text-xs font-medium text-gray-700 mb-1">{tCreate("password")} *</label>
                   <div className="relative">
-                    <input type={showPassword ? "text" : "password"} value={form.password} onChange={(e) => handleChange("password", e.target.value)}
+                    <input id="advisor-password" type={showPassword ? "text" : "password"} value={form.password} onChange={(e) => handleChange("password", e.target.value)}
                       placeholder={tCreate("passwordPlaceholder")}
-                      className="w-full px-3 py-2 pr-10 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                      className={`${inputClass(!!formFieldErrors.password)} pr-10`}
+                      {...fieldAria("advisor-password-error", formFieldErrors.password)} />
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
@@ -383,20 +473,20 @@ export default function AdminAdvisors() {
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
-                  <p className="text-xs text-gray-400 mt-1">At least 12 characters.</p>
+                  {formFieldErrors.password ? (
+                    <FieldError id="advisor-password-error" message={formFieldErrors.password} />
+                  ) : (
+                    <p className="text-xs text-gray-400 mt-1">At least 12 characters.</p>
+                  )}
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">Confirm password</label>
-                  <input type={showPassword ? "text" : "password"} value={form.confirmPassword} onChange={(e) => handleChange("confirmPassword", e.target.value)}
+                  <label htmlFor="advisor-confirmPassword" className="block text-xs font-medium text-gray-700 mb-1">Confirm password *</label>
+                  <input id="advisor-confirmPassword" type={showPassword ? "text" : "password"} value={form.confirmPassword} onChange={(e) => handleChange("confirmPassword", e.target.value)}
                     placeholder="Confirm password"
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className={inputClass(!!formFieldErrors.confirmPassword)}
+                    {...fieldAria("advisor-confirmPassword-error", formFieldErrors.confirmPassword)} />
+                  <FieldError id="advisor-confirmPassword-error" message={formFieldErrors.confirmPassword} />
                 </div>
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-gray-700 mb-1">{tCreate("phone")}</label>
-                <input type="text" value={form.phone} onChange={(e) => handleChange("phone", e.target.value)}
-                  placeholder={tCreate("phonePlaceholder")}
-                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
               </div>
             </div>
 
@@ -404,7 +494,7 @@ export default function AdminAdvisors() {
               <button onClick={() => { setShowModal(false); resetForm(); }} className="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-xl">
                 {tCreate("cancel")}
               </button>
-              <button onClick={handleSubmit} disabled={isSubmitting || !form.firstName || !form.lastName || !form.email || !form.password || form.password !== form.confirmPassword}
+              <button onClick={handleSubmit} disabled={isSubmitting}
                 className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-xl text-sm font-semibold hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed">
                 {isSubmitting ? (
                   <>
@@ -437,54 +527,64 @@ export default function AdminAdvisors() {
               </p>
 
               {editError && (
-                <div className="p-3 bg-red-50 text-red-700 text-sm rounded-xl border border-red-200">
+                <div role="alert" className="p-3 bg-red-50 text-red-700 text-sm rounded-xl border border-red-200">
                   {editError}
                 </div>
               )}
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">Ad</label>
-                  <input type="text" value={editForm.firstName} onChange={(e) => handleEditChange("firstName", e.target.value)}
+                  <label htmlFor="advisor-edit-firstName" className="block text-xs font-medium text-gray-700 mb-1">Ad *</label>
+                  <input id="advisor-edit-firstName" type="text" value={editForm.firstName} onChange={(e) => handleEditChange("firstName", e.target.value)}
                     placeholder="Ad"
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className={inputClass(!!editFieldErrors["user.firstName"])}
+                    {...fieldAria("advisor-edit-firstName-error", editFieldErrors["user.firstName"])} />
+                  <FieldError id="advisor-edit-firstName-error" message={editFieldErrors["user.firstName"]} />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">Soyad</label>
-                  <input type="text" value={editForm.lastName} onChange={(e) => handleEditChange("lastName", e.target.value)}
+                  <label htmlFor="advisor-edit-lastName" className="block text-xs font-medium text-gray-700 mb-1">Soyad *</label>
+                  <input id="advisor-edit-lastName" type="text" value={editForm.lastName} onChange={(e) => handleEditChange("lastName", e.target.value)}
                     placeholder="Soyad"
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className={inputClass(!!editFieldErrors["user.lastName"])}
+                    {...fieldAria("advisor-edit-lastName-error", editFieldErrors["user.lastName"])} />
+                  <FieldError id="advisor-edit-lastName-error" message={editFieldErrors["user.lastName"]} />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">E-posta</label>
-                  <input type="email" value={editForm.email} onChange={(e) => handleEditChange("email", e.target.value)}
+                  <label htmlFor="advisor-edit-email" className="block text-xs font-medium text-gray-700 mb-1">E-posta *</label>
+                  <input id="advisor-edit-email" type="email" value={editForm.email} onChange={(e) => handleEditChange("email", e.target.value)}
                     placeholder="E-posta"
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className={inputClass(!!editFieldErrors["user.email"])}
+                    {...fieldAria("advisor-edit-email-error", editFieldErrors["user.email"])} />
+                  <FieldError id="advisor-edit-email-error" message={editFieldErrors["user.email"]} />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">Telefon</label>
-                  <input type="text" value={editForm.phone} onChange={(e) => handleEditChange("phone", e.target.value)}
+                  <label htmlFor="advisor-edit-phone" className="block text-xs font-medium text-gray-700 mb-1">Telefon</label>
+                  <input id="advisor-edit-phone" type="text" value={editForm.phone} onChange={(e) => handleEditChange("phone", e.target.value)}
                     placeholder="Telefon"
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className={inputClass(!!editFieldErrors["user.phone"])}
+                    {...fieldAria("advisor-edit-phone-error", editFieldErrors["user.phone"])} />
+                  <FieldError id="advisor-edit-phone-error" message={editFieldErrors["user.phone"]} />
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-medium text-gray-700 mb-1">Maks. Aktif Öğrenci</label>
-                <input type="number" min={1} max={100} value={editForm.maxActiveStudents} onChange={(e) => handleEditChange("maxActiveStudents", e.target.value)}
-                  placeholder="5"
-                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
-              </div>
+                <div>
+                  <label htmlFor="advisor-edit-maxActiveStudents" className="block text-xs font-medium text-gray-700 mb-1">Maks. Aktif Öğrenci</label>
+                  <input id="advisor-edit-maxActiveStudents" type="number" min={1} max={100} value={editForm.maxActiveStudents} onChange={(e) => handleEditChange("maxActiveStudents", e.target.value)}
+                    placeholder="5"
+                    className={inputClass(!!editFieldErrors["consultantProfile.maxActiveStudents"])}
+                    {...fieldAria("advisor-edit-maxActiveStudents-error", editFieldErrors["consultantProfile.maxActiveStudents"])} />
+                  <FieldError id="advisor-edit-maxActiveStudents-error" message={editFieldErrors["consultantProfile.maxActiveStudents"]} />
+                </div>
             </div>
 
             <div className="flex items-center justify-end gap-3 p-5 border-t border-gray-100">
               <button onClick={() => setEditing(null)} className="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-xl">
                 İptal
               </button>
-              <button onClick={handleEditSubmit} disabled={editSaving || !editForm.firstName || !editForm.lastName || !editForm.email}
+              <button onClick={handleEditSubmit} disabled={editSaving}
                 className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-xl text-sm font-semibold hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed">
                 {editSaving ? (
                   <>

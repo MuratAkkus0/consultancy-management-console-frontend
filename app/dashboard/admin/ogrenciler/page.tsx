@@ -7,9 +7,11 @@ import { Search, UserX, Trash2, Save, Check } from "lucide-react";
 import Link from "next/link";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import PageTitle from "@/app/dashboard/_component/PageTitle";
+import { getFormErrorSummary } from "@/lib/formErrors";
 
 export default function AdminStudents() {
   const t = useTranslations("adminStudentsPage");
+  const tf = useTranslations("formErrors");
   const PAGE_SIZE = 10;
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -94,7 +96,13 @@ export default function AdminStudents() {
       setTimeout(() => setSuccessMsg(""), 3000);
     } catch (e) {
       console.error("Assignment save failed:", e);
-      setErrorMsg(e instanceof Error ? e.message : "İşlem başarısız oldu");
+      setErrorMsg(
+        getFormErrorSummary(e, {
+          t: tf,
+          fallback: "İşlem başarısız oldu",
+          labels: { consultantId: "Danışman", studentId: "Öğrenci" },
+        })
+      );
       setTimeout(() => setErrorMsg(""), 5000);
     }
     setConfirm(null);
