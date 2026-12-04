@@ -5,7 +5,15 @@ import { ContentBanner } from "./common";
 
 // impressum / datenschutz / agb: `{ header, sections: [{ title, content }] }`.
 // `content` is plain text: lines starting with "- " become a list, the rest
-// paragraphs. Rendered as text only.
+// paragraphs. Email addresses become mailto links; other content stays plain text.
+
+function renderInline(text: string): ReactNode[] {
+  return text.split(/([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi).map((part, i) =>
+    /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(part) ? (
+      <a key={i} href={`mailto:${part}`} className="underline underline-offset-2">{part}</a>
+    ) : part,
+  );
+}
 
 function renderText(text: string): ReactNode[] {
   const nodes: ReactNode[] = [];
@@ -16,7 +24,7 @@ function renderText(text: string): ReactNode[] {
       <ul key={`ul-${nodes.length}`} className="mb-4 list-disc space-y-1 pl-6 text-muted">
         {items.map((item, k) => (
           <li key={k} className="leading-relaxed">
-            {item}
+            {renderInline(item)}
           </li>
         ))}
       </ul>,
@@ -30,7 +38,7 @@ function renderText(text: string): ReactNode[] {
       flush();
       nodes.push(
         <p key={`p-${nodes.length}`} className="mb-3 leading-relaxed text-muted">
-          {line}
+          {renderInline(line)}
         </p>,
       );
     }
