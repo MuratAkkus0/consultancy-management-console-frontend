@@ -1154,5 +1154,289 @@
       "deleteTitle": "Delete this author?",
       "deleteMessage": "This author's posts are kept, without an author."
     }
+  },
+  "landing": {
+    "brand": "Akkus Studio",
+    "productName": "Consultancy Platform",
+    "meta": {
+      "title": "Consultancy Platform for Study-Abroad Agencies | Akkus Studio",
+      "description": "Request and review documents, track applications, appointments and messages: one platform for study-abroad consultancies, privacy-first and in your brand.",
+      "ogTitle": "Every case. Every document. One system.",
+      "ogDescription": "No more WhatsApp, Excel and email chains: the platform where students, consultants and your office work together."
+    },
+    "nav": {
+      "skip": "Skip to content",
+      "features": "Features",
+      "how": "How it works",
+      "security": "Security",
+      "faq": "FAQ",
+      "login": "Log in",
+      "dashboard": "Open dashboard",
+      "cta": "Request a demo",
+      "menu": "Menu",
+      "close": "Close menu",
+      "language": "Language"
+    },
+    "hero": {
+      "eyebrow": "The platform for study-abroad and education consultancies",
+      "titleLead": "Every case. Every document.",
+      "titleHighlight": "One system.",
+      "subtitle": "Students, consultants and your office work in one place, from registration to the university's decision. No more WhatsApp groups, email chains and Excel lists.",
+      "primaryCta": "Request a demo",
+      "secondaryCta": "How it works",
+      "points": [
+        "Role-based access",
+        "Private document storage",
+        "Interface in German, English and Turkish"
+      ]
+    },
+    "problem": {
+      "title": "No more WhatsApp, Excel and email chains.",
+      "intro": "This is where time gets lost in many consultancies today:",
+      "cards": [
+        {
+          "title": "Scattered information",
+          "text": "The case lives in chats, inboxes and spreadsheets. Nobody sees the full picture."
+        },
+        {
+          "title": "Lost documents",
+          "text": "Which passport is still missing? Which diploma has been checked? Who sent what?"
+        },
+        {
+          "title": "Endless chasing",
+          "text": "Consultants send reminders by hand, and students keep asking for updates."
+        },
+        {
+          "title": "Data protection risk",
+          "text": "Passport scans in messengers, and everyone on the team sees everything."
+        }
+      ],
+      "bridge": "There is a better way."
+    },
+    "solution": {
+      "title": "One system. Three clear roles.",
+      "subtitle": "Everyone sees exactly what they need, and nothing more.",
+      "roles": [
+        {
+          "name": "Admin",
+          "text": "Creates consultants, assigns students, sets capacity, records payments and sees monthly and yearly revenue. Keeps the overview of every case."
+        },
+        {
+          "name": "Consultant",
+          "text": "Works only with their assigned students: requests and reviews documents, creates applications, schedules appointments and sends messages."
+        },
+        {
+          "name": "Student",
+          "text": "Completes the intake form, uploads documents from their phone, and tracks applications, appointments, payments and courses without having to ask."
+        }
+      ]
+    },
+    "features": {
+      "title": "Everything a case needs.",
+      "items": [
+        {
+          "key": "checklist",
+          "title": "Document checklist",
+          "text": "Request specific documents, with an optional note (\"must be notarised\"). Uploads are ticked off automatically."
+        },
+        {
+          "key": "review",
+          "title": "Review & approve",
+          "text": "Approve or reject each document in one click. Students are notified by email and push."
+        },
+        {
+          "key": "applications",
+          "title": "Applications at a glance",
+          "text": "University, program, city, start date and status (Applied → Accepted/Rejected), plus a private note students never see."
+        },
+        {
+          "key": "appointments",
+          "title": "No double bookings",
+          "text": "Online or in person, with a meeting link. The system blocks overlaps, even when two bookings happen at the same moment."
+        },
+        {
+          "key": "messages",
+          "title": "1:1 messaging",
+          "text": "Live chat between a student and their consultant, in place of private WhatsApp numbers."
+        },
+        {
+          "key": "capacity",
+          "title": "Capacity & assignment",
+          "text": "Each consultant has a capacity. When a student changes consultant, applications, future appointments and documents move automatically."
+        },
+        {
+          "key": "courses",
+          "title": "Courses",
+          "text": "Create language and prep courses, assign an instructor, enrol students and manage the meeting link."
+        },
+        {
+          "key": "payments",
+          "title": "Payments & cash book",
+          "text": "Record payments and mark them paid, see a monthly/yearly revenue report, keep income and expense receipts as PDFs, and create invoices."
+        }
+      ]
+    },
+    "how": {
+      "title": "From first click to admission.",
+      "steps": [
+        {
+          "title": "Register",
+          "text": "Students sign up and verify their email."
+        },
+        {
+          "title": "Intake form",
+          "text": "Education, target countries, languages, budget and visa history, with mandatory consent to data processing."
+        },
+        {
+          "title": "Assign",
+          "text": "Your office assigns an available consultant."
+        },
+        {
+          "title": "Documents",
+          "text": "The consultant requests documents, the student uploads them, and the consultant reviews them."
+        },
+        {
+          "title": "Apply & meet",
+          "text": "Applications are created and appointments scheduled, and everyone is notified."
+        },
+        {
+          "title": "Decision",
+          "text": "Accepted or rejected is recorded, and the student knows instantly."
+        }
+      ]
+    },
+    "security": {
+      "title": "Data protection built in, not bolted on.",
+      "subtitle": "Consultancies handle passports, diplomas and visa data. So clear rules apply:",
+      "points": [
+        {
+          "title": "Strict access",
+          "text": "Consultants see only their assigned students. For everyone else, a record doesn't even exist."
+        },
+        {
+          "title": "Private storage",
+          "text": "Documents sit in non-public, S3-compatible storage, with one folder per student."
+        },
+        {
+          "title": "Short-lived links",
+          "text": "Every download link is personal and valid for 5 minutes."
+        },
+        {
+          "title": "Confidential messages",
+          "text": "Not even the admin can read student–consultant messages."
+        },
+        {
+          "title": "Deletion on request",
+          "text": "Close an account or permanently delete (anonymise) data, while accounting records stay intact."
+        },
+        {
+          "title": "Protected sign-in",
+          "text": "Email verification and protection against password guessing. Consent is stored with a timestamp."
+        }
+      ]
+    },
+    "value": {
+      "title": "Less searching. Less chasing. More consulting.",
+      "before": "Before",
+      "after": "With the platform",
+      "rows": [
+        {
+          "before": "Documents in chats and inboxes",
+          "after": "One checklist per student, uploads ticked off automatically"
+        },
+        {
+          "before": "\"Did my passport arrive?\"",
+          "after": "Students see the status themselves and get notified"
+        },
+        {
+          "before": "Appointments in individual heads or calendars",
+          "after": "One schedule, overlaps blocked"
+        },
+        {
+          "before": "Consultant change = lost knowledge",
+          "after": "Applications, appointments and documents move automatically"
+        },
+        {
+          "before": "Everyone sees everything",
+          "after": "Everyone sees only what they're allowed to"
+        }
+      ],
+      "note": "Your numbers depend on your consultancy. In the demo we work with your processes, not made-up figures.",
+      "facts": [
+        {
+          "value": 3,
+          "label": "roles"
+        },
+        {
+          "value": 3,
+          "label": "interface languages"
+        },
+        {
+          "value": 5,
+          "label": "minute download links"
+        },
+        {
+          "value": 1,
+          "label": "system"
+        }
+      ]
+    },
+    "brandSection": {
+      "title": "Your platform. Your brand.",
+      "subtitle": "Every consultancy gets its own installation, with its own name, logo, web address and contact details.",
+      "points": [
+        "Interface in German, English and Turkish",
+        "Add to the home screen as an app (Android & iOS), with push notifications",
+        "Works on phone and computer"
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Who is it for?",
+          "a": "Study-abroad and education consultancies, and placement agencies, that handle many cases with documents, applications and appointments at the same time."
+        },
+        {
+          "q": "Do students need to install anything?",
+          "a": "No. It runs in the browser. Anyone who wants can add it to their home screen as an app and get push notifications."
+        },
+        {
+          "q": "Which languages?",
+          "a": "The interface is available in German, English and Turkish. Automatic system emails are currently sent in Turkish."
+        },
+        {
+          "q": "Where are our documents stored?",
+          "a": "In private, non-public S3-compatible object storage. Files open only through personal links that are valid for 5 minutes."
+        },
+        {
+          "q": "Can students pay online?",
+          "a": "No. You take payments as usual (cash, transfer, card). Your office records them, and students see their payment status."
+        },
+        {
+          "q": "Does it check documents automatically (e.g. for uni-assist)?",
+          "a": "No. Your consultants still do the expert review. The platform organises the request, upload, approval and notification."
+        },
+        {
+          "q": "Can students book appointments themselves?",
+          "a": "Right now the consultant or the office schedules appointments. Students see them and are notified when anything changes."
+        },
+        {
+          "q": "How do we start?",
+          "a": "Write to us. In a demo we show the platform using your processes and discuss setting up your own installation."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ready to bring order to your consultancy?",
+      "text": "Show us your processes, and we'll show you how they look in one system.",
+      "primary": "Request a demo"
+    },
+    "footer": {
+      "impressum": "Legal notice (Impressum)",
+      "datenschutz": "Privacy",
+      "agb": "Terms",
+      "language": "Language",
+      "copyright": "© 2026 Akkus Studio · Helmsweg 30, 21073 Hamburg"
+    }
   }
 }

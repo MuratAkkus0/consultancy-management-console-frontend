@@ -4,13 +4,8 @@ const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL?.replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  async redirects() {
-    return [
-      // There is no public landing page; the dashboard guard routes visitors
-      // to the login page or to their role's home.
-      { source: "/", destination: "/dashboard", permanent: false },
-    ];
-  },
+  // `/` is the public marketing landing page (app/(marketing)/page.tsx). It
+  // redirects to /dashboard itself when NEXT_PUBLIC_MARKETING_LANDING=false.
   async headers() {
     return [
       {

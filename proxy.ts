@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE } from "./i18n/config";
-import { pickLocaleFromAcceptLanguage } from "./i18n/negotiate";
+import { MARKETING_LANG_PARAM, decideProxyLocale } from "./i18n/marketing-locale";
 
 /**
  * Detects a first-time visitor's preferred locale from the `Accept-Language`
@@ -8,21 +8,29 @@ import { pickLocaleFromAcceptLanguage } from "./i18n/negotiate";
  * server renders pick the right dictionary on the very first request.
  *
  * No-op when the cookie is already present — the user's explicit choice from
- * the footer language switcher always wins over header heuristics.
+ * the language switcher always wins over header heuristics. The marketing page
+ * at `/` additionally accepts `?lang=de|en|tr` (its hreflang URLs) and falls
+ * back to German instead of the product default; see `decideProxyLocale`.
  */
 export function proxy(request: NextRequest): NextResponse {
-  if (request.cookies.has(LOCALE_COOKIE)) {
+  const locale = decideProxyLocale({
+    pathname: request.nextUrl.pathname,
+    cookieLocale: request.cookies.get(LOCALE_COOKIE)?.value,
+    langParam: request.nextUrl.searchParams.get(MARKETING_LANG_PARAM),
+    acceptLanguage: request.headers.get("accept-language"),
+  });
+
+  if (!locale) {
     return NextResponse.next();
   }
 
-  const detected = pickLocaleFromAcceptLanguage(
-    request.headers.get("accept-language"),
-  );
-
-  const response = NextResponse.next();
+  // Forward the cookie to this very render too, so the first response is
+  // already in the chosen language.
+  request.cookies.set(LOCALE_COOKIE, locale);
+  const response = NextResponse.next({ request: { headers: request.headers } });
   response.cookies.set({
     name: LOCALE_COOKIE,
-    value: detected,
+    value: locale,
     path: "/",
     maxAge: 60 * 60 * 24 * 365,
     sameSite: "lax",
