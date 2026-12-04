@@ -1,39 +1,96 @@
 import type { ReactNode } from "react";
-import { list, paragraphs, str } from "@/lib/site-content/read";
+import { list, str } from "@/lib/site-content/read";
 import type { PageContent } from "@/lib/site-content/types";
 import { ContentBanner } from "./common";
 
 // impressum / datenschutz / agb: `{ header, sections: [{ title, content }] }`.
-// `content` is plain text: lines starting with "- " become a list, the rest
-// paragraphs. Email addresses become mailto links; other content stays plain text.
+// `content` is plain text with a small, safe subset of Markdown: lines starting
+// with "- " become a list, consecutive lines starting with "|" a table (the
+// "|---|" separator row is skipped), `**bold**` and `` `code` `` are styled, and
+// email addresses become mailto links. A blank line ends a list. Everything is
+// rendered as React text nodes, never as HTML.
+
+const EMAIL = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi;
 
 function renderInline(text: string): ReactNode[] {
-  return text.split(/([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi).map((part, i) =>
-    /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(part) ? (
-      <a key={i} href={`mailto:${part}`} className="underline underline-offset-2">{part}</a>
-    ) : part,
+  return text.split(INLINE).map((part, i) => {
+    if (part.length > 4 && part.startsWith("**") && part.endsWith("**")) {
+      return <strong key={i} className="font-semibold text-ink">{part.slice(2, -2)}</strong>;
+    }
+    if (part.length > 2 && part.startsWith("`") && part.endsWith("`")) {
+      return <code key={i} className="rounded bg-line/40 px-1 text-[0.9em]">{part.slice(1, -1)}</code>;
+    }
+    if (EMAIL.test(part)) {
+      return <a key={i} href={`mailto:${part}`} className="underline underline-offset-2">{part}</a>;
+    }
+    return part;
+  });
+}
+
+function tableCells(row: string): string[] {
+  return row.replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
+}
+
+const isSeparatorRow = (row: string) => /^\|[\s|:-]+\|$/.test(row);
+
+function renderTable(rows: string[], key: string): ReactNode {
+  const [head, ...body] = rows.filter((row) => !isSeparatorRow(row));
+  return (
+    <div key={key} className="mb-4 overflow-x-auto">
+      <table className="w-full border-collapse text-left text-sm text-muted">
+        <thead>
+          <tr>
+            {tableCells(head).map((cell, c) => (
+              <th key={c} className="border-b border-line px-3 py-2 font-semibold text-ink">{renderInline(cell)}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {body.map((row, r) => (
+            <tr key={r}>
+              {tableCells(row).map((cell, c) => (
+                <td key={c} className="border-b border-line px-3 py-2 align-top leading-relaxed">{renderInline(cell)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
 function renderText(text: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   let items: string[] = [];
+  let rows: string[] = [];
   const flush = () => {
-    if (!items.length) return;
-    nodes.push(
-      <ul key={`ul-${nodes.length}`} className="mb-4 list-disc space-y-1 pl-6 text-muted">
-        {items.map((item, k) => (
-          <li key={k} className="leading-relaxed">
-            {renderInline(item)}
-          </li>
-        ))}
-      </ul>,
-    );
-    items = [];
+    if (items.length) {
+      nodes.push(
+        <ul key={`ul-${nodes.length}`} className="mb-4 list-disc space-y-1 pl-6 text-muted">
+          {items.map((item, k) => (
+            <li key={k} className="leading-relaxed">
+              {renderInline(item)}
+            </li>
+          ))}
+        </ul>,
+      );
+      items = [];
+    }
+    if (rows.length) {
+      nodes.push(renderTable(rows, `table-${nodes.length}`));
+      rows = [];
+    }
   };
-  for (const line of paragraphs(text)) {
-    if (line.startsWith("- ")) {
+  for (const line of text.split("\n").map((l) => l.trim())) {
+    if (!line) {
+      flush();
+    } else if (line.startsWith("- ")) {
+      if (rows.length) flush();
       items.push(line.slice(2));
+    } else if (line.startsWith("|")) {
+      if (items.length) flush();
+      rows.push(line);
     } else {
       flush();
       nodes.push(

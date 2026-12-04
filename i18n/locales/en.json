@@ -62,14 +62,62 @@
   },
   "datenschutz": {
     "header": {
-      "badge": "Datenschutz",
-      "title": "Datenschutzerklärung",
-      "subtitle": "Informationen zum Schutz Ihrer personenbezogenen Daten"
+      "badge": "Privacy",
+      "title": "Privacy Policy",
+      "subtitle": "Last updated: December 2026"
     },
     "sections": [
       {
-        "title": "Organisation-specific text",
-        "content": "The content of this page is supplied by the organisation during setup."
+        "title": "1. Controller",
+        "content": "The controller responsible for processing personal data on this website is:\n\nMurat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland\nEmail: murat.akkus@mail.akkusstudio.com\n\nYou can reach us at this address with questions about data protection and to exercise your rights. No data protection officer has been appointed under Art. 37 GDPR and § 38 BDSG, because the legal requirements for doing so are not met."
+      },
+      {
+        "title": "2. Overview",
+        "content": "This website is aimed at businesses and commercial customers (B2B). We process personal data to operate and secure the website, for privacy-friendly audience measurement, to handle enquiries and to provide customer accounts. Fonts are loaded locally from our server; no content from third-party providers such as Google Fonts is embedded."
+      },
+      {
+        "title": "3. Provision of the website and server logs",
+        "content": "When you visit the website, we process connection and request data such as your IP address, the requested URL, the time and your browser identifier. The display language may be determined from the language setting sent by your browser.\n\n- **Purpose and legal basis:** Delivery, stability, protection against attacks and error analysis. The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is the secure and functional operation of the website.\n- **Hosting:** The website and platform run on a server operated by netcup GmbH in Germany. netcup processes the data as a processor on the basis of a contract under Art. 28 GDPR.\n- **Cloudflare:** For the main domain and www, we use the content delivery and security network of Cloudflare, Inc. (USA) or Cloudflare Germany GmbH. Requests are routed through Cloudflare servers, which process connection data to deliver the website and to defend against attacks. Cloudflare stores this data according to its own retention periods and acts as a processor under the Cloudflare Data Processing Addendum.\n- **Logs:** Our web server does not keep access logs. Technical error and application logs (including the HTTP method, sanitised URL, status code and response time) are stored in the system journal and automatically overwritten once the storage limit is reached, at the latest after about one month."
+      },
+      {
+        "title": "4. Audience measurement with Cloudflare Web Analytics",
+        "content": "We use Cloudflare Web Analytics to evaluate page views and loading times of our website statistically. For this, a small script is loaded that sends technical performance data (e.g. loading times, the page visited, referrer, browser type) to Cloudflare. Cloudflare Web Analytics does not set cookies, does not use local storage and does not build profiles across websites; IP addresses are not used to recognise visitors.\n\n- **Purpose and legal basis:** Improving the content and performance of the website. The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is a website that meets users' needs and works without technical errors.\n- **Objection:** You can object to the measurement at any time (Section 11) or block the script in your browser or with a content blocker."
+      },
+      {
+        "title": "5. Cookies and storage in the browser",
+        "content": "Under § 25(1) TDDDG, storing information on your device or accessing it generally requires your consent. Under § 25(2) no. 2 TDDDG, storage that is strictly necessary to provide a service you have expressly requested is exempt. We only use such technically necessary entries:\n\n| Name | Type | Purpose and duration |\n|---|---|---|\n| `NEXT_LOCALE` | Cookie | Stores the display language you selected or that your browser sent, so the website is shown in your language. Duration: 365 days. |\n| `better-auth.session_token` / `__Secure-better-auth.session_token` | Cookie | Keeps you signed in to the customer area. Set only after you sign in. Duration: 7 days, extended when you use the service. |\n| `pwa-install-v1` | Local Storage | Remembers whether the app installation notice was dismissed or the app was installed, so the notice does not appear again. Remains stored until you delete your browser data. |\n| Service Worker (`/sw.js`) | Browser registration | Enables use as an installable web app and the receipt of push notifications. Remains registered until you remove it in your browser. |\n\n**Push notifications:** Push is set up only if you enable it in the customer area and allow it in your browser. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG). For this, we store your browser's delivery endpoint, the subscription keys and timestamps. Delivery takes place through the push service of your browser vendor (e.g. Google, Mozilla, Apple). You can withdraw your consent at any time by disabling push in the customer area or revoking the permission in your browser; we then delete the subscription, or at the latest when the push service reports it as invalid.\n\nYou can delete cookies and website data in your browser at any time."
+      },
+      {
+        "title": "6. Contact and demo request by email",
+        "content": "The \"Request a demo\" buttons and the contact form open your own email program with a prepared message. We receive your details only when you send the email. We then process your email address, your name and the information in your message (e.g. company, phone number, request) as well as the technical data of the email (headers, time).\n\n- **Purpose:** Handling and answering your enquiry, arranging a demo, preparing a contract. Your enquiry is read and answered by people; no automated decision-making takes place.\n- **Legal basis:** Art. 6(1)(b) GDPR, insofar as you yourself are a potential contracting party. For enquiries from employees or representatives of a company, Art. 6(1)(f) GDPR; our legitimate interest is handling business enquiries.\n- **Email service providers:** Incoming emails are received and stored by AgentMail (USA); they are received via Amazon Simple Email Service in the USA. To send emails, we also use Brevo (Sendinblue SAS, France). Both act as processors.\n- **Retention period:** We store your enquiry and the related correspondence for up to 12 months after the last message. If a contract is concluded, we store it for the duration of the business relationship. Where statutory retention obligations apply (e.g. for commercial and business letters under § 257 HGB, § 147 AO), we store the documents concerned until those obligations expire (Art. 6(1)(c) GDPR)."
+      },
+      {
+        "title": "7. Registration and sign-in (customer account)",
+        "content": "You can create a customer account to use the platform. In doing so, we process:\n- Name, email address and password; we store the password only as a cryptographic hash.\n- Session data at every sign-in: session identifier, IP address, browser identifier, time and expiry time.\n- Emails to confirm your registration and to reset your password, which we send via Brevo from the address no-reply@akkusstudio.com.\n- To protect against misuse, we limit the number of sign-in attempts; the IP address is used briefly for this purpose.\n\n- **Purpose:** Providing the customer account and the platform, account security.\n- **Legal basis:** Art. 6(1)(b) GDPR, insofar as you yourself are a contracting party. If you use the platform as an employee of a customer, Art. 6(1)(f) GDPR; our legitimate interest is performing the contract with your employer. For security measures (session data, limiting sign-in attempts), Art. 6(1)(f) GDPR.\n- **Storage location:** Account data is held in our database on the server at netcup in Germany. We store uploaded documents and encrypted backups with Amazon Web Services (Amazon Web Services EMEA SARL) in the Frankfurt am Main region.\n- **Retention period:** Sessions end after 7 days without use. When an account is closed, we delete sessions and push subscriptions, anonymise profile and access data and delete the related documents; older document versions are removed after 27 days at the latest. Backups are deleted automatically after 14 days. We retain invoices in accordance with the statutory periods (Art. 6(1)(c) GDPR).\n- **Data of organisation customers:** Where we process data on behalf of an organisation customer (e.g. content uploaded by that customer), the customer is the controller and we act as a processor under a contract pursuant to Art. 28 GDPR. In that case, please direct your requests to the customer concerned."
+      },
+      {
+        "title": "8. Recipients and processors",
+        "content": "| Service provider | Task |\n|---|---|\n| netcup GmbH, Germany | Server hosting |\n| Cloudflare, Inc., USA | Delivery, security and audience measurement for the main domain |\n| Amazon Web Services EMEA SARL, Luxembourg | Storage of documents and backups (Frankfurt), email receipt (USA) |\n| AgentMail, USA | Receipt and storage of incoming emails |\n| Sendinblue SAS (Brevo), France | Sending emails |\n\nData processing agreements under Art. 28 GDPR are in place with all service providers. Data is passed on to other third parties only if we are legally obliged to do so."
+      },
+      {
+        "title": "9. Transfers to third countries",
+        "content": "With Cloudflare, Amazon Web Services and AgentMail, data may be transferred to the USA or accessed from there. Transfers are based on the European Commission's adequacy decision for the EU-US Data Privacy Framework (Art. 45 GDPR), insofar as the recipient is certified under it, and otherwise on the EU Standard Contractual Clauses (Art. 46(2)(c) GDPR). You can obtain a copy of the Standard Contractual Clauses on request at the email address given above."
+      },
+      {
+        "title": "10. Obligation to provide data",
+        "content": "You are not legally or contractually obliged to provide us with data. However, without the connection data transmitted for technical reasons we cannot display the website to you, without your email address we cannot answer your enquiry, and without registration we cannot provide the platform."
+      },
+      {
+        "title": "11. Your rights",
+        "content": "You have the following rights:\n- access to your data stored by us (Art. 15 GDPR),\n- rectification of inaccurate data (Art. 16 GDPR),\n- erasure (Art. 17 GDPR),\n- restriction of processing (Art. 18 GDPR),\n- data portability (Art. 20 GDPR),\n- withdrawal of consent you have given, with effect for the future (Art. 7(3) GDPR).\n\n**Right to object (Art. 21 GDPR):** Where we process data on the basis of Art. 6(1)(f) GDPR, you may object at any time on grounds relating to your particular situation. We will then no longer process the data unless we can demonstrate compelling legitimate grounds that override your interests, or the processing serves the establishment, exercise or defence of legal claims.\n\nTo exercise your rights, an email to murat.akkus@mail.akkusstudio.com is sufficient."
+      },
+      {
+        "title": "12. Right to lodge a complaint",
+        "content": "You have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR). The authority responsible for us is:\n\nDer Hamburgische Beauftragte für Datenschutz und Informationsfreiheit (HmbBfDI)\nLudwig-Erhard-Straße 22, 7. OG\n20459 Hamburg\nhttps://datenschutz-hamburg.de"
+      },
+      {
+        "title": "13. Changes",
+        "content": "We update this privacy policy when the website or our service providers change. The version published here applies."
       }
     ]
   },
