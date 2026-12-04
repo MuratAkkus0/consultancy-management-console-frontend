@@ -1130,7 +1130,8 @@
       "load": "Could not load the content.",
       "save": "Could not save.",
       "preview": "Could not load the preview.",
-      "unknownPage": "Unknown page."
+      "unknownPage": "Unknown page.",
+      "listUnavailable": "The content service did not answer (HTTP {status}). The pages are listed, but their status is unknown and changes cannot be saved until the backend is updated."
     },
     "editor": {
       "locale": "Language",
