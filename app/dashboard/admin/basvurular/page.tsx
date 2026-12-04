@@ -20,6 +20,7 @@ import {
   type ApiApplication,
 } from "@/lib/api/applications";
 import { ApiError } from "@/lib/api/client";
+import { getFormErrorSummary, type FormErrorTranslator } from "@/lib/formErrors";
 import AdvisorApplicationForm from "@/components/dashboard/AdvisorApplicationForm";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { toast, Toaster } from "@/components/Toast";
@@ -45,7 +46,25 @@ const API_STATUS_FILTER: Record<string, string> = {
   rejected: "rejected",
 };
 
+// Labels of the edit form's fields, used when the API rejects one of them.
+const APPLICATION_LABELS: Record<string, string> = {
+  studentId: "Öğrenci",
+  title: "Başlık",
+  universityName: "Kurum",
+  targetProgram: "Program",
+  targetCity: "Lokasyon",
+  status: "Durum",
+};
+
+// "Could not update." plus what the API said, field errors listed readably.
+function describeError(err: unknown, fallback: string, tf: FormErrorTranslator): string {
+  if (!(err instanceof ApiError)) return fallback;
+  const summary = getFormErrorSummary(err, { t: tf, fallback, labels: APPLICATION_LABELS });
+  return summary === fallback ? fallback : `${fallback} ${summary}`;
+}
+
 export default function AdminApplicationsPage() {
+  const tf = useTranslations("formErrors");
   const t = useTranslations("applications");
   const LIMIT = 20;
   const [apps, setApps] = useState<ApiApplication[]>([]);
@@ -116,7 +135,7 @@ export default function AdminApplicationsPage() {
       toast("success", "Başvuru güncellendi.");
     } catch (err) {
       console.error("Failed to update application:", err);
-      toast("error", err instanceof ApiError ? `Başvuru güncellenemedi (${err.status}: ${err.message}).` : "Başvuru güncellenemedi.");
+      toast("error", describeError(err, "Başvuru güncellenemedi.", tf));
     } finally {
       setSaving(false);
     }
@@ -133,7 +152,7 @@ export default function AdminApplicationsPage() {
       toast("success", "Başvuru silindi.");
     } catch (err) {
       console.error("Failed to delete application:", err);
-      toast("error", err instanceof ApiError ? `Başvuru silinemedi (${err.status}: ${err.message}).` : "Başvuru silinemedi.");
+      toast("error", describeError(err, "Başvuru silinemedi.", tf));
     } finally {
       setDeleting(false);
     }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Save, Send, Undo2 } from "lucide-react";
 import { useLocale, useTranslations } from "@/i18n/client";
+import { getFormErrorSummary } from "@/lib/formErrors";
 import { ApiError } from "@/lib/api/client";
 import {
   createBlogPost,
@@ -105,6 +106,7 @@ const inputClass =
 
 export default function BlogPostForm({ postId }: { postId?: string }) {
   const t = useTranslations("siteContent");
+  const tf = useTranslations("formErrors");
   const { locale: uiLocale } = useLocale();
   const router = useRouter();
   const [values, setValues] = useState<BlogFormValues>(EMPTY_BLOG_FORM);
@@ -171,7 +173,7 @@ export default function BlogPostForm({ postId }: { postId?: string }) {
       if (e instanceof ApiError && e.status === 409) {
         setErrors({ slug: "validation.slugTaken" });
       } else {
-        setError(e instanceof Error && e.message ? e.message : t("errors.save"));
+        setError(getFormErrorSummary(e, { t: tf, fallback: t("errors.save") }));
       }
     } finally {
       setBusy(false);
@@ -187,7 +189,7 @@ export default function BlogPostForm({ postId }: { postId?: string }) {
       setPost(saved);
       setNotice(t("editor.unpublished"));
     } catch (e) {
-      setError(e instanceof Error && e.message ? e.message : t("errors.save"));
+      setError(getFormErrorSummary(e, { t: tf, fallback: t("errors.save") }));
     } finally {
       setBusy(false);
     }

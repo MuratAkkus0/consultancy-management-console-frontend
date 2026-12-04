@@ -76,6 +76,22 @@ export interface FormErrorSummaryOptions {
 }
 
 /**
+ * A readable name for a field path the form has no label for:
+ * "content.sections.0.ctaLabel" → "Content › Sections #1 › Cta label".
+ */
+export function humanizeField(path: string): string {
+  return path
+    .split(".")
+    .map((part) => {
+      if (/^\d+$/.test(part)) return `#${Number(part) + 1}`;
+      const words = part.replace(/([a-z\d])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").toLowerCase();
+      return words.charAt(0).toUpperCase() + words.slice(1);
+    })
+    .join(" › ")
+    .replace(/ › #/g, " #");
+}
+
+/**
  * The text shown above the form. Never the bare "Validation failed": when the
  * fields are marked inline it asks the user to fix them; otherwise it lists
  * each field with its message.
@@ -93,7 +109,7 @@ export function getFormErrorSummary(err: unknown, options: FormErrorSummaryOptio
     const lines = hidden.map((e) => {
       const message = localizeFieldError(e, t);
       if (!e.field) return message;
-      return `${labels[e.field] ?? e.field}: ${message}`;
+      return `${labels[e.field] ?? humanizeField(e.field)}: ${message}`;
     });
     const list = [...new Set(lines)].join(" ");
     if (hidden.length === fieldErrors.length) {

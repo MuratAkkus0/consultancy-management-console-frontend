@@ -7,6 +7,7 @@ import {
   getFieldErrors,
   getFormErrorSummary,
   hasFieldErrors,
+  humanizeField,
   localizeFieldError,
   omitBlank,
   requiredFieldErrors,
@@ -127,6 +128,21 @@ describe("getFormErrorSummary", () => {
     expect(getFormErrorSummary(new ApiError(409, "Slug already used."), options)).toBe("Slug already used.");
     expect(getFormErrorSummary(new ApiError(500, ""), options)).toBe("Could not save.");
     expect(getFormErrorSummary(new TypeError("Failed to fetch"), options)).toBe("Could not save.");
+  });
+});
+
+describe("humanizeField", () => {
+  it("turns a field path into words", () => {
+    expect(humanizeField("courseName")).toBe("Course name");
+    expect(humanizeField("content.sections.0.ctaLabel")).toBe("Content › Sections #1 › Cta label");
+    expect(humanizeField("first_name")).toBe("First name");
+  });
+
+  it("is used in the summary when the form has no label for a field", () => {
+    const err = validationError(required("user.firstName"));
+    expect(getFormErrorSummary(err, { t: tEn, fallback: "x" })).toBe(
+      "Please check the following: User › First name: This field is required."
+    );
   });
 });
 

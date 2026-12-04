@@ -5,10 +5,16 @@ import { GraduationCap, Clock, Calendar, Users, ExternalLink, Save, Link as Link
 import { loadMyCourses } from "@/lib/courseStore";
 import { updateCourse } from "@/lib/api/courses";
 import { ApiError } from "@/lib/api/client";
+import { useTranslations } from "@/i18n/client";
+import { FieldError, fieldAria, fieldBorder } from "@/components/FieldError";
+import { getFieldErrors, getFormErrorSummary } from "@/lib/formErrors";
 import type { ApiCourse } from "@/types/crm";
 import PageTitle from "@/app/dashboard/_component/PageTitle";
 
+const LINK_LABELS: Record<string, string> = { meetingLink: "Toplantı Linki" };
+
 export default function AdvisorCoursesPage() {
+  const tf = useTranslations("formErrors");
   const [courses, setCourses] = useState<ApiCourse[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -16,6 +22,7 @@ export default function AdvisorCoursesPage() {
   const [linkValue, setLinkValue] = useState("");
   const [savingLink, setSavingLink] = useState(false);
   const [successMsg, setSuccessMsg] = useState("");
+  const [linkError, setLinkError] = useState("");
 
   useEffect(() => {
     loadMyCourses(1, 100)
@@ -24,19 +31,38 @@ export default function AdvisorCoursesPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  const startEditLink = (course: ApiCourse) => {
+    setEditingLink(course.id);
+    setLinkValue(course.meetingLink || "");
+    setLinkError("");
+  };
+
   const handleSaveLink = async (courseId: string) => {
+    const link = linkValue.trim();
+    // The API only accepts a full URL here; an empty value cannot be saved.
+    if (!link) {
+      setLinkError(tf("rules.required"));
+      return;
+    }
     setSavingLink(true);
     setError("");
+    setLinkError("");
     try {
-      await updateCourse(courseId, { meetingLink: linkValue || undefined });
+      await updateCourse(courseId, { meetingLink: link });
       setCourses((prev) =>
-        prev.map((c) => (c.id === courseId ? { ...c, meetingLink: linkValue } : c))
+        prev.map((c) => (c.id === courseId ? { ...c, meetingLink: link } : c))
       );
       setEditingLink(null);
       setSuccessMsg("Toplantı linki güncellendi.");
       setTimeout(() => setSuccessMsg(""), 3000);
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Güncelleme başarısız.");
+      const fieldErrors = getFieldErrors(e, tf);
+      setLinkError(fieldErrors.meetingLink ?? "");
+      setError(
+        fieldErrors.meetingLink
+          ? ""
+          : getFormErrorSummary(e, { t: tf, fallback: "Güncelleme başarısız.", shownFields: ["meetingLink"], labels: LINK_LABELS })
+      );
     } finally {
       setSavingLink(false);
     }
@@ -139,9 +165,11 @@ export default function AdvisorCoursesPage() {
                       <input
                         type="url"
                         value={linkValue}
-                        onChange={(e) => setLinkValue(e.target.value)}
+                        onChange={(e) => { setLinkValue(e.target.value); setLinkError(""); }}
                         placeholder="https://zoom.us/j/..."
-                        className="flex-1 px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                        aria-label="Toplantı Linki"
+                        className={`flex-1 px-3 py-1.5 border rounded-lg text-sm focus:outline-none focus:ring-2 ${fieldBorder(!!linkError)}`}
+                        {...fieldAria(`meetingLink-${course.id}-error`, linkError)}
                         autoFocus
                       />
                     ) : (
@@ -163,13 +191,16 @@ export default function AdvisorCoursesPage() {
                     </button>
                   ) : (
                     <button
-                      onClick={() => { setEditingLink(course.id); setLinkValue(course.meetingLink || ""); }}
+                      onClick={() => startEditLink(course)}
                       className="shrink-0 text-xs text-orange-600 hover:text-orange-700 font-medium"
                     >
                       Düzenle
                     </button>
                   )}
                 </div>
+                {editingLink === course.id && (
+                  <FieldError id={`meetingLink-${course.id}-error`} message={linkError} />
+                )}
                 {course.meetingLink && editingLink !== course.id && (
                   <a
                     href={course.meetingLink}

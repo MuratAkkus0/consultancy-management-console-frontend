@@ -2,6 +2,7 @@ import "@testing-library/jest-dom";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import ContentPermissionSwitch from "./ContentPermissionSwitch";
 import * as siteContentApi from "@/lib/api/siteContent";
+import { ApiError } from "@/lib/api/client";
 
 const translate = (key: string) => key;
 jest.mock("@/i18n/client", () => ({ useTranslations: () => translate }));
@@ -38,11 +39,18 @@ describe("ContentPermissionSwitch", () => {
   });
 
   it("keeps the state and shows the error when the request fails", async () => {
-    api.setConsultantContentPermission.mockRejectedValue(new Error("Forbidden"));
+    api.setConsultantContentPermission.mockRejectedValue(new ApiError(403, "Forbidden"));
     const onChange = jest.fn();
     render(<ContentPermissionSwitch consultantUserId="u2" viewerRole="admin" viewerUserId="u1" checked onChange={onChange} />);
     fireEvent.click(screen.getByRole("switch"));
     expect(await screen.findByRole("alert")).toHaveTextContent("Forbidden");
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("shows its own message instead of a network error's text", async () => {
+    api.setConsultantContentPermission.mockRejectedValue(new TypeError("Failed to fetch"));
+    render(<ContentPermissionSwitch consultantUserId="u2" viewerRole="admin" viewerUserId="u1" checked onChange={() => {}} />);
+    fireEvent.click(screen.getByRole("switch"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("contentPermissionError");
   });
 });
