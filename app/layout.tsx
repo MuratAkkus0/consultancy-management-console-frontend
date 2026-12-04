@@ -7,7 +7,7 @@ import { getLocale, getTranslations } from "@/i18n/server";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "@/i18n/config";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 import PwaInstallPrompt from "@/components/PwaInstallPrompt";
-import { SITE_NAME, SITE_URL } from "@/lib/site-config";
+import { SITE_NAME, PUBLIC_SITE_URL } from "@/lib/site-config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
 
   return {
-    metadataBase: new URL(SITE_URL),
+    metadataBase: new URL(PUBLIC_SITE_URL),
     applicationName: SITE_NAME,
     manifest: "/manifest.webmanifest",
     appleWebApp: {
@@ -55,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
         (l) => OG_LOCALE_MAP[l],
       ),
       type: "website",
-      url: SITE_URL,
+      url: PUBLIC_SITE_URL,
     },
     twitter: {
       card: "summary",
@@ -84,14 +84,14 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     name: SITE_NAME,
-    url: SITE_URL,
+    url: PUBLIC_SITE_URL,
   };
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_NAME,
-    url: SITE_URL,
+    url: PUBLIC_SITE_URL,
     inLanguage: locale,
   };
 

@@ -7,7 +7,7 @@ import {
   CONTACT_EMAIL,
   DEMO_MAIL_SUBJECT,
   MARKETING_LANDING_FLAG,
-  SITE_URL,
+  PUBLIC_SITE_URL,
 } from "@/lib/site-config";
 import {
   buildContactHref,
@@ -41,7 +41,7 @@ const OG_LOCALE: Record<(typeof SUPPORTED_LOCALES)[number], string> = {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("landing");
   const locale = await getLocale();
-  const url = landingUrl(SITE_URL, locale);
+  const url = landingUrl(PUBLIC_SITE_URL, locale);
   const image = {
     url: ogImagePath(locale),
     width: 1200,
@@ -52,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: t("meta.title") },
     description: t("meta.description"),
-    alternates: { canonical: url, languages: landingAlternates(SITE_URL) },
+    alternates: { canonical: url, languages: landingAlternates(PUBLIC_SITE_URL) },
     openGraph: {
       type: "website",
       url,
@@ -88,7 +88,7 @@ export default async function LandingPage() {
   const contactHref = buildContactHref(CONTACT_EMAIL, DEMO_MAIL_SUBJECT);
 
   const jsonLd = buildLandingJsonLd({
-    siteUrl: SITE_URL,
+    siteUrl: PUBLIC_SITE_URL,
     locale,
     name: t("productName"),
     description: t("meta.description"),

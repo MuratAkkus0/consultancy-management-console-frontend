@@ -20,6 +20,17 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Environment
+
+See [`.env.example`](.env.example) for every variable. Two URLs matter most:
+
+| Variable | Used for | Production |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | App host; also the auth and API base (`lib/auth-client.ts`, `lib/api/client.ts`). | `https://app.akkusstudio.com` |
+| `NEXT_PUBLIC_PUBLIC_SITE_URL` | Public marketing host: canonical, `og:url`, `metadataBase`, hreflang, `sitemap.xml`, robots.txt `Sitemap:`. Optional; unset falls back to `NEXT_PUBLIC_SITE_URL`. | `https://akkusstudio.com` (default in `.github/workflows/deploy_vps.yml`, overridable with a repository variable) |
+
+Do not point `NEXT_PUBLIC_SITE_URL` at the public host: login and API calls would break.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

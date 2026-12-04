@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site-config";
+import { PUBLIC_SITE_URL } from "@/lib/site-config";
 import { PAGE_PATHS } from "./constants";
 import type { SitemapEntry } from "./types";
 
@@ -29,7 +29,7 @@ export function blogSitemapEntries(entries: SitemapEntry[]): MetadataRoute.Sitem
     if (!previous || updated > previous) latest.set(entry.slug, updated);
   }
   return [...latest].map(([slug, lastModified]) => ({
-    url: `${SITE_URL}/blog/${encodeURIComponent(slug)}`,
+    url: `${PUBLIC_SITE_URL}/blog/${encodeURIComponent(slug)}`,
     lastModified,
     changeFrequency: "monthly",
     priority: 0.6,
@@ -39,14 +39,14 @@ export function blogSitemapEntries(entries: SitemapEntry[]): MetadataRoute.Sitem
 export function buildSitemap(blog: SitemapEntry[], now = new Date()): MetadataRoute.Sitemap {
   return [
     ...CONTENT_PATHS.map((path) => ({
-      url: `${SITE_URL}${path}`,
+      url: `${PUBLIC_SITE_URL}${path}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
     ...blogSitemapEntries(blog),
     ...LEGAL_PATHS.map((path) => ({
-      url: `${SITE_URL}${path}`,
+      url: `${PUBLIC_SITE_URL}${path}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.3,

@@ -3,15 +3,15 @@
     "title": "{{siteName}} — Studienberatung im Ausland",
     "description": "Gestalten Sie Ihre Zukunft mit Studienberatung im Ausland, Visumunterstützung und Sprachkursen.",
     "impressum": {
-      "title": "Impressum | {{siteName}}",
+      "title": "Impressum",
       "description": null
     },
     "datenschutz": {
-      "title": "Datenschutzerklärung | {{siteName}}",
+      "title": "Datenschutzerklärung",
       "description": "Informationen zum Datenschutz bei {{siteName}}."
     },
     "agb": {
-      "title": "Allgemeine Geschäftsbedingungen | {{siteName}}",
+      "title": "Allgemeine Geschäftsbedingungen",
       "description": "Allgemeine Geschäftsbedingungen von {{siteName}}."
     }
   },

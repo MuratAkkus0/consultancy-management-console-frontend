@@ -6,7 +6,7 @@ import { ContentUnavailable } from "@/components/site-content/views/common";
 import { SLUG_PATTERN } from "@/lib/site-content/constants";
 import { fetchPublicBlogPost, fetchPublicPage } from "@/lib/site-content/public";
 import { NOINDEX, seoMetadata } from "@/lib/site-content/server";
-import { SITE_URL } from "@/lib/site-config";
+import { PUBLIC_SITE_URL } from "@/lib/site-config";
 
 export const revalidate = 60;
 
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       ...meta.openGraph,
       type: "article",
-      url: `${SITE_URL}/blog/${p.slug}`,
+      url: `${PUBLIC_SITE_URL}/blog/${p.slug}`,
       ...(p.publishedAt ? { publishedTime: p.publishedAt } : {}),
       ...(p.coverImageUrl ? { images: [{ url: p.coverImageUrl }] } : {}),
     },

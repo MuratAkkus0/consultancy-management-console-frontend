@@ -3,15 +3,15 @@
     "title": "{{siteName}} — Yurt Dışı Eğitim Danışmanlığı",
     "description": "Yurt dışı eğitim danışmanlığı, vize desteği ve dil kurslarıyla geleceğini şekillendir.",
     "impressum": {
-      "title": "Künye | {{siteName}}",
+      "title": "Künye",
       "description": null
     },
     "datenschutz": {
-      "title": "Gizlilik Politikası | {{siteName}}",
+      "title": "Gizlilik Politikası",
       "description": "Açıklama"
     },
     "agb": {
-      "title": "Genel İşlem Koşulları | {{siteName}}",
+      "title": "Genel İşlem Koşulları",
       "description": "Açıklama"
     }
   },

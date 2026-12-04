@@ -17,6 +17,30 @@ export const SITE_URL = value(
 ).replace(/\/$/, "");
 
 /**
+ * Public URL of the marketing site, when it is served from a different host
+ * than the app. Unset → {@link SITE_URL}, so local and staging behave as before.
+ */
+export function resolvePublicSiteUrl(
+  input: string | undefined,
+  siteUrl: string,
+): string {
+  return value(input, siteUrl).replace(/\/+$/, "");
+}
+
+/**
+ * Base URL for everything search engines see on the public pages: canonical,
+ * og:url, metadataBase, hreflang, sitemap.xml and the robots.txt `Sitemap:`
+ * line (AKK-439 item 1). Production: https://akkusstudio.com.
+ *
+ * Never use it for auth or API calls: those stay on `NEXT_PUBLIC_SITE_URL`
+ * (`lib/auth-client.ts`, `lib/api/client.ts`), which is the app host.
+ */
+export const PUBLIC_SITE_URL = resolvePublicSiteUrl(
+  process.env.NEXT_PUBLIC_PUBLIC_SITE_URL,
+  SITE_URL,
+);
+
+/**
  * Whether `/` renders the marketing landing page (default) or redirects to
  * the dashboard. Read through `isLandingEnabled` in `lib/landing.ts`.
  */

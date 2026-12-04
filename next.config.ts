@@ -4,6 +4,8 @@ const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL?.replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // No `X-Powered-By: Next.js` header (AKK-439 item 3).
+  poweredByHeader: false,
   // `/` is the public marketing landing page (app/(marketing)/page.tsx). It
   // redirects to /dashboard itself when NEXT_PUBLIC_MARKETING_LANDING=false.
   // It is the only home page: the old CMS page at /home permanently (308)

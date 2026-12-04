@@ -48,3 +48,9 @@ describe("next.config redirects", () => {
     expect(await resolveRedirect("/services")).toBeNull();
   });
 });
+
+describe("next.config headers", () => {
+  it("disables the X-Powered-By header (AKK-439)", () => {
+    expect(nextConfig.poweredByHeader).toBe(false);
+  });
+});
