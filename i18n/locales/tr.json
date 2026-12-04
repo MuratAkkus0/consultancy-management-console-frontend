@@ -1499,5 +1499,32 @@
       "language": "Dil",
       "copyright": "© 2026 Akkus Studio · Helmsweg 30, 21073 Hamburg"
     }
+  },
+  "formErrors": {
+    "summary": "Lütfen işaretli alanları düzeltin.",
+    "summaryList": "Lütfen şunları kontrol edin: {list}",
+    "endBeforeStart": "Bitiş tarihi başlangıç tarihinden önce olamaz.",
+    "rules": {
+      "required": "Bu alan zorunludur.",
+      "too_short": "En az {min} karakter olmalıdır.",
+      "too_long": "En fazla {max} karakter olabilir.",
+      "too_small": "En az {min} olmalıdır.",
+      "greater_than": "{min} değerinden büyük olmalıdır.",
+      "too_big": "En fazla {max} olabilir.",
+      "less_than": "{max} değerinden küçük olmalıdır.",
+      "min_items": "En az {min} seçim yapın.",
+      "max_items": "En fazla {max} seçim yapın.",
+      "invalid_email": "Geçerli bir e-posta adresi girin.",
+      "invalid_url": "Geçerli bir bağlantı girin, örn. https://example.com.",
+      "invalid_date": "Geçerli bir tarih girin.",
+      "invalid_datetime": "Geçerli bir tarih ve saat girin.",
+      "invalid_time": "Geçerli bir saat girin.",
+      "invalid_phone": "Geçerli bir telefon numarası girin, örn. +491701234567.",
+      "invalid_option": "Geçerli bir seçenek seçin.",
+      "invalid_number": "Bir sayı girin.",
+      "invalid_type": "Bu değer geçersiz.",
+      "invalid_format": "Bu değerin biçimi geçersiz.",
+      "invalid": "Bu değer geçersiz."
+    }
   }
 }

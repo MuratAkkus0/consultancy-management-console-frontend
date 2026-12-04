@@ -2,16 +2,38 @@ const BASE_URL = ((typeof window !== "undefined"
   ? window.location.origin
   : process.env.NEXT_PUBLIC_SITE_URL) || process.env.NEXT_PUBLIC_BACKEND_URL || "").replace(/\/+$/, "");
 
+// One invalid field from a 400 validation response. `field` is the request
+// path joined with dots ("" = the request as a whole); `rule` + `params` let
+// the UI translate the message (see lib/formErrors.ts).
+export interface ApiFieldError {
+  field: string;
+  code?: string;
+  rule?: string;
+  params?: Record<string, string | number | boolean>;
+  message: string;
+}
+
 export class ApiError extends Error {
   status: number;
   issues?: unknown[];
+  fieldErrors?: ApiFieldError[];
 
-  constructor(status: number, message: string, issues?: unknown[]) {
+  constructor(status: number, message: string, issues?: unknown[], fieldErrors?: ApiFieldError[]) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.issues = issues;
+    this.fieldErrors = fieldErrors;
   }
+}
+
+function parseFieldErrors(raw: unknown): ApiFieldError[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const errors = raw.filter(
+    (e): e is ApiFieldError =>
+      !!e && typeof e === "object" && typeof e.field === "string" && typeof e.message === "string"
+  );
+  return errors.length > 0 ? errors : undefined;
 }
 
 // download-url answers 409 when the stored file no longer matches the confirmed
@@ -49,14 +71,15 @@ export async function apiFetch<T>(
   });
 
   if (!res.ok) {
-    let body: { error?: string; issues?: unknown[] } = {};
+    let body: { error?: string; message?: string; issues?: unknown[]; errors?: unknown } = {};
     try {
       body = await res.json();
     } catch {}
     throw new ApiError(
       res.status,
-      body.error ?? `Request failed (${res.status})`,
-      body.issues
+      body.error ?? body.message ?? `Request failed (${res.status})`,
+      body.issues,
+      parseFieldErrors(body.errors)
     );
   }
 

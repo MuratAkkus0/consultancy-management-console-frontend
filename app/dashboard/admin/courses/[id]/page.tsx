@@ -13,11 +13,39 @@ import {
 import { getAllStudents } from "@/lib/adminStore";
 import { getConsultants } from "@/lib/api/users";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
-import { ApiError } from "@/lib/api/client";
+import { useTranslations } from "@/i18n/client";
+import { FieldError, fieldAria, fieldBorder } from "@/components/FieldError";
+import {
+  getFieldErrors,
+  getFormErrorSummary,
+  hasFieldErrors,
+  requiredFieldErrors,
+  type FieldErrors,
+} from "@/lib/formErrors";
 import type { ApiCourse } from "@/types/crm";
 import PageTitle from "@/app/dashboard/_component/PageTitle";
 
+const EDIT_FIELDS = [
+  "courseName", "level", "startDate", "endDate", "schedule", "courseDescription", "consultantNotes",
+] as const;
+
+const LABELS: Record<string, string> = {
+  courseName: "Kurs Adı",
+  level: "Seviye",
+  startDate: "Başlangıç",
+  endDate: "Bitiş",
+  schedule: "Program / Schedule",
+  courseDescription: "Açıklama",
+  consultantNotes: "Danışman Notları",
+  consultantId: "Danışman",
+  meetingLink: "Toplantı Linki",
+};
+
+const editInputClass = (invalid: boolean) =>
+  `w-full px-3 py-1.5 border rounded-lg text-sm focus:outline-none focus:ring-2 ${fieldBorder(invalid)}`;
+
 export default function CourseDetailPage() {
+  const tf = useTranslations("formErrors");
   const params = useParams();
   const router = useRouter();
   const courseId = params.id as string;
@@ -40,6 +68,7 @@ export default function CourseDetailPage() {
     meetingLink: "",
   });
   const [saving, setSaving] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
   const [consultants, setConsultants] = useState<Array<{ id: string; firstName: string; lastName: string }>>([]);
   const [students, setStudents] = useState<Array<{ id: string; userId: string; firstName: string; lastName: string; email: string; passportNumber: string }>>([]);
@@ -67,7 +96,7 @@ export default function CourseDetailPage() {
           meetingLink: data.meetingLink || "",
         });
       } catch (e) {
-        if (!cancelled) setError(e instanceof ApiError ? e.message : "Kurs yüklenemedi.");
+        if (!cancelled) setError(getFormErrorSummary(e, { fallback: "Kurs yüklenemedi." }));
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -161,12 +190,31 @@ export default function CourseDetailPage() {
         s.email.toLowerCase().includes(studentSearch.toLowerCase()))
   );
 
+  const updateField = (key: keyof typeof form, value: string) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    setFieldErrors((prev) => {
+      if (!(key in prev)) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  };
+
   const handleSaveCourse = async () => {
+    const missing = requiredFieldErrors(form, ["courseName"], tf);
+    if (form.startDate && form.endDate && form.endDate < form.startDate) {
+      missing.endDate = tf("endBeforeStart");
+    }
+    setFieldErrors(missing);
+    if (hasFieldErrors(missing)) {
+      setError(tf("summary"));
+      return;
+    }
     setSaving(true);
     setError("");
     try {
       await updateCourse(courseId, {
-        courseName: form.courseName,
+        courseName: form.courseName.trim(),
         courseDescription: form.courseDescription || undefined,
         level: form.level || undefined,
         startDate: form.startDate || undefined,
@@ -180,7 +228,10 @@ export default function CourseDetailPage() {
       await refreshCourse();
       showSuccess("Kurs güncellendi.");
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Güncelleme başarısız.");
+      setFieldErrors(getFieldErrors(e, tf));
+      setError(
+        getFormErrorSummary(e, { t: tf, fallback: "Güncelleme başarısız.", shownFields: EDIT_FIELDS, labels: LABELS })
+      );
     } finally {
       setSaving(false);
     }
@@ -197,7 +248,10 @@ export default function CourseDetailPage() {
       await refreshCourse();
       showSuccess("Toplantı linki güncellendi.");
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Güncelleme başarısız.");
+      setFieldErrors(getFieldErrors(e, tf));
+      setError(
+        getFormErrorSummary(e, { t: tf, fallback: "Güncelleme başarısız.", shownFields: ["meetingLink"], labels: LABELS })
+      );
     } finally {
       setSaving(false);
     }
@@ -211,7 +265,7 @@ export default function CourseDetailPage() {
       showSuccess("Öğrenci kursa eklendi.");
     } catch (e) {
       console.error("[enroll] FAILED:", e);
-      setError(e instanceof ApiError ? e.message : "Öğrenci eklenemedi.");
+      setError(getFormErrorSummary(e, { t: tf, fallback: "Öğrenci eklenemedi.", labels: LABELS }));
     }
   };
 
@@ -223,7 +277,7 @@ export default function CourseDetailPage() {
       showSuccess("Öğrenci kurstan çıkarıldı.");
     } catch (e) {
       console.error("[unenroll] FAILED:", e);
-      setError(e instanceof ApiError ? e.message : "Öğrenci çıkarılamadı.");
+      setError(getFormErrorSummary(e, { t: tf, fallback: "Öğrenci çıkarılamadı.", labels: LABELS }));
     }
   };
 
@@ -234,7 +288,7 @@ export default function CourseDetailPage() {
       router.push("/dashboard/admin/courses");
     } catch (e) {
       setDeleteTarget(false);
-      setError(e instanceof ApiError ? e.message : "Silme başarısız.");
+      setError(getFormErrorSummary(e, { t: tf, fallback: "Silme başarısız.", labels: LABELS }));
     }
   };
 
@@ -245,7 +299,7 @@ export default function CourseDetailPage() {
       await refreshCourse();
       showSuccess("Danışman atandı.");
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Danışman atanamadı.");
+      setError(getFormErrorSummary(e, { t: tf, fallback: "Danışman atanamadı.", labels: LABELS }));
     }
   };
 
@@ -281,7 +335,7 @@ export default function CourseDetailPage() {
       )}
 
       {error && (
-        <div className="bg-red-50 text-red-700 text-sm font-medium px-4 py-3 rounded-xl">
+        <div role="alert" className="bg-red-50 text-red-700 text-sm font-medium px-4 py-3 rounded-xl">
           {error}
         </div>
       )}
@@ -316,12 +370,14 @@ export default function CourseDetailPage() {
               <input
                 type="text"
                 value={form.courseName}
-                onChange={(e) => setForm({ ...form, courseName: e.target.value })}
-                className="w-full px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                onChange={(e) => updateField("courseName", e.target.value)}
+                className={editInputClass(!!fieldErrors.courseName)}
+                {...fieldAria("courseName-error", fieldErrors.courseName)}
               />
             ) : (
               <p className="text-sm font-medium text-gray-900">{course.courseName}</p>
             )}
+            {editing && <FieldError id="courseName-error" message={fieldErrors.courseName} />}
           </div>
 
           <div>
@@ -330,13 +386,15 @@ export default function CourseDetailPage() {
               <input
                 type="text"
                 value={form.level}
-                onChange={(e) => setForm({ ...form, level: e.target.value })}
-                className="w-full px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                onChange={(e) => updateField("level", e.target.value)}
+                className={editInputClass(!!fieldErrors.level)}
+                {...fieldAria("level-error", fieldErrors.level)}
                 placeholder="A1, B2, IELTS..."
               />
             ) : (
               <p className="text-sm text-gray-900">{course.level || "–"}</p>
             )}
+            {editing && <FieldError id="level-error" message={fieldErrors.level} />}
           </div>
 
           <div>
@@ -345,12 +403,14 @@ export default function CourseDetailPage() {
               <input
                 type="date"
                 value={form.startDate}
-                onChange={(e) => setForm({ ...form, startDate: e.target.value })}
-                className="w-full px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                onChange={(e) => updateField("startDate", e.target.value)}
+                className={editInputClass(!!fieldErrors.startDate)}
+                {...fieldAria("startDate-error", fieldErrors.startDate)}
               />
             ) : (
               <p className="text-sm text-gray-900">{course.startDate || "–"}</p>
             )}
+            {editing && <FieldError id="startDate-error" message={fieldErrors.startDate} />}
           </div>
 
           <div>
@@ -359,12 +419,14 @@ export default function CourseDetailPage() {
               <input
                 type="date"
                 value={form.endDate}
-                onChange={(e) => setForm({ ...form, endDate: e.target.value })}
-                className="w-full px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                onChange={(e) => updateField("endDate", e.target.value)}
+                className={editInputClass(!!fieldErrors.endDate)}
+                {...fieldAria("endDate-error", fieldErrors.endDate)}
               />
             ) : (
               <p className="text-sm text-gray-900">{course.endDate || "–"}</p>
             )}
+            {editing && <FieldError id="endDate-error" message={fieldErrors.endDate} />}
           </div>
 
           <div className="md:col-span-2 lg:col-span-3">
@@ -373,13 +435,15 @@ export default function CourseDetailPage() {
               <input
                 type="text"
                 value={form.schedule}
-                onChange={(e) => setForm({ ...form, schedule: e.target.value })}
-                className="w-full px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                onChange={(e) => updateField("schedule", e.target.value)}
+                className={editInputClass(!!fieldErrors.schedule)}
+                {...fieldAria("schedule-error", fieldErrors.schedule)}
                 placeholder="Pazartesi-Cuma 18:00-20:00"
               />
             ) : (
               <p className="text-sm text-gray-900">{course.schedule || "–"}</p>
             )}
+            {editing && <FieldError id="schedule-error" message={fieldErrors.schedule} />}
           </div>
 
           <div className="md:col-span-2 lg:col-span-3">
@@ -388,12 +452,14 @@ export default function CourseDetailPage() {
               <textarea
                 rows={2}
                 value={form.courseDescription}
-                onChange={(e) => setForm({ ...form, courseDescription: e.target.value })}
-                className="w-full px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                onChange={(e) => updateField("courseDescription", e.target.value)}
+                className={editInputClass(!!fieldErrors.courseDescription)}
+                {...fieldAria("courseDescription-error", fieldErrors.courseDescription)}
               />
             ) : (
               <p className="text-sm text-gray-600">{course.courseDescription || "–"}</p>
             )}
+            {editing && <FieldError id="courseDescription-error" message={fieldErrors.courseDescription} />}
           </div>
 
           <div className="md:col-span-2 lg:col-span-3">
@@ -402,12 +468,14 @@ export default function CourseDetailPage() {
               <textarea
                 rows={2}
                 value={form.consultantNotes}
-                onChange={(e) => setForm({ ...form, consultantNotes: e.target.value })}
-                className="w-full px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                onChange={(e) => updateField("consultantNotes", e.target.value)}
+                className={editInputClass(!!fieldErrors.consultantNotes)}
+                {...fieldAria("consultantNotes-error", fieldErrors.consultantNotes)}
               />
             ) : (
               <p className="text-sm text-gray-600">{course.consultantNotes || "–"}</p>
             )}
+            {editing && <FieldError id="consultantNotes-error" message={fieldErrors.consultantNotes} />}
           </div>
         </div>
       </div>
@@ -444,9 +512,10 @@ export default function CourseDetailPage() {
           <input
             type="url"
             value={form.meetingLink}
-            onChange={(e) => setForm({ ...form, meetingLink: e.target.value })}
+            onChange={(e) => updateField("meetingLink", e.target.value)}
             placeholder="https://zoom.us/j/..."
-            className="flex-1 px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className={`flex-1 px-3 py-1.5 border rounded-lg text-sm focus:outline-none focus:ring-2 ${fieldBorder(!!fieldErrors.meetingLink)}`}
+            {...fieldAria("meetingLink-error", fieldErrors.meetingLink)}
           />
           <button
             onClick={handleSaveMeetingLink}
@@ -457,6 +526,7 @@ export default function CourseDetailPage() {
             Kaydet
           </button>
         </div>
+        <FieldError id="meetingLink-error" message={fieldErrors.meetingLink} />
         {course.meetingLink && (
           <a
             href={course.meetingLink}
