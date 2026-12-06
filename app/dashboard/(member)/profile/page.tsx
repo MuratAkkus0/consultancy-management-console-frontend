@@ -24,7 +24,8 @@ import {
   type ReferenceItem,
 } from "@/lib/api/me";
 import { getLanguages, type LanguageOption } from "@/lib/api/languages";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, type ApiFieldError } from "@/lib/api/client";
+import { getFormErrorSummary, localizeFieldError } from "@/lib/formErrors";
 import PageTitle from "@/app/dashboard/_component/PageTitle";
 import PushNotificationSetup from "@/components/dashboard/PushNotificationSetup";
 import { useSession } from "@/lib/auth-client";
@@ -286,12 +287,26 @@ function issueFieldLabel(
 function formatValidationIssues(
   issues: unknown[],
   t: TranslateFn,
-  tp: TranslateFn
+  tp: TranslateFn,
+  fieldErrors: ApiFieldError[] = [],
+  tf?: TranslateFn
 ): { messages: string[]; tab?: TabType } {
   const messages: string[] = [];
   let tab: TabType | undefined;
+  // The backend's per-field rule (same path, joined with dots) tells what is
+  // wrong more precisely than the raw zod issue.
+  const byField = new Map<string, ApiFieldError>();
+  for (const fe of fieldErrors) if (!byField.has(fe.field)) byField.set(fe.field, fe);
+  // Newer responses may carry only `errors`; rebuild issue paths from them.
+  const source: unknown[] =
+    issues.length > 0
+      ? issues
+      : fieldErrors.map((fe) => ({
+          path: fe.field ? fe.field.split(".").map((p) => (/^\d+$/.test(p) ? Number(p) : p)) : [],
+          message: fe.message,
+        }));
 
-  for (const raw of issues) {
+  for (const raw of source) {
     if (!raw || typeof raw !== "object") continue;
     const issue = raw as ValidationIssue;
     const path = Array.isArray(issue.path) ? issue.path : [];
@@ -307,8 +322,17 @@ function formatValidationIssues(
     if (!tab && sectionName) tab = ISSUE_TABS[sectionName] ?? "personal";
 
     const label = issueFieldLabel(field as string, sectionName, t, tp);
+    const fe = byField.get(path.join("."));
     let message: string;
-    if (
+    if (fe?.rule === "required") {
+      message = tp("validation.fieldRequired").replace("{field}", label);
+    } else if (fe?.rule === "invalid_url") {
+      message = tp("validation.invalidUrl").replace("{field}", label);
+    } else if (fe?.rule === "invalid_option") {
+      message = tp("validation.invalidValue").replace("{field}", label);
+    } else if (fe) {
+      message = `${label}: ${localizeFieldError(fe, tf)}`;
+    } else if (
       issue.code === "invalid_url" ||
       (issue.code === "invalid_string" && issue.validation === "url")
     ) {
@@ -710,16 +734,19 @@ export default function ProfilePage() {
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3000);
     } catch (err) {
-      if (
-        err instanceof ApiError &&
-        Array.isArray(err.issues) &&
-        err.issues.length > 0
-      ) {
-        const { messages, tab } = formatValidationIssues(err.issues, t, tp);
-        setSaveErrors(messages);
-        if (tab) setActiveTab(tab);
+      const issues = err instanceof ApiError && Array.isArray(err.issues) ? err.issues : [];
+      const fieldErrors = err instanceof ApiError ? err.fieldErrors ?? [] : [];
+      const formatted =
+        issues.length > 0 || fieldErrors.length > 0
+          ? formatValidationIssues(issues, t, tp, fieldErrors, tf)
+          : undefined;
+      if (formatted && formatted.messages.length > 0) {
+        setSaveErrors(formatted.messages);
+        if (formatted.tab) setActiveTab(formatted.tab);
       } else if (err instanceof ApiError) {
-        setSaveErrors([err.message]);
+        // Never the bare "Validation failed": the helper turns it into a
+        // readable sentence.
+        setSaveErrors([getFormErrorSummary(err, { t: tf, fallback: tp("validation.saveFailed") })]);
       } else {
         setSaveErrors([tp("validation.saveFailed")]);
       }
@@ -731,6 +758,7 @@ export default function ProfilePage() {
   const t = useTranslations("profilePage");
   const tp = t;
   const tOnb = useTranslations("onboarding");
+  const tf = useTranslations("formErrors");
 
   const statusLabels: Record<string, string> = {
     active: t("status.active"),

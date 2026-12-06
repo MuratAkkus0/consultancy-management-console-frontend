@@ -87,7 +87,7 @@ export default function ConversationList({
             placeholder="Mesajlarda ara..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-sm bg-gray-50 rounded-xl border border-gray-200 outline-none focus:border-brand-300 transition-colors"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-gray-50 rounded-xl border border-gray-200 focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors"
           />
         </div>
       </div>

@@ -12,6 +12,40 @@ import {
   getPreInterviewFromBackend,
   submitPreInterviewToAdmin,
 } from "@/lib/preInterviewStore";
+import { getFormErrorSummary } from "@/lib/formErrors";
+
+// API field (onboarding body, or /me's studentProfile/user) → onboarding.fields label key.
+const API_FIELD_LABEL_KEYS: Record<string, string> = {
+  firstName: "firstName",
+  lastName: "lastName",
+  birthDate: "birthDate",
+  phone: "phone",
+  email: "email",
+  nationality: "nationality",
+  countryOfResidence: "country",
+  cityOfResidence: "city",
+  currentEducationLevel: "educationStatus",
+  currentSchool: "school",
+  currentFieldOfStudy: "department",
+  graduationYear: "graduationYear",
+  gpa: "gpa",
+  hasGreenPassport: "hasGreenPassport",
+  passportValidity: "passportValidity",
+  schengenEntry: "schengenEntry",
+  schengen90DaysUsed: "schengen90DaysUsed",
+  targetCountries: "targetCountry",
+  targetEducationLevel: "targetEducationType",
+  preferedStartDate: "targetStartDate",
+  targetPrograms: "targetField",
+  previousAbroadExperience: "previousAbroadExperience",
+  financeSource: "fundingSource",
+  budgetRange: "monthlyBudget",
+  appliedVisaBefore: "previousVisaApplication",
+  visaRejectionReason: "visaRejectionReason",
+  currentlyInVisaProcess: "currentVisaProcess",
+  additionalInfo: "notes",
+  isDataProcessingAccepted: "consentText",
+};
 
 interface Props {
   open: boolean;
@@ -45,6 +79,18 @@ const FUNDING_OPTIONS = [
 export default function PreInterviewModal({ open, onClose, required = false }: Props) {
   const t = useTranslations("onboarding");
   const tCommon = useTranslations("general.common");
+  const tf = useTranslations("formErrors");
+
+  const apiFieldLabels = () => {
+    const labels: Record<string, string> = {};
+    for (const [field, key] of Object.entries(API_FIELD_LABEL_KEYS)) {
+      const label = t(`fields.${key}`);
+      labels[field] = label;
+      labels[`studentProfile.${field}`] = label;
+      labels[`user.${field}`] = label;
+    }
+    return labels;
+  };
   const router = useRouter();
 
   const [data, setData] = useState<PreInterviewData>(defaultPreInterview);
@@ -173,26 +219,9 @@ export default function PreInterviewModal({ open, onClose, required = false }: P
       }, 1500);
     } catch (e: unknown) {
       console.error("[onboarding submit error]", e);
-      let msg = t("errors.submitFailed");
-      if (e && typeof e === "object" && "status" in e) {
-        const apiErr = e as { status: number; message?: string; issues?: unknown[] };
-        console.error("[onboarding status]", apiErr.status);
-        if (apiErr.message) msg = `${t("errors.submitFailed")}: ${apiErr.message}`;
-        if (Array.isArray(apiErr.issues) && apiErr.issues.length > 0) {
-          const details = apiErr.issues
-            .map((i) =>
-              typeof i === "string"
-                ? i
-                : i && typeof i === "object" && "message" in i
-                  ? String((i as { message: unknown }).message)
-                  : ""
-            )
-            .filter(Boolean)
-            .join(" ");
-          if (details) msg += ` ${details}`;
-        }
-      }
-      setError(msg);
+      // The form is a wizard and the request is sent from the last step, so
+      // API field errors are listed by label in the summary.
+      setError(getFormErrorSummary(e, { t: tf, fallback: t("errors.submitFailed"), labels: apiFieldLabels() }));
     } finally {
       setSubmitting(false);
     }

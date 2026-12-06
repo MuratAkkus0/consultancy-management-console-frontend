@@ -1825,3 +1825,25 @@
     overscroll-behavior: none;
   }
 }
+
+/* Blog bodies rendered from Markdown (components/site-content/Markdown.tsx, AKK-322). */
+@layer components {
+    .markdown-body { @apply text-ink leading-relaxed; overflow-wrap: anywhere; }
+    .markdown-body > * + * { @apply mt-4; }
+    .markdown-body h1 { @apply text-3xl font-bold mt-8; }
+    .markdown-body h2 { @apply text-2xl font-bold mt-8; }
+    .markdown-body h3 { @apply text-xl font-semibold mt-6; }
+    .markdown-body h4 { @apply text-lg font-semibold mt-6; }
+    .markdown-body p, .markdown-body li { @apply text-muted; }
+    .markdown-body a { @apply text-orange-600 underline underline-offset-2; }
+    .markdown-body ul { @apply list-disc pl-6 space-y-1; }
+    .markdown-body ol { @apply list-decimal pl-6 space-y-1; }
+    .markdown-body blockquote { @apply border-l-4 border-orange-200 pl-4 italic text-muted; }
+    .markdown-body code { @apply rounded bg-canvas px-1 py-0.5 font-mono text-sm; }
+    .markdown-body pre { @apply overflow-x-auto rounded-lg bg-night p-4 text-sm text-white; }
+    .markdown-body pre code { @apply bg-transparent p-0; }
+    .markdown-body img { @apply rounded-lg max-w-full h-auto; }
+    .markdown-body table { @apply w-full border-collapse text-sm; }
+    .markdown-body th, .markdown-body td { @apply border border-line px-3 py-2 text-left; }
+    .markdown-body hr { @apply border-line; }
+}

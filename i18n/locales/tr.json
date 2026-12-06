@@ -3,15 +3,15 @@
     "title": "{{siteName}} — Yurt Dışı Eğitim Danışmanlığı",
     "description": "Yurt dışı eğitim danışmanlığı, vize desteği ve dil kurslarıyla geleceğini şekillendir.",
     "impressum": {
-      "title": "Künye | {{siteName}}",
+      "title": "Künye",
       "description": null
     },
     "datenschutz": {
-      "title": "Gizlilik Politikası | {{siteName}}",
+      "title": "Gizlilik Politikası",
       "description": "Açıklama"
     },
     "agb": {
-      "title": "Genel İşlem Koşulları | {{siteName}}",
+      "title": "Genel İşlem Koşulları",
       "description": "Açıklama"
     }
   },
@@ -25,6 +25,11 @@
       "title": "Sayfa bulunamadı",
       "description": "Aradığınız sayfa taşınmış veya kaldırılmış olabilir.",
       "homeLink": "Ana Sayfaya Dön"
+    },
+    "contentUnavailable": {
+      "title": "İçerik şu anda yüklenemiyor",
+      "description": "Lütfen birkaç dakika sonra tekrar deneyin.",
+      "allCategories": "Tümü"
     }
   },
   "footer": {
@@ -32,27 +37,87 @@
   },
   "impressum": {
     "header": {
-      "badge": "Legal Notice",
-      "title": "Legal Notice",
-      "subtitle": "Information according to § 5 DDG"
+      "badge": "Künye",
+      "title": "Künye",
+      "subtitle": "§ 5 DDG uyarınca bilgiler"
     },
     "sections": [
       {
-        "title": "Kuruma özel metin",
-        "content": "Bu sayfanın içeriği kurulum sırasında kurum tarafından sağlanır."
+        "title": "§ 5 DDG uyarınca bilgiler",
+        "content": "Murat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland"
+      },
+      {
+        "title": "İletişim",
+        "content": "E-posta: murat.akkus@mail.akkusstudio.com"
+      },
+      {
+        "title": "Faaliyet alanı",
+        "content": "Müşteriye özel yazılım geliştirme, BT danışmanlığı ve müşteriye özel web tabanlı uygulamaların geliştirilmesi."
+      },
+      {
+        "title": "Teklife ilişkin not",
+        "content": "Bu web sitesindeki teklif yalnızca şirketlere ve ticari müşterilere (B2B) yöneliktir. Gösterilen yazılım, müşteriye özel olası yazılım çözümlerini tanıtmak amacıyla sunulmaktadır."
       }
     ]
   },
   "datenschutz": {
     "header": {
-      "badge": "Datenschutz",
-      "title": "Datenschutzerklärung",
-      "subtitle": "Informationen zum Schutz Ihrer personenbezogenen Daten"
+      "badge": "Gizlilik",
+      "title": "Gizlilik Politikası",
+      "subtitle": "Son güncelleme: Aralık 2026"
     },
     "sections": [
       {
-        "title": "Kuruma özel metin",
-        "content": "Bu sayfanın içeriği kurulum sırasında kurum tarafından sağlanır."
+        "title": "1. Veri sorumlusu",
+        "content": "Bu web sitesinde kişisel verilerin işlenmesinden sorumlu olan:\n\nMurat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland\nE-posta: murat.akkus@mail.akkusstudio.com\n\nVeri koruma ile ilgili sorularınız ve haklarınızı kullanmak için bize bu adresten ulaşabilirsiniz. Yasal koşullar oluşmadığından Art. 37 GDPR (DSGVO) ve § 38 BDSG uyarınca bir veri koruma görevlisi atanmamıştır."
+      },
+      {
+        "title": "2. Genel bakış",
+        "content": "Bu web sitesi şirketlere ve ticari müşterilere (B2B) yöneliktir. Kişisel verileri web sitesinin işletilmesi ve güvenliği, veri tasarruflu bir erişim ölçümü, taleplerin işlenmesi (demo taleplerinde bir yapay zekâ modelinin desteğiyle) ve müşteri hesaplarının kullanımı için işliyoruz. Yazı tipleri yerel olarak kendi sunucumuzdan yüklenir; Google Fonts gibi üçüncü taraf sağlayıcılardan içerik yerleştirilmez."
+      },
+      {
+        "title": "3. Web sitesinin sunulması ve sunucu kayıtları",
+        "content": "Web sitesini ziyaret ettiğinizde IP adresi, istenen URL, zaman ve tarayıcı tanımlayıcısı gibi bağlantı ve istek verilerini işliyoruz. Görüntüleme dili, tarayıcınızın gönderdiği dil ayarından belirlenebilir.\n\n- **Amaç ve hukuki dayanak:** Sunum, kararlılık, saldırılara karşı koruma ve hata analizi. Hukuki dayanak Art. 6 (1) (f) GDPR'dir; meşru menfaatimiz web sitesinin güvenli ve işlevsel biçimde işletilmesidir.\n- **Barındırma:** Web sitesi ve platform, Almanya'da netcup GmbH'ye ait bir sunucuda çalışır. netcup verileri Art. 28 GDPR uyarınca yapılmış bir sözleşmeye dayanarak veri işleyen sıfatıyla işler.\n- **Cloudflare:** Ana alan adı ve www için Cloudflare, Inc. (ABD) veya Cloudflare Germany GmbH'nin içerik dağıtım ve güvenlik ağını kullanıyoruz. İstekler bu sırada, sunum ve saldırıların önlenmesi için bağlantı verilerini işleyen Cloudflare sunucuları üzerinden yönlendirilir. Cloudflare bu verileri kendi saklama sürelerine göre saklar ve Cloudflare Data Processing Addendum uyarınca veri işleyen olarak hareket eder.\n- **Kayıtlar:** Web sunucumuz erişim kaydı tutmaz. Teknik hata ve uygulama kayıtları (ör. HTTP yöntemi, temizlenmiş URL, durum kodu, yanıt süresi) sistem günlüğünde saklanır ve depolama sınırına ulaşıldığında, en geç yaklaşık bir ay sonra otomatik olarak üzerine yazılır."
+      },
+      {
+        "title": "4. Cloudflare Web Analytics ile erişim ölçümü",
+        "content": "Web sitemizin sayfa görüntülemelerini ve yükleme sürelerini istatistiksel olarak değerlendirmek için Cloudflare Web Analytics kullanıyoruz. Bu amaçla, teknik performans verilerini (ör. yükleme süreleri, ziyaret edilen sayfa, yönlendiren sayfa, tarayıcı türü) Cloudflare'e ileten küçük bir betik yüklenir. Cloudflare Web Analytics çerez kullanmaz, yerel depolama kullanmaz ve web siteleri arasında profil oluşturmaz; IP adresleri ziyaretçileri yeniden tanımak için kullanılmaz.\n\n- **Amaç ve hukuki dayanak:** Web sitesinin içeriğinin ve performansının iyileştirilmesi. Hukuki dayanak Art. 6 (1) (f) GDPR'dir; meşru menfaatimiz ihtiyaca uygun ve teknik olarak hatasız bir web sitesidir.\n- **İtiraz:** Ölçüme istediğiniz zaman itiraz edebilir (Bölüm 11) veya betiği tarayıcınız ya da bir içerik engelleyici aracılığıyla engelleyebilirsiniz."
+      },
+      {
+        "title": "5. Çerezler ve tarayıcıda depolama",
+        "content": "§ 25 (1) TDDDG uyarınca cihazınızda bilgi depolanması veya bu bilgilere erişilmesi kural olarak onayınızı gerektirir. § 25 (2) no. 2 TDDDG uyarınca, açıkça talep ettiğiniz bir hizmetin sunulması için kesinlikle gerekli olan depolamalar bundan muaftır. Yalnızca bu tür teknik olarak gerekli kayıtları kullanıyoruz:\n\n| Ad | Tür | Amaç ve süre |\n|---|---|---|\n| `NEXT_LOCALE` | Çerez | Web sitesinin sizin dilinizde gösterilmesi için seçtiğiniz veya tarayıcınızın gönderdiği görüntüleme dilini saklar. Süre: 365 gün. |\n| `better-auth.session_token` / `__Secure-better-auth.session_token` | Çerez | Müşteri alanındaki oturumunuzu açık tutar. Yalnızca giriş yaptıktan sonra ayarlanır. Süre: 7 gün, kullanımda uzar. |\n| `pwa-install-v1` | Local Storage | Uygulama yükleme bildiriminin kapatılıp kapatılmadığını veya uygulamanın yüklenip yüklenmediğini, bildirim tekrar görünmesin diye hatırlar. Tarayıcı verilerinizi silene kadar saklanır. |\n| Service Worker (`/sw.js`) | Tarayıcı kaydı | Yüklenebilir web uygulaması olarak kullanımı ve anlık bildirimlerin alınmasını sağlar. Tarayıcınızda kaldırana kadar kayıtlı kalır. |\n\n**Anlık bildirimler (push):** Push yalnızca müşteri alanında etkinleştirir ve tarayıcınızda izin verirseniz kurulur. Hukuki dayanak onayınızdır (Art. 6 (1) (a) GDPR, § 25 (1) TDDDG). Bunun için tarayıcınızın teslim uç noktasını, abonelik anahtarlarını ve zaman bilgilerini saklıyoruz. Teslimat, tarayıcı üreticinizin push hizmeti (ör. Google, Mozilla, Apple) üzerinden yapılır. Onayınızı istediğiniz zaman, müşteri alanında push'u devre dışı bırakarak veya tarayıcınızdaki izni geri alarak geri çekebilirsiniz; aboneliği bunun üzerine ya da en geç push hizmeti onu geçersiz olarak bildirdiğinde sileriz.\n\nÇerezleri ve web sitesi verilerini istediğiniz zaman tarayıcınızdan silebilirsiniz."
+      },
+      {
+        "title": "6. E-posta ile iletişim ve demo talebi",
+        "content": "\"Demo talep et\" düğmeleri ve iletişim formu, hazırlanmış bir mesajla kendi e-posta programınızı açar. Bilgilerinizi ancak e-postayı gönderdiğinizde alırız. Bunun üzerine e-posta adresinizi, adınızı ve mesajınızdaki bilgileri (ör. şirket, telefon numarası, talep) ve e-postanın teknik verilerini (başlık satırları, zaman) işleriz.\n\n**Yapay zekâ destekli işleme:** jonas.mueller@mail.akkusstudio.com adresine gönderilen demo taleplerini yapay zekâ destekli bir satış asistanı işler. Süreç şöyledir:\n1. AgentMail e-postanızı alır ve saklar.\n2. Gönderen, konu, mesaj kimliği ve mesajınızın içeriği (varsa ekler dahil) bir yapay zekâ modeline (Anthropic'in Claude modeli) iletilir. Model talebi sınıflandırır ve bir yanıt taslağı oluşturur.\n3. Talebiniz, yanıt taslağı ve işlem durumu (ör. durum, kategori, sonraki adım, varsa bir randevu önerisi) dahili görev sistemimizde ve satış genel görünümümüzde saklanır.\n4. Yanıt, Composio entegrasyon platformu üzerinden Brevo'ya aktarılır ve Brevo tarafından size gönderilir. Bu sırada e-posta adresiniz, konu, yanıt metni ve yazışmanın eşleştirilmesi için başlık satırları iletilir.\n\nYanıtlar yapay zekâ asistanı tarafından oluşturulur ve otomatik olarak gönderilir. Gönderilmeden önce her durumda bir insan tarafından kontrol edilmezler. Sizin hakkınızda hukuki sonuç doğuran veya sizi benzer şekilde önemli ölçüde etkileyen, yalnızca otomatik işlemeye dayalı bir karar (Art. 22 GDPR) verilmez. Lütfen talebinizle birlikte bize özel nitelikli kişisel veriler (ör. sağlık verileri) göndermeyin.\n\n- **Amaç:** Talebinizin işlenmesi ve yanıtlanması, demo ayarlanması, sözleşme hazırlığı.\n- **Hukuki dayanak:** Kendiniz olası sözleşme tarafı olduğunuz ölçüde Art. 6 (1) (b) GDPR. Bir şirketin çalışanlarından veya temsilcilerinden gelen taleplerde Art. 6 (1) (f) GDPR; meşru menfaatimiz ticari taleplerin işlenmesidir. Yapay zekâ destekli sınıflandırma ve yanıtlama için ayrıca Art. 6 (1) (f) GDPR'ye dayanırız; meşru menfaatimiz taleplerin hızlı ve verimli şekilde işlenmesidir. Bu işlemeye Bölüm 11 uyarınca itiraz edebilirsiniz.\n- **Hizmet sağlayıcılar:** Gelen e-postaları AgentMail (ABD) alır ve saklar; alım ABD'deki Amazon Simple Email Service üzerinden yapılır. Yapay zekâ modelini Anthropic sağlar. Entegrasyon platformunu Sampark, Inc. (Composio, ABD) işletir. Yanıtları ve diğer e-postaları Brevo (Sendinblue SAS, Fransa) üzerinden göndeririz. Hepsi veri işleyen olarak hareket eder. ABD'ye aktarımlar için Bölüm 9'a bakın.\n- **Saklama süresi:** Talebinizi ve ilgili yazışmaları son mesajdan sonra 12 aya kadar saklarız. Bir sözleşme kurulursa iş ilişkisi süresince saklarız. Yasal saklama yükümlülükleri bulunduğu ölçüde (ör. § 257 HGB, § 147 AO uyarınca ticari ve iş yazışmaları için) ilgili belgeleri bu sürelerin sonuna kadar saklarız (Art. 6 (1) (c) GDPR). Bu, posta kutusu, görev sistemimiz ve satış genel görünümümüz için geçerlidir. Anthropic, Composio ve Brevo'da iletilen içerikler ve teknik kayıtlar, ilgili veri işleme sözleşmelerindeki sürelere göre silinir."
+      },
+      {
+        "title": "7. Kayıt ve giriş (müşteri hesabı)",
+        "content": "Platformu kullanmak için bir müşteri hesabı oluşturabilirsiniz. Bu sırada şunları işleriz:\n- Ad, e-posta adresi ve parola; parolayı yalnızca kriptografik özet (hash) değeri olarak saklarız.\n- Her girişte oturum verileri: oturum tanımlayıcısı, IP adresi, tarayıcı tanımlayıcısı, zaman ve sona erme zamanı.\n- Kaydın onaylanması ve parolanın sıfırlanması için, Brevo üzerinden no-reply@akkusstudio.com adresinden gönderdiğimiz e-postalar.\n- Kötüye kullanıma karşı korumak için giriş denemelerinin sayısını sınırlarız; bunun için IP adresi kısa süreliğine kullanılır.\n\n- **Amaç:** Müşteri hesabının ve platformun sunulması, hesap güvenliği.\n- **Hukuki dayanak:** Kendiniz sözleşme tarafı olduğunuz ölçüde Art. 6 (1) (b) GDPR. Platformu bir müşterinin çalışanı olarak kullanıyorsanız Art. 6 (1) (f) GDPR; meşru menfaatimiz işvereninizle yapılan sözleşmenin ifasıdır. Güvenlik önlemleri (oturum verileri, giriş denemelerinin sınırlandırılması) için Art. 6 (1) (f) GDPR.\n- **Saklama yeri:** Hesap verileri, Almanya'da netcup'taki sunucuda bulunan veritabanımızda tutulur. Yüklenen belgeleri ve şifrelenmiş yedekleri Amazon Web Services'te (Amazon Web Services EMEA SARL) Frankfurt am Main bölgesinde saklarız.\n- **Saklama süresi:** Oturumlar 7 gün kullanılmadığında sona erer. Hesap kapatıldığında oturumları ve push aboneliklerini sileriz, profil ve erişim verilerini anonimleştiririz ve ilgili belgeleri sileriz; eski belge sürümleri en geç 27 gün sonra kaldırılır. Yedekler 14 gün sonra otomatik olarak silinir. Faturaları yasal sürelere uygun olarak saklarız (Art. 6 (1) (c) GDPR).\n- **Kurumsal müşterilerin verileri:** Verileri bir kurumsal müşteri adına işlediğimiz ölçüde (ör. o müşterinin yüklediği içerikler) veri sorumlusu müşteridir ve biz Art. 28 GDPR uyarınca yapılmış bir sözleşmeye göre veri işleyen olarak hareket ederiz. Bu durumda lütfen taleplerinizi ilgili müşteriye iletin."
+      },
+      {
+        "title": "8. Alıcılar ve veri işleyenler",
+        "content": "| Hizmet sağlayıcı | Görev |\n|---|---|\n| netcup GmbH, Almanya | Sunucu barındırma |\n| Cloudflare, Inc., ABD | Ana alan adının sunumu, güvenliği ve erişim ölçümü |\n| Amazon Web Services EMEA SARL, Lüksemburg | Belgelerin ve yedeklerin saklanması (Frankfurt), e-posta alımı (ABD) |\n| AgentMail, ABD | Gelen e-postaların alınması ve saklanması |\n| Anthropic | Demo taleplerinin sınıflandırılması ve yanıtların oluşturulması için yapay zekâ modeli (Claude) |\n| Sampark, Inc. (Composio), ABD | Demo taleplerine verilen yanıtların gönderimi için entegrasyon platformu |\n| Sendinblue SAS (Brevo), Fransa | E-posta gönderimi |\n\nTüm hizmet sağlayıcılarla Art. 28 GDPR uyarınca veri işleme sözleşmeleri bulunmaktadır. Diğer üçüncü taraflara aktarım yalnızca yasal olarak yükümlü olduğumuzda yapılır."
+      },
+      {
+        "title": "9. Üçüncü ülkelere aktarım",
+        "content": "Cloudflare, Amazon Web Services, AgentMail, Anthropic ve Composio'da veriler ABD'ye aktarılabilir veya oradan erişilebilir. Aktarım, alıcı bu çerçeve kapsamında sertifikalı olduğu ölçüde AB Komisyonu'nun EU-US Data Privacy Framework hakkındaki yeterlilik kararına (Art. 45 GDPR), diğer durumlarda ise AB Standart Sözleşme Hükümlerine (Art. 46 (2) (c) GDPR) dayanır. Standart Sözleşme Hükümlerinin bir kopyasını talep üzerine yukarıda belirtilen e-posta adresinden alabilirsiniz."
+      },
+      {
+        "title": "10. Veri sağlama yükümlülüğü",
+        "content": "Bize veri sağlamak için yasal veya sözleşmesel bir yükümlülüğünüz yoktur. Ancak teknik olarak iletilen bağlantı verileri olmadan web sitesini size gösteremeyiz, e-posta adresiniz olmadan talebinizi yanıtlayamayız ve kayıt olmadan platformu sunamayız."
+      },
+      {
+        "title": "11. Haklarınız",
+        "content": "Şu haklara sahipsiniz:\n- tarafımızca saklanan verileriniz hakkında bilgi alma (Art. 15 GDPR),\n- yanlış verilerin düzeltilmesi (Art. 16 GDPR),\n- silme (Art. 17 GDPR),\n- işlemenin kısıtlanması (Art. 18 GDPR),\n- veri taşınabilirliği (Art. 20 GDPR),\n- verdiğiniz onayı ileriye dönük olarak geri çekme (Art. 7 (3) GDPR).\n\n**İtiraz hakkı (Art. 21 GDPR):** Verileri Art. 6 (1) (f) GDPR'ye dayanarak işlediğimiz ölçüde, özel durumunuzdan kaynaklanan nedenlerle istediğiniz zaman itiraz edebilirsiniz. Bu durumda verileri artık işlemeyiz; ancak menfaatlerinize üstün gelen zorlayıcı ve korunmaya değer gerekçeler kanıtlayabilirsek veya işleme hukuki taleplerin ileri sürülmesi, kullanılması ya da savunulması amacına hizmet ediyorsa işleme devam edebilir.\n\nHaklarınızı kullanmak için murat.akkus@mail.akkusstudio.com adresine bir e-posta göndermeniz yeterlidir."
+      },
+      {
+        "title": "12. Şikâyet hakkı",
+        "content": "Bir veri koruma denetim makamına şikâyette bulunma hakkına sahipsiniz (Art. 77 GDPR). Bizim için yetkili makam:\n\nDer Hamburgische Beauftragte für Datenschutz und Informationsfreiheit (HmbBfDI)\nLudwig-Erhard-Straße 22, 7. OG\n20459 Hamburg\nhttps://datenschutz-hamburg.de"
+      },
+      {
+        "title": "13. Değişiklikler",
+        "content": "Web sitesi veya hizmet sağlayıcılarımız değiştiğinde bu gizlilik politikasını güncelleriz. Burada yayımlanan güncel sürüm geçerlidir."
       }
     ]
   },
@@ -186,7 +251,8 @@
       "adminCourses": "Kurslar",
       "advisorCourses": "Kurslarım",
       "logout": "Çıkış Yap",
-      "kassenbuch": "Kassenbuch"
+      "kassenbuch": "Kassenbuch",
+      "siteContent": "Site İçeriği"
     },
     "routes": {
       "dashboard": "Gösterge Paneli",
@@ -816,7 +882,9 @@
     "defaultTitle": "Danışman",
     "activated": "Aktif edildi",
     "deactivated": "Pasif edildi",
-    "deactivate": "Pasif Et"
+    "deactivate": "Pasif Et",
+    "contentPermission": "İçerik düzenleyebilir",
+    "contentPermissionError": "İçerik izni değiştirilemedi."
   },
   "adminStudentsPage": {
     "deleted": "Öğrenci silindi.",
@@ -1005,6 +1073,459 @@
       "notAssignedDesc": "Size bir danışman atanana kadar bu sayfa boş kalacaktır.",
       "assignedDate": "Atanma Tarihi",
       "sendMessage": "Mesaj Gönder"
+    }
+  },
+  "siteContent": {
+    "title": "Site İçeriği",
+    "description": "Herkese açık sayfaların metinlerini, blog yazılarını, kategorileri ve yazarları yönetin.",
+    "tabs": {
+      "pages": "Sayfalar",
+      "blog": "Blog",
+      "categories": "Kategoriler",
+      "authors": "Yazarlar"
+    },
+    "forbidden": {
+      "title": "Bu alana erişiminiz yok",
+      "description": "Site içeriğini yalnızca yöneticiler ve yöneticinin yetki verdiği danışmanlar düzenleyebilir.",
+      "back": "Panele dön"
+    },
+    "status": {
+      "draft": "Taslak",
+      "published": "Yayında",
+      "missing": "Yok"
+    },
+    "pages": {
+      "page": "Sayfa",
+      "updatedAt": "Son güncelleme",
+      "adminOnly": "Yalnızca yönetici",
+      "retiredHome": "Kullanılmıyor. Ana sayfa / (açılış sayfası)."
+    },
+    "pageNames": {
+      "home": "Ana sayfa",
+      "services": "Hizmetler",
+      "pricing": "Fiyatlar",
+      "about": "Hakkımızda",
+      "contact": "İletişim",
+      "success-stories": "Başarı hikâyeleri",
+      "blog-page": "Blog sayfası",
+      "header": "Üst menü",
+      "footer": "Alt bilgi",
+      "global-seo": "Genel SEO",
+      "impressum": "Impressum",
+      "datenschutz": "Datenschutz",
+      "agb": "AGB"
+    },
+    "actions": {
+      "edit": "Düzenle",
+      "save": "Kaydet",
+      "saveDraft": "Taslak olarak kaydet",
+      "publish": "Yayınla",
+      "unpublish": "Yayından kaldır",
+      "preview": "Önizleme",
+      "closePreview": "Önizlemeyi kapat",
+      "delete": "Sil",
+      "cancel": "Vazgeç"
+    },
+    "errors": {
+      "load": "İçerik yüklenemedi.",
+      "save": "Kaydedilemedi.",
+      "preview": "Önizleme yüklenemedi.",
+      "unknownPage": "Bilinmeyen sayfa.",
+      "listUnavailable": "İçerik servisi yanıt vermedi (HTTP {status}). Sayfalar listeleniyor, ancak durumları bilinmiyor ve backend güncellenene kadar değişiklikler kaydedilemez."
+    },
+    "editor": {
+      "locale": "Dil",
+      "unsaved": "Kaydedilmemiş değişiklikler",
+      "newLocale": "Bu dilde henüz içerik yok. Form başka bir dilin yapısıyla boş olarak açıldı; kaydettiğinizde oluşturulur.",
+      "discardConfirm": "Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?",
+      "savedDraft": "Kaydedildi.",
+      "published": "Yayınlandı.",
+      "unpublished": "Yayından kaldırıldı; sayfa artık taslak.",
+      "previewNote": "Önizleme, kaydedilmiş sürümü herkese açık sitedeki bileşenlerle gösterir.",
+      "previewUnsaved": "Kaydedilmemiş değişiklikler önizlemede yok."
+    },
+    "form": {
+      "addItem": "Öğe ekle",
+      "removeItem": "Öğeyi kaldır",
+      "moveUp": "Yukarı taşı",
+      "moveDown": "Aşağı taşı",
+      "empty": "Bu sayfanın düzenlenecek alanı yok."
+    },
+    "blog": {
+      "locale": "Dil",
+      "status": "Durum",
+      "all": "Tümü",
+      "new": "Yeni yazı",
+      "edit": "Yazıyı düzenle",
+      "empty": "Henüz yazı yok.",
+      "titleCol": "Başlık",
+      "deleteTitle": "Yazı silinsin mi?",
+      "deleteMessage": "\"{title}\" kalıcı olarak silinecek.",
+      "write": "Yaz",
+      "preview": "Önizleme",
+      "markdownHint": "Markdown desteklenir; HTML gösterilmez.",
+      "fields": {
+        "title": "Başlık",
+        "slug": "Adres (slug)",
+        "excerpt": "Kısa özet",
+        "body": "İçerik (Markdown)",
+        "category": "Kategori",
+        "author": "Yazar",
+        "cover": "Kapak görseli",
+        "metaTitle": "Meta başlık",
+        "metaDescription": "Meta açıklama"
+      }
+    },
+    "validation": {
+      "titleRequired": "Başlık gerekli.",
+      "titleTooLong": "Başlık çok uzun.",
+      "slugRequired": "Adres gerekli.",
+      "slugInvalid": "Adres yalnızca küçük harf, rakam ve tire içerebilir.",
+      "slugTaken": "Bu adres bu dilde zaten kullanılıyor.",
+      "bodyRequired": "İçerik gerekli.",
+      "bodyTooLong": "İçerik en fazla 100.000 karakter olabilir.",
+      "nameRequired": "En az bir ad girin."
+    },
+    "upload": {
+      "choose": "Görsel seç",
+      "uploading": "Yükleniyor…",
+      "remove": "Görseli kaldır",
+      "hint": "JPEG, PNG veya WebP, en fazla 5 MB.",
+      "wrongType": "Yalnızca JPEG, PNG veya WebP yüklenebilir.",
+      "tooLarge": "Dosya 5 MB'tan büyük.",
+      "rejected": "Depolama dosyayı reddetti (tür uyuşmuyor veya bağlantının süresi doldu). Tekrar deneyin.",
+      "failed": "Yükleme başarısız oldu."
+    },
+    "categories": {
+      "description": "Blog yazılarının kategorileri; her dil için ayrı ad.",
+      "new": "Yeni kategori",
+      "edit": "Kategoriyi düzenle",
+      "name": "Ad",
+      "empty": "Henüz kategori yok.",
+      "deleteTitle": "Kategori silinsin mi?",
+      "deleteMessage": "Bu kategorideki yazılar silinmez, kategorisiz kalır."
+    },
+    "authors": {
+      "description": "Blog yazılarında gösterilen yazarlar.",
+      "new": "Yeni yazar",
+      "edit": "Yazarı düzenle",
+      "name": "Ad",
+      "bio": "Kısa biyografi",
+      "avatar": "Profil görseli",
+      "empty": "Henüz yazar yok.",
+      "deleteTitle": "Yazar silinsin mi?",
+      "deleteMessage": "Bu yazarın yazıları silinmez, yazarsız kalır."
+    }
+  },
+  "landing": {
+    "brand": "Akkus Studio",
+    "productName": "Yönetim Platformu",
+    "meta": {
+      "title": "Eğitim Danışmanlıkları için Yönetim Platformu | Akkus Studio",
+      "description": "Belge isteyin ve onaylayın, başvuru, randevu ve mesajları yönetin: eğitim danışmanlıkları için kendi markanızla, veri korumaya önem veren tek platform.",
+      "ogTitle": "Her dosya. Her belge. Tek sistem.",
+      "ogDescription": "WhatsApp, Excel ve e-posta zincirlerine son: öğrencilerin, danışmanların ve ofisin birlikte çalıştığı platform."
+    },
+    "nav": {
+      "skip": "İçeriğe geç",
+      "features": "Özellikler",
+      "how": "Nasıl çalışır",
+      "security": "Güvenlik",
+      "faq": "SSS",
+      "login": "Giriş yap",
+      "dashboard": "Panele git",
+      "cta": "Demo isteyin",
+      "menu": "Menü",
+      "close": "Menüyü kapat",
+      "language": "Dil"
+    },
+    "hero": {
+      "eyebrow": "Yurt dışı eğitim ve eğitim danışmanlıkları için platform",
+      "titleLead": "Her dosya. Her belge.",
+      "titleHighlight": "Tek sistem.",
+      "subtitle": "Öğrenciler, danışmanlar ve ofis tek yerde çalışır, kayıttan üniversitenin cevabına kadar. WhatsApp grupları, e-posta zincirleri ve Excel tabloları devri kapandı.",
+      "primaryCta": "Demo isteyin",
+      "secondaryCta": "Nasıl çalışır",
+      "points": [
+        "Rol bazlı yetkiler",
+        "Özel belge deposu",
+        "Almanca, İngilizce ve Türkçe arayüz"
+      ]
+    },
+    "problem": {
+      "title": "WhatsApp, Excel ve e-posta zincirlerine son.",
+      "intro": "Birçok danışmanlıkta bugün zaman burada kayboluyor:",
+      "cards": [
+        {
+          "title": "Dağınık bilgi",
+          "text": "Dosya sohbetlere, gelen kutularına ve tablolara dağılmış durumda. Kimse resmin tamamını görmüyor."
+        },
+        {
+          "title": "Kaybolan belgeler",
+          "text": "Hangi pasaport eksik? Hangi diploma kontrol edildi? Kim neyi gönderdi?"
+        },
+        {
+          "title": "Bitmeyen takip",
+          "text": "Danışmanlar elle hatırlatıyor, öğrenciler sürekli durumunu soruyor."
+        },
+        {
+          "title": "Veri koruma riski",
+          "text": "Pasaport fotoğrafları mesajlaşma uygulamalarında, ekipte herkes her şeyi görüyor."
+        }
+      ],
+      "bridge": "Başka bir yolu var."
+    },
+    "solution": {
+      "title": "Tek sistem. Üç net rol.",
+      "subtitle": "Herkes tam olarak ihtiyacı olanı görür, fazlasını değil.",
+      "roles": [
+        {
+          "name": "Yönetici",
+          "text": "Danışman hesaplarını açar, öğrencileri atar, kapasiteyi belirler, ödemeleri kaydeder, aylık ve yıllık geliri görür. Tüm dosyaların genel görünümü ondadır."
+        },
+        {
+          "name": "Danışman",
+          "text": "Yalnızca kendisine atanmış öğrencilerle çalışır: belge ister ve inceler, başvuru açar, randevu planlar, mesajlaşır."
+        },
+        {
+          "name": "Öğrenci",
+          "text": "Tanışma formunu doldurur, belgelerini telefondan yükler, başvurularını, randevularını, ödemelerini ve kurslarını sormadan takip eder."
+        }
+      ]
+    },
+    "features": {
+      "title": "Bir dosyanın ihtiyacı olan her şey.",
+      "items": [
+        {
+          "key": "checklist",
+          "title": "Belge kontrol listesi",
+          "text": "Belgeleri hedefli isteyin, isterseniz notla (\"noter onaylı olmalı\"). Yüklenen belgeler listede otomatik işaretlenir."
+        },
+        {
+          "key": "review",
+          "title": "İncele ve onayla",
+          "text": "Her belgeyi tek tıkla onaylayın veya reddedin. Öğrenci e-posta ve anlık bildirimle haberdar olur."
+        },
+        {
+          "key": "applications",
+          "title": "Başvurular tek bakışta",
+          "text": "Üniversite, program, şehir, başlangıç tarihi ve durum (Başvuruldu → Kabul/Ret), ayrıca öğrencinin asla görmediği özel not."
+        },
+        {
+          "key": "appointments",
+          "title": "Çakışmasız randevu",
+          "text": "Online veya yüz yüze, toplantı linkiyle. Sistem, aynı anda yapılan kayıtlarda bile çakışmayı engeller."
+        },
+        {
+          "key": "messages",
+          "title": "Birebir mesajlaşma",
+          "text": "Öğrenci ile danışmanı arasında canlı sohbet; özel WhatsApp numaralarına gerek kalmaz."
+        },
+        {
+          "key": "capacity",
+          "title": "Kapasite ve atama",
+          "text": "Her danışmanın bir kapasitesi vardır. Danışman değişince başvurular, gelecek randevular ve belgeler otomatik devredilir."
+        },
+        {
+          "key": "courses",
+          "title": "Kurslar",
+          "text": "Dil ve hazırlık kursları açın, eğitmen atayın, öğrencileri kaydedin, toplantı linkini yönetin."
+        },
+        {
+          "key": "payments",
+          "title": "Ödemeler ve kasa defteri",
+          "text": "Ödemeleri kaydedin ve \"ödendi\" olarak işaretleyin, aylık/yıllık gelir raporunu görün, gelir-gider belgelerini PDF olarak saklayın, fatura oluşturun."
+        }
+      ]
+    },
+    "how": {
+      "title": "İlk tıklamadan kabul mektubuna.",
+      "steps": [
+        {
+          "title": "Kayıt",
+          "text": "Öğrenci kendisi kayıt olur ve e-postasını doğrular."
+        },
+        {
+          "title": "Tanışma formu",
+          "text": "Eğitim, hedef ülkeler, diller, bütçe, vize geçmişi; kişisel veri işleme onayı zorunludur."
+        },
+        {
+          "title": "Atama",
+          "text": "Ofis müsait bir danışman atar."
+        },
+        {
+          "title": "Belgeler",
+          "text": "Danışman belge ister, öğrenci yükler, danışman inceler."
+        },
+        {
+          "title": "Başvuru ve randevu",
+          "text": "Başvurular açılır, randevular planlanır ve herkes bildirim alır."
+        },
+        {
+          "title": "Sonuç",
+          "text": "Kabul ya da ret kaydedilir, öğrenci anında öğrenir."
+        }
+      ]
+    },
+    "security": {
+      "title": "Veri koruma sonradan eklenmedi, en baştan içinde.",
+      "subtitle": "Danışmanlıklar pasaport, diploma ve vize verisiyle çalışır. Bu yüzden net kurallar var:",
+      "points": [
+        {
+          "title": "Sıkı yetkiler",
+          "text": "Danışman yalnızca atanmış öğrencilerini görür. Diğerleri için kayıt yokmuş gibi davranılır."
+        },
+        {
+          "title": "Özel depolama",
+          "text": "Belgeler herkese kapalı, S3 uyumlu bir depoda, her öğrenci için ayrı klasörde durur."
+        },
+        {
+          "title": "Kısa ömürlü linkler",
+          "text": "Her indirme linki kişiye özeldir ve yalnızca 5 dakika geçerlidir."
+        },
+        {
+          "title": "Gizli mesajlar",
+          "text": "Yönetici bile öğrenci ile danışman arasındaki mesajları okuyamaz."
+        },
+        {
+          "title": "İstek üzerine silme",
+          "text": "Hesap kapatma veya verileri kalıcı silme (anonimleştirme); muhasebe kayıtları bozulmaz."
+        },
+        {
+          "title": "Korunan giriş",
+          "text": "E-posta doğrulaması ve şifre tahmini saldırılarına karşı koruma. Onaylar zamanıyla birlikte kaydedilir."
+        }
+      ]
+    },
+    "value": {
+      "title": "Daha az arama. Daha az takip. Daha çok danışmanlık.",
+      "before": "Önce",
+      "after": "Platformla",
+      "rows": [
+        {
+          "before": "Belgeler sohbetlerde ve gelen kutularında",
+          "after": "Öğrenci başına tek kontrol listesi, yüklemeler otomatik işaretlenir"
+        },
+        {
+          "before": "\"Pasaportum ulaştı mı?\"",
+          "after": "Öğrenci durumu kendisi görür ve bildirim alır"
+        },
+        {
+          "before": "Randevular kişilerin aklında ya da kendi takviminde",
+          "after": "Tek takvim, çakışmalar engellenir"
+        },
+        {
+          "before": "Danışman değişimi = bilgi kaybı",
+          "after": "Başvuru, randevu ve belgeler otomatik devredilir"
+        },
+        {
+          "before": "Herkes her şeyi görür",
+          "after": "Herkes yalnızca görmesi gerekeni görür"
+        }
+      ],
+      "note": "Rakamlar danışmanlığınıza göre değişir. Demoda uydurma değerlerle değil, sizin süreçlerinizle hesaplarız.",
+      "facts": [
+        {
+          "value": 3,
+          "label": "rol"
+        },
+        {
+          "value": 3,
+          "label": "arayüz dili"
+        },
+        {
+          "value": 5,
+          "label": "dakika geçerli indirme linki"
+        },
+        {
+          "value": 1,
+          "label": "sistem"
+        }
+      ]
+    },
+    "brandSection": {
+      "title": "Sizin platformunuz. Sizin markanız.",
+      "subtitle": "Her danışmanlık kendi kurulumunu alır; kendi adı, logosu, web adresi ve iletişim bilgileriyle.",
+      "points": [
+        "Almanca, İngilizce ve Türkçe arayüz",
+        "Uygulama gibi ana ekrana eklenir (Android ve iOS), anlık bildirimlerle",
+        "Telefonda ve bilgisayarda çalışır"
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Kimler için?",
+          "a": "Belge, başvuru ve randevu içeren çok sayıda dosyayı aynı anda yürüten eğitim danışmanlıkları ve yerleştirme ajansları için."
+        },
+        {
+          "q": "Öğrencilerin bir şey kurması gerekiyor mu?",
+          "a": "Hayır, tarayıcıda çalışır. İsteyen ana ekrana uygulama olarak ekler ve anlık bildirim alır."
+        },
+        {
+          "q": "Hangi dillerde?",
+          "a": "Arayüz Almanca, İngilizce ve Türkçe. Otomatik sistem e-postaları şu an Türkçe gönderiliyor."
+        },
+        {
+          "q": "Belgelerimiz nerede saklanıyor?",
+          "a": "Herkese kapalı, S3 uyumlu özel bir depolama alanında. Dosyalar yalnızca 5 dakika geçerli kişisel linklerle açılır."
+        },
+        {
+          "q": "Öğrenciler online ödeme yapabilir mi?",
+          "a": "Hayır. Ödemeyi her zamanki gibi alırsınız (nakit, havale, kart). Ofis kaydeder, öğrenci ödeme durumunu görür."
+        },
+        {
+          "q": "Platform belgeleri otomatik kontrol ediyor mu (ör. uni-assist için)?",
+          "a": "Hayır, uzman incelemesi danışmanlarınızda kalır. Platform isteme, yükleme, onay ve bildirim akışını düzenler."
+        },
+        {
+          "q": "Öğrenciler kendi randevusunu alabilir mi?",
+          "a": "Şu an randevuyu danışman veya ofis planlar. Öğrenci randevuyu görür ve değişikliklerde bildirim alır."
+        },
+        {
+          "q": "Nasıl başlarız?",
+          "a": "Bize yazın. Demoda platformu sizin süreçleriniz üzerinden gösterir, kendi kurulumunuzu konuşuruz."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Danışmanlığınızda düzene hazır mısınız?",
+      "text": "Bize süreçlerinizi gösterin, biz de size tek sistemde nasıl görüneceklerini gösterelim.",
+      "primary": "Demo isteyin"
+    },
+    "footer": {
+      "impressum": "Künye (Impressum)",
+      "datenschutz": "Gizlilik (Datenschutz)",
+      "agb": "Şartlar (AGB)",
+      "language": "Dil",
+      "copyright": "© 2026 Akkus Studio · Helmsweg 30, 21073 Hamburg"
+    }
+  },
+  "formErrors": {
+    "summary": "Lütfen işaretli alanları düzeltin.",
+    "summaryList": "Lütfen şunları kontrol edin: {list}",
+    "endBeforeStart": "Bitiş tarihi başlangıç tarihinden önce olamaz.",
+    "rules": {
+      "required": "Bu alan zorunludur.",
+      "too_short": "En az {min} karakter olmalıdır.",
+      "too_long": "En fazla {max} karakter olabilir.",
+      "too_small": "En az {min} olmalıdır.",
+      "greater_than": "{min} değerinden büyük olmalıdır.",
+      "too_big": "En fazla {max} olabilir.",
+      "less_than": "{max} değerinden küçük olmalıdır.",
+      "min_items": "En az {min} seçim yapın.",
+      "max_items": "En fazla {max} seçim yapın.",
+      "invalid_email": "Geçerli bir e-posta adresi girin.",
+      "invalid_url": "Geçerli bir bağlantı girin, örn. https://example.com.",
+      "invalid_date": "Geçerli bir tarih girin.",
+      "invalid_datetime": "Geçerli bir tarih ve saat girin.",
+      "invalid_time": "Geçerli bir saat girin.",
+      "invalid_phone": "Geçerli bir telefon numarası girin, örn. +491701234567.",
+      "invalid_option": "Geçerli bir seçenek seçin.",
+      "invalid_number": "Bir sayı girin.",
+      "invalid_type": "Bu değer geçersiz.",
+      "invalid_format": "Bu değerin biçimi geçersiz.",
+      "invalid": "Bu değer geçersiz."
     }
   }
 }

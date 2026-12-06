@@ -5,9 +5,10 @@ import { useTranslations } from "@/i18n/client";
 import { getAppointments, createAppointment, updateAppointment, deleteAppointment, type ApiAppointment } from "@/lib/api/appointments";
 import { getMyAssignments } from "@/lib/api/assignments";
 import { getMe } from "@/lib/api/me";
-import AdvisorAppointmentForm from "@/components/dashboard/AdvisorAppointmentForm";
+import AdvisorAppointmentForm, { type AdvisorAppointmentData } from "@/components/dashboard/AdvisorAppointmentForm";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { ApiError } from "@/lib/api/client";
+import { getFormErrorSummary } from "@/lib/formErrors";
 import { toast, Toaster } from "@/components/Toast";
 import { Plus, Pencil, CalendarCheck, Trash2 } from "lucide-react";
 import PageTitle from "@/app/dashboard/_component/PageTitle";
@@ -47,6 +48,7 @@ const getAppointmentStatus = (apt: ApiAppointment): "upcoming" | "completed" | "
 export default function AdvisorAppointments() {
   const t = useTranslations("advisorAppointmentsPage");
   const tFilters = useTranslations("appointmentPage");
+  const tf = useTranslations("formErrors");
   const [filter, setFilter] = useState<string>("all");
   const [appointments, setAppointments] = useState<ApiAppointment[]>([]);
   const [students, setStudents] = useState<{ userId: string; firstName: string; lastName: string }[]>([]);
@@ -89,15 +91,8 @@ export default function AdvisorAppointments() {
     }
   }
 
-  const handleSave = async (data: {
-    studentId?: string;
-    title: string;
-    scheduledAt: string;
-    durationMinutes: number;
-    description?: string;
-    appointmentType: "online" | "face_to_face";
-    meetingLink?: string;
-  }) => {
+  // Errors are rethrown: the form shows them next to the affected fields.
+  const handleSave = async (data: AdvisorAppointmentData) => {
     setSaving(true);
     try {
       if (editAppointment) {
@@ -128,12 +123,6 @@ export default function AdvisorAppointments() {
       setShowForm(false);
       setEditAppointment(undefined);
       await load();
-    } catch (e) {
-      const err = e as { status?: number; message?: string; issues?: unknown[] };
-      toast(
-        "error",
-        `The appointment could not be saved. (${err.status ?? "?"}: ${err.message ?? "Unknown error"})${err.issues ? ` ${JSON.stringify(err.issues)}` : ""}`
-      );
     } finally {
       setSaving(false);
     }
@@ -153,9 +142,7 @@ export default function AdvisorAppointments() {
         "error",
         err instanceof ApiError && err.status === 403
           ? "Randevuyu silme yetkiniz yok. Yöneticiyle görüşün."
-          : err instanceof ApiError
-            ? `Randevu silinemedi (${err.status}: ${err.message}).`
-            : "Randevu silinemedi."
+          : getFormErrorSummary(err, { t: tf, fallback: "Randevu silinemedi." })
       );
     } finally {
       setDeleting(false);

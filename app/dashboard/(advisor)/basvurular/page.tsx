@@ -15,7 +15,8 @@ import {
 import { getMyAssignments, getAssignments } from "@/lib/api/assignments";
 import { getMe } from "@/lib/api/me";
 import { ApiError } from "@/lib/api/client";
-import AdvisorApplicationForm from "@/components/dashboard/AdvisorApplicationForm";
+import AdvisorApplicationForm, { type AdvisorApplicationData } from "@/components/dashboard/AdvisorApplicationForm";
+import { getFormErrorSummary } from "@/lib/formErrors";
 import PageTitle from "@/app/dashboard/_component/PageTitle";
 import FilterStats from "@/app/dashboard/_component/FilterStats";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
@@ -46,6 +47,7 @@ interface StudentOption {
 
 export default function AdvisorApplicationsPage() {
   const t = useTranslations("applications");
+  const tf = useTranslations("formErrors");
   const [allApps, setAllApps] = useState<AppRow[]>([]);
   const [students, setStudents] = useState<StudentOption[]>([]);
   const [consultantId, setConsultantId] = useState("");
@@ -124,16 +126,8 @@ export default function AdvisorApplicationsPage() {
     return db - da;
   });
 
-  const handleSave = async (
-    studentId: string,
-    data: {
-      title: string;
-      universityName: string;
-      targetProgram: string;
-      targetCity: string;
-      status: "applied" | "accepted" | "rejected";
-    }
-  ) => {
+  // Errors are rethrown: the form shows them next to the affected fields.
+  const handleSave = async (studentId: string, data: AdvisorApplicationData) => {
     if (saving) return;
     setSaving(true);
     try {
@@ -156,16 +150,7 @@ export default function AdvisorApplicationsPage() {
       await loadApplications();
     } catch (err) {
       console.error("[application] save failed:", err);
-      const detail =
-        err instanceof ApiError && err.issues?.length
-          ? ` (${JSON.stringify(err.issues)})`
-          : "";
-      toast(
-        "error",
-        err instanceof ApiError
-          ? `The application could not be saved (${err.status}: ${err.message})${detail}.`
-          : "The application could not be saved."
-      );
+      throw err;
     } finally {
       setSaving(false);
     }
@@ -185,9 +170,7 @@ export default function AdvisorApplicationsPage() {
         "error",
         err instanceof ApiError && err.status === 403
           ? "Başvuruyu silme yetkiniz yok. Yöneticiyle görüşün."
-          : err instanceof ApiError
-            ? `Başvuru silinemedi (${err.status}: ${err.message}).`
-            : "Başvuru silinemedi."
+          : getFormErrorSummary(err, { t: tf, fallback: "Başvuru silinemedi." })
       );
     } finally {
       setDeleting(false);

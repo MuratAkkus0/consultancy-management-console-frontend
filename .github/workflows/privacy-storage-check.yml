@@ -1,0 +1,61 @@
+name: Privacy storage check
+
+# Clean-browser check of cookies, local storage, the service worker and the
+# Cloudflare Web Analytics beacon against Datenschutz sections 4-5. It reads the
+# deployed site only; it never logs in and sends no form or mail.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Base URL to check (https://...)"
+        required: true
+        default: https://app.akkusstudio.com
+      expect_rum:
+        description: "Cloudflare Web Analytics beacon must load (true only on Cloudflare-proxied hosts: apex and www)"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - .github/workflows/privacy-storage-check.yml
+      - scripts/privacy-storage-check.mjs
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # Push runs check these targets. app. is DNS-only (no Cloudflare proxy),
+        # so no RUM beacon is expected there; the apex is proxied.
+        target: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('[{{"url":"{0}","rum":{1}}}]', inputs.url, inputs.expect_rum)) || fromJSON('[{"url":"https://app.akkusstudio.com","rum":false},{"url":"https://akkusstudio.com","rum":true}]') }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install Playwright (Chromium only, outside the app's dependencies)
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Run check
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          TARGET_URL: ${{ matrix.target.url }}
+          EXPECT_RUM: ${{ matrix.target.rum }}
+        run: |
+          cp scripts/privacy-storage-check.mjs /tmp/pw/check.mjs
+          cd /tmp/pw && node check.mjs "$TARGET_URL" "$EXPECT_RUM"
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: privacy-storage-report-${{ strategy.job-index }}
+          path: |
+            /tmp/pw/privacy-storage-report.json
+            /tmp/pw/screenshot-root.png
+          if-no-files-found: warn

@@ -3,15 +3,15 @@
     "title": "{{siteName}} — Studienberatung im Ausland",
     "description": "Gestalten Sie Ihre Zukunft mit Studienberatung im Ausland, Visumunterstützung und Sprachkursen.",
     "impressum": {
-      "title": "Impressum | {{siteName}}",
+      "title": "Impressum",
       "description": null
     },
     "datenschutz": {
-      "title": "Datenschutzerklärung | {{siteName}}",
+      "title": "Datenschutzerklärung",
       "description": "Informationen zum Datenschutz bei {{siteName}}."
     },
     "agb": {
-      "title": "Allgemeine Geschäftsbedingungen | {{siteName}}",
+      "title": "Allgemeine Geschäftsbedingungen",
       "description": "Allgemeine Geschäftsbedingungen von {{siteName}}."
     }
   },
@@ -25,6 +25,11 @@
       "title": "Seite nicht gefunden",
       "description": "Die gesuchte Seite wurde möglicherweise verschoben oder entfernt.",
       "homeLink": "Zurück zur Startseite"
+    },
+    "contentUnavailable": {
+      "title": "Dieser Inhalt kann gerade nicht geladen werden",
+      "description": "Bitte versuchen Sie es in ein paar Minuten erneut.",
+      "allCategories": "Alle"
     }
   },
   "footer": {
@@ -38,8 +43,20 @@
     },
     "sections": [
       {
-        "title": "Organisationsspezifischer Text",
-        "content": "Der Inhalt dieser Seite wird bei der Einrichtung von der Organisation bereitgestellt."
+        "title": "Angaben gemäß § 5 DDG",
+        "content": "Murat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland"
+      },
+      {
+        "title": "Kontakt",
+        "content": "E-Mail: murat.akkus@mail.akkusstudio.com"
+      },
+      {
+        "title": "Tätigkeitsbereich",
+        "content": "Individuelle Softwareentwicklung, IT-Beratung und Entwicklung kundenspezifischer webbasierter Anwendungen."
+      },
+      {
+        "title": "Hinweis zum Angebot",
+        "content": "Das Angebot dieser Website richtet sich ausschließlich an Unternehmen und gewerbliche Kunden (B2B). Die dargestellte Software dient der Demonstration möglicher individueller Softwarelösungen."
       }
     ]
   },
@@ -47,12 +64,60 @@
     "header": {
       "badge": "Datenschutz",
       "title": "Datenschutzerklärung",
-      "subtitle": "Informationen zum Schutz Ihrer personenbezogenen Daten"
+      "subtitle": "Stand: Dezember 2026"
     },
     "sections": [
       {
-        "title": "Organisationsspezifischer Text",
-        "content": "Der Inhalt dieser Seite wird bei der Einrichtung von der Organisation bereitgestellt."
+        "title": "1. Verantwortlicher",
+        "content": "Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:\n\nMurat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland\nE-Mail: murat.akkus@mail.akkusstudio.com\n\nFür Fragen zum Datenschutz und zur Ausübung Ihrer Rechte erreichen Sie uns unter dieser Adresse. Ein Datenschutzbeauftragter ist nach Art. 37 DSGVO und § 38 BDSG nicht benannt, da die gesetzlichen Voraussetzungen nicht vorliegen."
+      },
+      {
+        "title": "2. Überblick",
+        "content": "Diese Website richtet sich an Unternehmen und gewerbliche Kunden (B2B). Wir verarbeiten personenbezogene Daten für den Betrieb und die Sicherheit der Website, eine datensparsame Reichweitenmessung, die Bearbeitung von Anfragen (bei Demo-Anfragen mit Unterstützung eines KI-Modells) und die Nutzung von Kundenkonten. Schriftarten werden lokal von unserem Server geladen; es werden keine Inhalte von Drittanbietern wie Google Fonts eingebunden."
+      },
+      {
+        "title": "3. Bereitstellung der Website und Server-Protokolle",
+        "content": "Beim Aufruf der Website verarbeiten wir Verbindungs- und Anfragedaten wie IP-Adresse, angeforderte URL, Zeitpunkt und Browserkennung. Die Anzeigesprache kann aus der vom Browser übermittelten Spracheinstellung bestimmt werden.\n\n- **Zweck und Rechtsgrundlage:** Auslieferung, Stabilität, Schutz vor Angriffen und Fehleranalyse. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im sicheren und funktionsfähigen Betrieb der Website.\n- **Hosting:** Website und Plattform laufen auf einem Server der netcup GmbH in Deutschland. netcup verarbeitet die Daten als Auftragsverarbeiter auf Grundlage eines Vertrags nach Art. 28 DSGVO.\n- **Cloudflare:** Für die Hauptdomain und www nutzen wir das Content-Delivery- und Sicherheitsnetzwerk der Cloudflare, Inc. (USA) bzw. Cloudflare Germany GmbH. Anfragen werden dabei über Server von Cloudflare geleitet, die Verbindungsdaten zur Auslieferung und Abwehr von Angriffen verarbeiten. Cloudflare speichert diese Daten nach seinen eigenen Fristen und handelt als Auftragsverarbeiter nach dem Cloudflare Data Processing Addendum.\n- **Protokolle:** Unser Webserver führt keine Zugriffsprotokolle. Technische Fehler- und Anwendungsprotokolle (u. a. HTTP-Methode, bereinigte URL, Statuscode, Antwortzeit) werden im Systemjournal gespeichert und nach Erreichen der Speichergrenze automatisch überschrieben, spätestens nach etwa einem Monat."
+      },
+      {
+        "title": "4. Reichweitenmessung mit Cloudflare Web Analytics",
+        "content": "Wir nutzen Cloudflare Web Analytics, um Seitenaufrufe und Ladezeiten unserer Website statistisch auszuwerten. Dabei wird ein kleines Skript geladen, das technische Leistungsdaten (z. B. Ladezeiten, aufgerufene Seite, Referrer, Browsertyp) an Cloudflare übermittelt. Cloudflare Web Analytics setzt keine Cookies, nutzt keinen lokalen Speicher und erstellt keine Profile über Websites hinweg; IP-Adressen werden nicht zur Wiedererkennung von Besuchern verwendet.\n\n- **Zweck und Rechtsgrundlage:** Verbesserung von Inhalt und Leistung der Website. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer bedarfsgerechten, technisch fehlerfreien Website.\n- **Widerspruch:** Sie können der Messung jederzeit widersprechen (Abschnitt 11) oder das Skript über Ihren Browser bzw. einen Inhaltsblocker unterbinden."
+      },
+      {
+        "title": "5. Cookies und Speicherung im Browser",
+        "content": "Nach § 25 Abs. 1 TDDDG ist für das Speichern von Informationen auf Ihrem Endgerät oder den Zugriff darauf grundsätzlich Ihre Einwilligung erforderlich. Ausgenommen sind nach § 25 Abs. 2 Nr. 2 TDDDG Speicherungen, die unbedingt erforderlich sind, um einen von Ihnen ausdrücklich gewünschten Dienst bereitzustellen. Wir setzen nur solche technisch erforderlichen Einträge ein:\n\n| Name | Art | Zweck und Dauer |\n|---|---|---|\n| `NEXT_LOCALE` | Cookie | Speichert die gewählte bzw. vom Browser übermittelte Anzeigesprache, damit die Website in Ihrer Sprache angezeigt wird. Dauer: 365 Tage. |\n| `better-auth.session_token` / `__Secure-better-auth.session_token` | Cookie | Hält Ihre Anmeldung im Kundenbereich aufrecht. Wird nur nach dem Login gesetzt. Dauer: 7 Tage, verlängert sich bei Nutzung. |\n| `pwa-install-v1` | Local Storage | Merkt sich, ob der Hinweis zur App-Installation ausgeblendet oder die App installiert wurde, damit er nicht erneut erscheint. Bleibt gespeichert, bis Sie Ihre Browserdaten löschen. |\n| Service Worker (`/sw.js`) | Browserregistrierung | Ermöglicht die Nutzung als installierbare Web-App und den Empfang von Push-Benachrichtigungen. Bleibt registriert, bis Sie ihn im Browser entfernen. |\n\n**Push-Benachrichtigungen:** Push wird nur eingerichtet, wenn Sie es im Kundenbereich aktivieren und im Browser erlauben. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Wir speichern dafür den Zustellendpunkt Ihres Browsers, die Abonnementschlüssel und Zeitangaben. Die Zustellung erfolgt über den Push-Dienst Ihres Browserherstellers (z. B. Google, Mozilla, Apple). Sie können die Einwilligung jederzeit widerrufen, indem Sie Push im Kundenbereich deaktivieren oder die Berechtigung im Browser entziehen; wir löschen das Abonnement dann bzw. spätestens, wenn der Push-Dienst es als ungültig meldet.\n\nSie können Cookies und Website-Daten jederzeit in Ihrem Browser löschen."
+      },
+      {
+        "title": "6. Kontakt und Demo-Anfrage per E-Mail",
+        "content": "Die Schaltflächen „Demo anfragen“ und das Kontaktformular öffnen Ihr eigenes E-Mail-Programm mit einer vorbereiteten Nachricht. Wir erhalten Ihre Angaben erst, wenn Sie die E-Mail absenden. Wir verarbeiten dann Ihre E-Mail-Adresse, Ihren Namen und die Angaben in Ihrer Nachricht (z. B. Unternehmen, Telefonnummer, Anliegen) sowie die technischen Daten der E-Mail (Kopfzeilen, Zeitpunkt).\n\n**KI-gestützte Bearbeitung:** Demo-Anfragen an jonas.mueller@mail.akkusstudio.com bearbeitet ein KI-gestützter Vertriebsassistent. Der Ablauf ist:\n1. AgentMail empfängt und speichert Ihre E-Mail.\n2. Absender, Betreff, Nachrichtenkennung und der Inhalt Ihrer Nachricht (gegebenenfalls einschließlich Anhängen) werden an ein KI-Modell (Claude von Anthropic) übermittelt. Das Modell ordnet die Anfrage ein und erstellt einen Antwortentwurf.\n3. Ihre Anfrage, der Antwortentwurf und der Bearbeitungsstand (z. B. Status, Kategorie, nächster Schritt, gegebenenfalls ein Terminvorschlag) werden in unserem internen Aufgabensystem und unserer Vertriebsübersicht gespeichert.\n4. Die Antwort wird über die Integrationsplattform Composio an Brevo übergeben und von Brevo an Sie versendet. Dabei werden Ihre E-Mail-Adresse, der Betreff, der Antworttext und die Kopfzeilen zur Zuordnung der Konversation übermittelt.\n\nAntworten werden vom KI-Assistenten erstellt und automatisiert versendet. Sie werden nicht in jedem Fall vor dem Versand von einem Menschen geprüft. Eine ausschließlich automatisierte Entscheidung, die Ihnen gegenüber rechtliche Wirkung entfaltet oder Sie in ähnlicher Weise erheblich beeinträchtigt (Art. 22 DSGVO), findet nicht statt. Bitte senden Sie uns mit Ihrer Anfrage keine besonderen Kategorien personenbezogener Daten (z. B. Gesundheitsdaten).\n\n- **Zweck:** Bearbeitung und Beantwortung Ihrer Anfrage, Vereinbarung einer Demo, Anbahnung eines Vertrags.\n- **Rechtsgrundlage:** Art. 6 Abs. 1 lit. b DSGVO, soweit Sie selbst mögliche Vertragspartei sind. Bei Anfragen von Beschäftigten oder Vertretern eines Unternehmens Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist die Bearbeitung geschäftlicher Anfragen. Für die KI-gestützte Einordnung und Beantwortung stützen wir uns zusätzlich auf Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist eine schnelle und effiziente Bearbeitung von Anfragen. Sie können dieser Verarbeitung nach Abschnitt 11 widersprechen.\n- **Dienstleister:** Eingehende E-Mails empfängt und speichert AgentMail (USA); der Empfang erfolgt über Amazon Simple Email Service in den USA. Das KI-Modell stellt Anthropic bereit. Die Integrationsplattform betreibt Sampark, Inc. (Composio, USA). Antworten und sonstige E-Mails versenden wir über Brevo (Sendinblue SAS, Frankreich). Alle handeln als Auftragsverarbeiter. Zu Übermittlungen in die USA siehe Abschnitt 9.\n- **Speicherdauer:** Wir speichern Ihre Anfrage und die zugehörige Korrespondenz bis 12 Monate nach der letzten Nachricht. Kommt ein Vertrag zustande, speichern wir sie für die Dauer der Geschäftsbeziehung. Soweit gesetzliche Aufbewahrungspflichten bestehen (z. B. für Handels- und Geschäftsbriefe nach § 257 HGB, § 147 AO), speichern wir die betroffenen Unterlagen bis zu deren Ablauf (Art. 6 Abs. 1 lit. c DSGVO). Das gilt für das Postfach, unser Aufgabensystem und unsere Vertriebsübersicht. Bei Anthropic, Composio und Brevo werden übermittelte Inhalte und technische Protokolle nach den Fristen der jeweiligen Auftragsverarbeitungsverträge gelöscht."
+      },
+      {
+        "title": "7. Registrierung und Anmeldung (Kundenkonto)",
+        "content": "Für die Nutzung der Plattform können Sie ein Kundenkonto anlegen. Dabei verarbeiten wir:\n- Name, E-Mail-Adresse und Passwort; das Passwort speichern wir nur als kryptografischen Hashwert.\n- Bei jeder Anmeldung Sitzungsdaten: Sitzungskennung, IP-Adresse, Browserkennung, Zeitpunkt und Ablaufzeit.\n- E-Mails zur Bestätigung der Registrierung und zum Zurücksetzen des Passworts, die wir über Brevo von der Adresse no-reply@akkusstudio.com versenden.\n- Zum Schutz vor Missbrauch begrenzen wir die Zahl der Anmeldeversuche; dafür wird die IP-Adresse kurzzeitig verwendet.\n\n- **Zweck:** Bereitstellung des Kundenkontos und der Plattform, Sicherheit des Kontos.\n- **Rechtsgrundlage:** Art. 6 Abs. 1 lit. b DSGVO, soweit Sie selbst Vertragspartei sind. Nutzen Sie die Plattform als Beschäftigte oder Beschäftigter eines Kunden, Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist die Erfüllung des Vertrags mit Ihrem Arbeitgeber. Für Sicherheitsmaßnahmen (Sitzungsdaten, Begrenzung der Anmeldeversuche) Art. 6 Abs. 1 lit. f DSGVO.\n- **Speicherort:** Kontodaten liegen in unserer Datenbank auf dem Server bei netcup in Deutschland. Hochgeladene Dokumente und verschlüsselte Datensicherungen speichern wir bei Amazon Web Services (Amazon Web Services EMEA SARL) in der Region Frankfurt am Main.\n- **Speicherdauer:** Sitzungen enden nach 7 Tagen ohne Nutzung. Bei Schließung des Kontos löschen wir Sitzungen und Push-Abonnements, anonymisieren Profil- und Zugangsdaten und löschen zugehörige Dokumente; ältere Dokumentversionen werden nach spätestens 27 Tagen entfernt. Datensicherungen werden nach 14 Tagen automatisch gelöscht. Rechnungen bewahren wir entsprechend den gesetzlichen Fristen auf (Art. 6 Abs. 1 lit. c DSGVO).\n- **Daten von Organisationskunden:** Soweit wir Daten im Auftrag eines Organisationskunden verarbeiten (z. B. von diesem hochgeladene Inhalte), ist der Kunde Verantwortlicher und wir handeln als Auftragsverarbeiter nach einem Vertrag gemäß Art. 28 DSGVO. Bitte wenden Sie sich in diesem Fall mit Anfragen an den jeweiligen Kunden."
+      },
+      {
+        "title": "8. Empfänger und Auftragsverarbeiter",
+        "content": "| Dienstleister | Aufgabe |\n|---|---|\n| netcup GmbH, Deutschland | Server-Hosting |\n| Cloudflare, Inc., USA | Auslieferung, Sicherheit und Reichweitenmessung der Hauptdomain |\n| Amazon Web Services EMEA SARL, Luxemburg | Speicherung von Dokumenten und Datensicherungen (Frankfurt), E-Mail-Empfang (USA) |\n| AgentMail, USA | Empfang und Speicherung eingehender E-Mails |\n| Anthropic | KI-Modell (Claude) zur Einordnung von Demo-Anfragen und zur Erstellung von Antworten |\n| Sampark, Inc. (Composio), USA | Integrationsplattform für den Versand von Antworten auf Demo-Anfragen |\n| Sendinblue SAS (Brevo), Frankreich | Versand von E-Mails |\n\nMit allen Dienstleistern bestehen Verträge zur Auftragsverarbeitung nach Art. 28 DSGVO. Eine Weitergabe an sonstige Dritte erfolgt nur, wenn wir gesetzlich dazu verpflichtet sind."
+      },
+      {
+        "title": "9. Übermittlung in Drittländer",
+        "content": "Bei Cloudflare, Amazon Web Services, AgentMail, Anthropic und Composio können Daten in die USA übermittelt oder von dort aus zugegriffen werden. Die Übermittlung erfolgt auf Grundlage des Angemessenheitsbeschlusses der EU-Kommission zum EU-US Data Privacy Framework (Art. 45 DSGVO), soweit der Empfänger danach zertifiziert ist, und im Übrigen auf Grundlage der EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO). Eine Kopie der Standardvertragsklauseln erhalten Sie auf Anfrage unter der oben genannten E-Mail-Adresse."
+      },
+      {
+        "title": "10. Pflicht zur Bereitstellung",
+        "content": "Sie sind weder gesetzlich noch vertraglich verpflichtet, uns Daten bereitzustellen. Ohne die technisch übermittelten Verbindungsdaten können wir Ihnen die Website jedoch nicht anzeigen, ohne Ihre E-Mail-Adresse Ihre Anfrage nicht beantworten und ohne Registrierung die Plattform nicht bereitstellen."
+      },
+      {
+        "title": "11. Ihre Rechte",
+        "content": "Sie haben das Recht auf\n- Auskunft über Ihre bei uns gespeicherten Daten (Art. 15 DSGVO),\n- Berichtigung unrichtiger Daten (Art. 16 DSGVO),\n- Löschung (Art. 17 DSGVO),\n- Einschränkung der Verarbeitung (Art. 18 DSGVO),\n- Datenübertragbarkeit (Art. 20 DSGVO),\n- Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO).\n\n**Widerspruchsrecht (Art. 21 DSGVO):** Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch einlegen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.\n\nZur Ausübung Ihrer Rechte genügt eine E-Mail an murat.akkus@mail.akkusstudio.com."
+      },
+      {
+        "title": "12. Beschwerderecht",
+        "content": "Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Für uns zuständig ist:\n\nDer Hamburgische Beauftragte für Datenschutz und Informationsfreiheit (HmbBfDI)\nLudwig-Erhard-Straße 22, 7. OG\n20459 Hamburg\nhttps://datenschutz-hamburg.de"
+      },
+      {
+        "title": "13. Änderungen",
+        "content": "Wir passen diese Datenschutzerklärung an, wenn sich die Website oder unsere Dienstleister ändern. Es gilt die jeweils hier veröffentlichte Fassung."
       }
     ]
   },
@@ -186,7 +251,8 @@
       "adminCourses": "Kurse",
       "advisorCourses": "Meine Kurse",
       "logout": "Abmelden",
-      "kassenbuch": "Kassenbuch"
+      "kassenbuch": "Kassenbuch",
+      "siteContent": "Website-Inhalte"
     },
     "routes": {
       "dashboard": "Dashboard",
@@ -816,7 +882,9 @@
     "defaultTitle": "Berater",
     "activated": "Aktiviert",
     "deactivated": "Deaktiviert",
-    "deactivate": "Deaktivieren"
+    "deactivate": "Deaktivieren",
+    "contentPermission": "Darf Inhalte bearbeiten",
+    "contentPermissionError": "Inhaltsberechtigung konnte nicht geändert werden."
   },
   "adminStudentsPage": {
     "deleted": "Schüler gelöscht.",
@@ -1005,6 +1073,459 @@
       "notAssignedDesc": "Diese Seite bleibt leer, bis Ihnen ein Berater zugewiesen wird.",
       "assignedDate": "Zuweisungsdatum",
       "sendMessage": "Nachricht Senden"
+    }
+  },
+  "siteContent": {
+    "title": "Website-Inhalte",
+    "description": "Texte der öffentlichen Seiten, Blogbeiträge, Kategorien und Autoren verwalten.",
+    "tabs": {
+      "pages": "Seiten",
+      "blog": "Blog",
+      "categories": "Kategorien",
+      "authors": "Autoren"
+    },
+    "forbidden": {
+      "title": "Kein Zugriff auf diesen Bereich",
+      "description": "Website-Inhalte können nur Administratoren und von ihnen berechtigte Berater bearbeiten.",
+      "back": "Zurück zum Dashboard"
+    },
+    "status": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "missing": "Fehlt"
+    },
+    "pages": {
+      "page": "Seite",
+      "updatedAt": "Zuletzt geändert",
+      "adminOnly": "Nur Administratoren",
+      "retiredHome": "Wird nicht verwendet. Die Startseite ist / (Landingpage)."
+    },
+    "pageNames": {
+      "home": "Startseite",
+      "services": "Leistungen",
+      "pricing": "Preise",
+      "about": "Über uns",
+      "contact": "Kontakt",
+      "success-stories": "Erfolgsgeschichten",
+      "blog-page": "Blogseite",
+      "header": "Kopfzeile",
+      "footer": "Fußzeile",
+      "global-seo": "Globale SEO",
+      "impressum": "Impressum",
+      "datenschutz": "Datenschutz",
+      "agb": "AGB"
+    },
+    "actions": {
+      "edit": "Bearbeiten",
+      "save": "Speichern",
+      "saveDraft": "Als Entwurf speichern",
+      "publish": "Veröffentlichen",
+      "unpublish": "Zurückziehen",
+      "preview": "Vorschau",
+      "closePreview": "Vorschau schließen",
+      "delete": "Löschen",
+      "cancel": "Abbrechen"
+    },
+    "errors": {
+      "load": "Inhalt konnte nicht geladen werden.",
+      "save": "Speichern fehlgeschlagen.",
+      "preview": "Vorschau konnte nicht geladen werden.",
+      "unknownPage": "Unbekannte Seite.",
+      "listUnavailable": "Der Inhaltsdienst hat nicht geantwortet (HTTP {status}). Die Seiten werden angezeigt, ihr Status ist aber unbekannt und Änderungen können erst nach einem Backend-Update gespeichert werden."
+    },
+    "editor": {
+      "locale": "Sprache",
+      "unsaved": "Ungespeicherte Änderungen",
+      "newLocale": "In dieser Sprache gibt es noch keinen Inhalt. Das Formular wurde leer mit der Struktur einer anderen Sprache geöffnet; beim Speichern wird er angelegt.",
+      "discardConfirm": "Ungespeicherte Änderungen gehen verloren. Fortfahren?",
+      "savedDraft": "Gespeichert.",
+      "published": "Veröffentlicht.",
+      "unpublished": "Zurückgezogen; die Seite ist jetzt ein Entwurf.",
+      "previewNote": "Die Vorschau zeigt die gespeicherte Fassung mit den Komponenten der öffentlichen Website.",
+      "previewUnsaved": "Ungespeicherte Änderungen sind nicht in der Vorschau."
+    },
+    "form": {
+      "addItem": "Eintrag hinzufügen",
+      "removeItem": "Eintrag entfernen",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "empty": "Diese Seite hat keine bearbeitbaren Felder."
+    },
+    "blog": {
+      "locale": "Sprache",
+      "status": "Status",
+      "all": "Alle",
+      "new": "Neuer Beitrag",
+      "edit": "Beitrag bearbeiten",
+      "empty": "Noch keine Beiträge.",
+      "titleCol": "Titel",
+      "deleteTitle": "Beitrag löschen?",
+      "deleteMessage": "\"{title}\" wird endgültig gelöscht.",
+      "write": "Schreiben",
+      "preview": "Vorschau",
+      "markdownHint": "Markdown wird unterstützt; HTML wird nicht dargestellt.",
+      "fields": {
+        "title": "Titel",
+        "slug": "URL (Slug)",
+        "excerpt": "Kurzfassung",
+        "body": "Inhalt (Markdown)",
+        "category": "Kategorie",
+        "author": "Autor",
+        "cover": "Titelbild",
+        "metaTitle": "Meta-Titel",
+        "metaDescription": "Meta-Beschreibung"
+      }
+    },
+    "validation": {
+      "titleRequired": "Titel ist erforderlich.",
+      "titleTooLong": "Der Titel ist zu lang.",
+      "slugRequired": "URL ist erforderlich.",
+      "slugInvalid": "Die URL darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten.",
+      "slugTaken": "Diese URL wird in dieser Sprache bereits verwendet.",
+      "bodyRequired": "Inhalt ist erforderlich.",
+      "bodyTooLong": "Der Inhalt darf höchstens 100.000 Zeichen lang sein.",
+      "nameRequired": "Mindestens einen Namen eingeben."
+    },
+    "upload": {
+      "choose": "Bild auswählen",
+      "uploading": "Wird hochgeladen…",
+      "remove": "Bild entfernen",
+      "hint": "JPEG, PNG oder WebP, bis 5 MB.",
+      "wrongType": "Nur JPEG, PNG oder WebP können hochgeladen werden.",
+      "tooLarge": "Die Datei ist größer als 5 MB.",
+      "rejected": "Der Speicher hat die Datei abgelehnt (falscher Typ oder Link abgelaufen). Bitte erneut versuchen.",
+      "failed": "Der Upload ist fehlgeschlagen."
+    },
+    "categories": {
+      "description": "Kategorien für Blogbeiträge, mit einem Namen je Sprache.",
+      "new": "Neue Kategorie",
+      "edit": "Kategorie bearbeiten",
+      "name": "Name",
+      "empty": "Noch keine Kategorien.",
+      "deleteTitle": "Kategorie löschen?",
+      "deleteMessage": "Beiträge dieser Kategorie bleiben erhalten, ohne Kategorie."
+    },
+    "authors": {
+      "description": "Autoren, die bei Blogbeiträgen angezeigt werden.",
+      "new": "Neuer Autor",
+      "edit": "Autor bearbeiten",
+      "name": "Name",
+      "bio": "Kurzbiografie",
+      "avatar": "Profilbild",
+      "empty": "Noch keine Autoren.",
+      "deleteTitle": "Autor löschen?",
+      "deleteMessage": "Beiträge dieses Autors bleiben erhalten, ohne Autor."
+    }
+  },
+  "landing": {
+    "brand": "Akkus Studio",
+    "productName": "Beratungsplattform",
+    "meta": {
+      "title": "Beratungsplattform für Studienberatungen | Akkus Studio",
+      "description": "Dokumente anfordern und prüfen, Bewerbungen, Termine und Nachrichten verwalten: eine Plattform für Studienberatungen, DSGVO-bewusst und in Ihrer Marke.",
+      "ogTitle": "Jeder Fall. Jedes Dokument. Ein System.",
+      "ogDescription": "Schluss mit WhatsApp, Excel und E-Mail-Ketten: die Plattform, auf der Studierende, Berater und Büro zusammenarbeiten."
+    },
+    "nav": {
+      "skip": "Zum Inhalt springen",
+      "features": "Funktionen",
+      "how": "Ablauf",
+      "security": "Sicherheit",
+      "faq": "FAQ",
+      "login": "Anmelden",
+      "dashboard": "Zum Dashboard",
+      "cta": "Demo anfragen",
+      "menu": "Menü",
+      "close": "Menü schließen",
+      "language": "Sprache"
+    },
+    "hero": {
+      "eyebrow": "Plattform für Studien- und Bildungsberatungen",
+      "titleLead": "Jeder Fall. Jedes Dokument.",
+      "titleHighlight": "Ein System.",
+      "subtitle": "Studierende, Berater und Büro arbeiten an einem Ort, von der Registrierung bis zur Zusage der Hochschule. Schluss mit WhatsApp-Gruppen, E-Mail-Ketten und Excel-Listen.",
+      "primaryCta": "Demo anfragen",
+      "secondaryCta": "So funktioniert's",
+      "points": [
+        "Rollenbasierte Rechte",
+        "Privater Dokumentenspeicher",
+        "Oberfläche auf Deutsch, Englisch und Türkisch"
+      ]
+    },
+    "problem": {
+      "title": "Schluss mit WhatsApp, Excel und E-Mail-Ketten.",
+      "intro": "So geht in vielen Beratungen heute Zeit verloren:",
+      "cards": [
+        {
+          "title": "Verstreute Informationen",
+          "text": "Der Fall steckt in Chats, Postfächern und Tabellen. Niemand sieht das Gesamtbild."
+        },
+        {
+          "title": "Verlorene Dokumente",
+          "text": "Welcher Pass fehlt noch? Welches Zeugnis ist geprüft? Wer hat was geschickt?"
+        },
+        {
+          "title": "Endloses Nachfassen",
+          "text": "Berater erinnern manuell, und Studierende fragen ständig nach dem Stand."
+        },
+        {
+          "title": "Datenschutz-Risiko",
+          "text": "Passkopien im Messenger, und jeder im Team sieht alles."
+        }
+      ],
+      "bridge": "Es geht auch anders."
+    },
+    "solution": {
+      "title": "Ein System. Drei klare Rollen.",
+      "subtitle": "Jede Person sieht genau das, was sie braucht, und nicht mehr.",
+      "roles": [
+        {
+          "name": "Admin",
+          "text": "Legt Berater an, weist Studierende zu, legt Kapazitäten fest, erfasst Zahlungen und sieht den Monats- und Jahresumsatz. Behält den Überblick über alle Fälle."
+        },
+        {
+          "name": "Berater",
+          "text": "Arbeitet nur mit den eigenen, zugewiesenen Studierenden: fordert Dokumente an, prüft sie, legt Bewerbungen an, plant Termine und schreibt Nachrichten."
+        },
+        {
+          "name": "Studierende",
+          "text": "Füllt das Aufnahmeformular aus, lädt Dokumente vom Handy hoch und verfolgt Bewerbungen, Termine, Zahlungen und Kurse. Ohne nachzufragen."
+        }
+      ]
+    },
+    "features": {
+      "title": "Alles, was ein Fall braucht.",
+      "items": [
+        {
+          "key": "checklist",
+          "title": "Dokumenten-Checkliste",
+          "text": "Dokumente gezielt anfordern, auf Wunsch mit Hinweis („muss beglaubigt sein“). Die Checkliste hakt Uploads automatisch ab."
+        },
+        {
+          "key": "review",
+          "title": "Prüfen & freigeben",
+          "text": "Jedes Dokument mit einem Klick freigeben oder ablehnen. Studierende werden per E-Mail und Push benachrichtigt."
+        },
+        {
+          "key": "applications",
+          "title": "Bewerbungen im Blick",
+          "text": "Hochschule, Programm, Stadt, Startdatum und Status (Beworben → Zusage/Absage), dazu eine interne Notiz, die Studierende nie sehen."
+        },
+        {
+          "key": "appointments",
+          "title": "Termine ohne Doppelbuchung",
+          "text": "Online oder vor Ort, mit Meeting-Link. Das System verhindert Überschneidungen, auch bei gleichzeitigen Buchungen."
+        },
+        {
+          "key": "messages",
+          "title": "Nachrichten 1:1",
+          "text": "Live-Chat zwischen Studierenden und ihrem Berater, statt privater WhatsApp-Nummern."
+        },
+        {
+          "key": "capacity",
+          "title": "Kapazität & Zuweisung",
+          "text": "Jeder Berater hat eine Kapazität. Beim Beraterwechsel ziehen Bewerbungen, künftige Termine und Dokumente automatisch mit um."
+        },
+        {
+          "key": "courses",
+          "title": "Kurse",
+          "text": "Sprach- und Vorbereitungskurse anlegen, Kursleitung zuweisen, Teilnehmende einschreiben, Meeting-Link verwalten."
+        },
+        {
+          "key": "payments",
+          "title": "Zahlungen & Kassenbuch",
+          "text": "Zahlungen erfassen und als bezahlt markieren, Umsatzbericht pro Monat/Jahr, Einnahmen- und Ausgabenbelege als PDF, Rechnungen erstellen."
+        }
+      ]
+    },
+    "how": {
+      "title": "Vom ersten Klick bis zur Zusage.",
+      "steps": [
+        {
+          "title": "Registrieren",
+          "text": "Studierende registrieren sich selbst und bestätigen ihre E-Mail."
+        },
+        {
+          "title": "Aufnahmeformular",
+          "text": "Bildung, Zielländer, Sprachen, Budget, Visa-Historie, mit verpflichtender Einwilligung zur Datenverarbeitung."
+        },
+        {
+          "title": "Zuweisen",
+          "text": "Das Büro weist einen verfügbaren Berater zu."
+        },
+        {
+          "title": "Dokumente",
+          "text": "Der Berater fordert Dokumente an. Studierende laden sie hoch, der Berater prüft sie."
+        },
+        {
+          "title": "Bewerben & Termine",
+          "text": "Bewerbungen werden angelegt und Termine geplant, und alle Beteiligten werden benachrichtigt."
+        },
+        {
+          "title": "Entscheidung",
+          "text": "Zusage oder Absage wird eingetragen, und Studierende erfahren es sofort."
+        }
+      ]
+    },
+    "security": {
+      "title": "Datenschutz ist eingebaut, nicht nachgerüstet.",
+      "subtitle": "Beratungen arbeiten mit Pässen, Zeugnissen und Visa-Daten. Darum gelten klare Regeln:",
+      "points": [
+        {
+          "title": "Strikte Rechte",
+          "text": "Berater sehen nur zugewiesene Studierende. Für alle anderen existiert ein Datensatz nicht einmal."
+        },
+        {
+          "title": "Privater Speicher",
+          "text": "Dokumente liegen in einem nicht öffentlichen, S3-kompatiblen Speicher, mit eigenem Ordner pro Studierenden."
+        },
+        {
+          "title": "Kurzlebige Links",
+          "text": "Jeder Download-Link ist persönlich und nur 5 Minuten gültig."
+        },
+        {
+          "title": "Vertrauliche Nachrichten",
+          "text": "Selbst der Admin kann die Nachrichten zwischen Studierenden und Beratern nicht lesen."
+        },
+        {
+          "title": "Löschen auf Wunsch",
+          "text": "Konto schließen oder Daten dauerhaft löschen (anonymisieren). Buchhaltungsdaten bleiben dabei intakt."
+        },
+        {
+          "title": "Geschützte Anmeldung",
+          "text": "E-Mail-Bestätigung, Schutz vor Passwort-Raten, und die Einwilligung wird mit Zeitpunkt gespeichert."
+        }
+      ]
+    },
+    "value": {
+      "title": "Weniger Suchen. Weniger Nachfragen. Mehr Beratung.",
+      "before": "Vorher",
+      "after": "Mit der Plattform",
+      "rows": [
+        {
+          "before": "Dokumente in Chats und Postfächern",
+          "after": "Eine Checkliste pro Studierenden, Uploads werden automatisch abgehakt"
+        },
+        {
+          "before": "„Ist mein Pass angekommen?“",
+          "after": "Studierende sehen den Status selbst und werden benachrichtigt"
+        },
+        {
+          "before": "Termine im Kopf oder Kalender jedes Einzelnen",
+          "after": "Ein Terminplan, Überschneidungen werden blockiert"
+        },
+        {
+          "before": "Beraterwechsel = Wissensverlust",
+          "after": "Bewerbungen, Termine und Dokumente ziehen automatisch mit um"
+        },
+        {
+          "before": "Jeder sieht alles",
+          "after": "Jeder sieht nur, was er sehen darf"
+        }
+      ],
+      "note": "Ihre Zahlen hängen von Ihrer Beratung ab. In der Demo rechnen wir mit Ihren Abläufen, nicht mit Fantasiewerten.",
+      "facts": [
+        {
+          "value": 3,
+          "label": "Rollen"
+        },
+        {
+          "value": 3,
+          "label": "Oberflächensprachen"
+        },
+        {
+          "value": 5,
+          "label": "Minuten gültige Download-Links"
+        },
+        {
+          "value": 1,
+          "label": "System"
+        }
+      ]
+    },
+    "brandSection": {
+      "title": "Ihre Plattform. Ihre Marke.",
+      "subtitle": "Jede Beratung erhält eine eigene Installation, mit eigenem Namen, Logo, eigener Web-Adresse und eigenen Kontaktdaten.",
+      "points": [
+        "Oberfläche auf Deutsch, Englisch und Türkisch",
+        "Als App auf den Startbildschirm (Android & iOS), mit Push-Benachrichtigungen",
+        "Funktioniert auf Handy und Computer"
+      ]
+    },
+    "faq": {
+      "items": [
+        {
+          "q": "Für wen ist die Plattform gedacht?",
+          "a": "Für Studien- und Bildungsberatungen sowie Vermittlungsagenturen, die viele Fälle mit Dokumenten, Bewerbungen und Terminen gleichzeitig betreuen."
+        },
+        {
+          "q": "Müssen meine Studierenden etwas installieren?",
+          "a": "Nein. Die Plattform läuft im Browser. Wer möchte, legt sie als App auf den Startbildschirm und erhält Push-Benachrichtigungen."
+        },
+        {
+          "q": "In welchen Sprachen gibt es die Plattform?",
+          "a": "Die Oberfläche ist auf Deutsch, Englisch und Türkisch verfügbar. Automatische System-E-Mails werden derzeit auf Türkisch versendet."
+        },
+        {
+          "q": "Wo liegen unsere Dokumente?",
+          "a": "In einem privaten, S3-kompatiblen Objektspeicher, der nicht öffentlich ist. Dateien werden nur über persönliche Links geöffnet, die 5 Minuten gültig sind."
+        },
+        {
+          "q": "Können Studierende online bezahlen?",
+          "a": "Nein. Zahlungen nehmen Sie wie gewohnt an (bar, Überweisung, Karte). Das Büro erfasst sie, und Studierende sehen ihren Zahlungsstatus."
+        },
+        {
+          "q": "Prüft die Plattform Dokumente automatisch (z. B. für uni-assist)?",
+          "a": "Nein. Die fachliche Prüfung bleibt bei Ihren Beratern. Die Plattform organisiert Anforderung, Upload, Freigabe und Benachrichtigung."
+        },
+        {
+          "q": "Können Studierende selbst Termine buchen?",
+          "a": "Aktuell plant der Berater oder das Büro die Termine. Studierende sehen sie und werden bei Änderungen benachrichtigt."
+        },
+        {
+          "q": "Wie starten wir?",
+          "a": "Schreiben Sie uns. In einer Demo zeigen wir die Plattform anhand Ihrer Abläufe und besprechen die Einrichtung Ihrer eigenen Installation."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Bereit für Ordnung in Ihrer Beratung?",
+      "text": "Zeigen Sie uns Ihre Abläufe, und wir zeigen Ihnen, wie sie in einem System aussehen.",
+      "primary": "Demo anfragen"
+    },
+    "footer": {
+      "impressum": "Impressum",
+      "datenschutz": "Datenschutz",
+      "agb": "AGB",
+      "language": "Sprache",
+      "copyright": "© 2026 Akkus Studio · Helmsweg 30, 21073 Hamburg"
+    }
+  },
+  "formErrors": {
+    "summary": "Bitte korrigieren Sie die markierten Felder.",
+    "summaryList": "Bitte prüfen Sie Folgendes: {list}",
+    "endBeforeStart": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+    "rules": {
+      "required": "Dieses Feld ist erforderlich.",
+      "too_short": "Mindestens {min} Zeichen erforderlich.",
+      "too_long": "Höchstens {max} Zeichen erlaubt.",
+      "too_small": "Muss mindestens {min} sein.",
+      "greater_than": "Muss größer als {min} sein.",
+      "too_big": "Darf höchstens {max} sein.",
+      "less_than": "Muss kleiner als {max} sein.",
+      "min_items": "Wählen Sie mindestens {min} aus.",
+      "max_items": "Wählen Sie höchstens {max} aus.",
+      "invalid_email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "invalid_url": "Geben Sie einen gültigen Link ein, z. B. https://example.com.",
+      "invalid_date": "Geben Sie ein gültiges Datum ein.",
+      "invalid_datetime": "Geben Sie ein gültiges Datum mit Uhrzeit ein.",
+      "invalid_time": "Geben Sie eine gültige Uhrzeit ein.",
+      "invalid_phone": "Geben Sie eine gültige Telefonnummer ein, z. B. +491701234567.",
+      "invalid_option": "Wählen Sie eine gültige Option.",
+      "invalid_number": "Geben Sie eine Zahl ein.",
+      "invalid_type": "Dieser Wert ist ungültig.",
+      "invalid_format": "Dieser Wert hat ein ungültiges Format.",
+      "invalid": "Dieser Wert ist ungültig."
     }
   }
 }

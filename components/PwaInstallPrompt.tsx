@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Download, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useLocale } from "@/i18n/client";
 import { SITE_NAME } from "@/lib/site-config";
 
@@ -65,6 +66,7 @@ function isStandalone() {
 export default function PwaInstallPrompt() {
   const { locale } = useLocale();
   const t = copy[locale];
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const isIos = typeof navigator !== "undefined" && /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -122,7 +124,9 @@ export default function PwaInstallPrompt() {
     else dismiss();
   }
 
-  if (!visible) return null;
+  // The marketing landing page at "/" is for prospective customers, not app
+  // users: do not offer to install the app there.
+  if (!visible || pathname === "/") return null;
 
   return (
     <aside

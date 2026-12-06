@@ -1,0 +1,165 @@
+import tr from "./locales/tr.json";
+import en from "./locales/en.json";
+import de from "./locales/de.json";
+
+// /impressum and /datenschutz fall back to these locale texts whenever nothing
+// is published in the CMS (components/site-content/LegalContentPage.tsx). The
+// public site must never show the setup placeholder or an unresolved draft
+// marker there (AKK-379, AKK-415).
+
+/** The setup placeholder in every locale, title and body. */
+const PLACEHOLDERS = [
+  /Organisationsspezifisch/i,
+  /von der Organisation bereitgestellt/i,
+  /Organi[sz]ation-specific/i,
+  /supplied by the organi[sz]ation/i,
+  /Kuruma özel/i,
+  /kurum tarafından sağlanır/i,
+];
+
+/** Draft markers such as "[zu bestätigen]", "[to be confirmed]", "[onaylanacak]" or any "[...]". */
+const DRAFT_MARKERS = [
+  /zu bestätigen/i,
+  /to be confirmed/i,
+  /onaylanacak/i,
+  /\bTODO\b/,
+  /\bTBD\b/,
+  /\[[^\]]*\]/,
+];
+
+/** The controller / § 5 DDG contact address (AKK-378 `impressum-data` §2). */
+const CONTACT_EMAIL = "murat.akkus@mail.akkusstudio.com";
+
+type Section = { title: string; content: string };
+type LegalPage = { header: { badge: string; title: string; subtitle: string }; sections: Section[] };
+type Messages = { impressum: LegalPage; datenschutz: LegalPage };
+
+const locales: Array<[string, Messages]> = [
+  ["de", de],
+  ["en", en],
+  ["tr", tr],
+];
+
+const pages = ["impressum", "datenschutz"] as const;
+
+const pageTexts = (page: LegalPage) => [
+  page.header.badge,
+  page.header.title,
+  page.header.subtitle,
+  ...page.sections.flatMap(({ title, content }) => [title, content]),
+];
+
+describe.each(pages)("%s locale fallback", (pageKey) => {
+  it.each(locales)("contains no setup placeholder or draft marker (%s)", (_locale, messages) => {
+    const page = messages[pageKey];
+    expect(page.sections.length).toBeGreaterThan(0);
+    for (const { title, content } of page.sections) {
+      expect(title.trim()).not.toBe("");
+      expect(content.trim()).not.toBe("");
+    }
+    for (const text of pageTexts(page)) {
+      for (const pattern of [...PLACEHOLDERS, ...DRAFT_MARKERS]) {
+        expect(text).not.toMatch(pattern);
+      }
+    }
+  });
+
+  it.each(locales)("names the controller, address and contact e-mail (%s)", (_locale, messages) => {
+    const text = messages[pageKey].sections.map((s) => s.content).join("\n");
+    expect(text).toContain("Murat Akkus");
+    expect(text).toContain("Helmsweg 30");
+    expect(text).toContain("21073 Hamburg");
+    expect(text).toContain(CONTACT_EMAIL);
+  });
+
+  it("has the same number of sections in every locale", () => {
+    const counts = locales.map(([, messages]) => messages[pageKey].sections.length);
+    expect(new Set(counts).size).toBe(1);
+  });
+});
+
+describe("datenschutz locale fallback (AKK-383 rev10 Part A)", () => {
+  it("has the 13 sections of Part A, numbered in order, in every locale", () => {
+    for (const [, messages] of locales) {
+      const titles = messages.datenschutz.sections.map((s) => s.title);
+      expect(titles).toHaveLength(13);
+      titles.forEach((title, i) => expect(title.startsWith(`${i + 1}. `)).toBe(true));
+    }
+  });
+
+  it("points the objection in section 4 to the rights section 11 (approved clerical fix)", () => {
+    const section4 = (messages: Messages) => messages.datenschutz.sections[3].content;
+    expect(section4(de)).toContain("(Abschnitt 11)");
+    expect(section4(de)).not.toContain("Abschnitt 10");
+    expect(section4(en)).toContain("(Section 11)");
+    expect(section4(tr)).toContain("(Bölüm 11)");
+    expect(de.datenschutz.sections[10].title).toBe("11. Ihre Rechte");
+  });
+
+  it.each(locales)("states the approved retention periods and processors (%s)", (_locale, messages) => {
+    const text = pageTexts(messages.datenschutz).join("\n");
+    for (const fact of [
+      "12", "365", "27", "14", "7",
+      "netcup GmbH", "Cloudflare", "AgentMail", "Amazon Simple Email Service",
+      "Amazon Web Services EMEA SARL", "Sendinblue SAS (Brevo)", "no-reply@akkusstudio.com",
+      "NEXT_LOCALE", "better-auth.session_token", "__Secure-better-auth.session_token",
+      "pwa-install-v1", "/sw.js", "HmbBfDI", "Ludwig-Erhard-Straße 22",
+      "Art. 21", "Art. 77", "Art. 45", "§ 257 HGB", "§ 147 AO",
+    ]) {
+      expect(text).toContain(fact);
+    }
+  });
+
+  it("keeps internal checklists (Part B/C/D) off the page", () => {
+    for (const [, messages] of locales) {
+      const text = pageTexts(messages.datenschutz).join("\n");
+      expect(text).not.toMatch(/Teil [ABCD]\b|Root-Switch|AKK-\d+|Owner:|Paperclip|Ledger|Runner/);
+    }
+  });
+
+  it.each(locales)("describes the AI-assisted demo request chain of rev10 (%s)", (_locale, messages) => {
+    const sections = messages.datenschutz.sections;
+    const text = pageTexts(messages.datenschutz).join("\n");
+    for (const fact of ["Anthropic", "Claude", "Composio", "Sampark, Inc. (Composio)", "Art. 22", "jonas.mueller@mail.akkusstudio.com"]) {
+      expect(text).toContain(fact);
+    }
+    // Section 6: the four processing steps, in order.
+    const steps = sections[5].content.split("\n").filter((line) => /^\d+\. /.test(line));
+    expect(steps.map((line) => line.slice(0, 3))).toEqual(["1. ", "2. ", "3. ", "4. "]);
+    // Section 8: both new recipients are table rows.
+    expect(sections[7].content).toMatch(/^\| Anthropic \|/m);
+    expect(sections[7].content).toMatch(/^\| Sampark, Inc\. \(Composio\), (USA|ABD) \|/m);
+    // Section 9: third-country list names all five US recipients.
+    for (const name of ["Cloudflare", "Amazon Web Services", "AgentMail", "Anthropic", "Composio"]) {
+      expect(sections[8].content).toContain(name);
+    }
+  });
+
+  it("no longer claims that demo requests are only read and answered by humans (rev10)", () => {
+    expect(pageTexts(de.datenschutz).join("\n")).not.toContain("von Menschen gelesen");
+    expect(pageTexts(en.datenschutz).join("\n")).not.toContain("read and answered by people");
+    expect(pageTexts(tr.datenschutz).join("\n")).not.toContain("insanlar tarafından okunur");
+    expect(de.datenschutz.sections[1].content).toContain("(bei Demo-Anfragen mit Unterstützung eines KI-Modells)");
+    expect(de.datenschutz.sections[5].content).toContain("Sie können dieser Verarbeitung nach Abschnitt 11 widersprechen.");
+    expect(en.datenschutz.sections[5].content).toContain("Section 11");
+    expect(tr.datenschutz.sections[5].content).toContain("Bölüm 11");
+  });
+});
+
+// AKK-439 item 3: the root layout's title template already appends the brand
+// (`%s | <metadata.title>`), so a legal page title must not carry it again.
+describe("legal page titles", () => {
+  type Meta = { metadata: Record<string, { title: string }> & { title: string } };
+  const brand = "{{siteName}}";
+  const count = (s: string, sub: string) => s.split(sub).length - 1;
+
+  it.each(locales)("%s: brand appears exactly once in the rendered <title>", (_, messages) => {
+    const meta = (messages as unknown as Meta).metadata;
+    expect(count(meta.title, brand)).toBe(1);
+    for (const page of [...pages, "agb"]) {
+      const own = meta[page].title;
+      expect(count(own, brand)).toBe(0);
+      expect(count(`${own} | ${meta.title}`, brand)).toBe(1);
+    }
+  });
+});

@@ -16,6 +16,7 @@ import { getDocumentTypes, requireDocumentForStudent, isAdminOnlyDocumentType, t
 import type { Document } from "@/types/crm";
 import { ApiError } from "@/lib/api/client";
 import { toast } from "@/components/Toast";
+import { getFormErrorSummary } from "@/lib/formErrors";
 import { X, Search, Check, Plus, ChevronDown, ChevronRight } from "lucide-react";
 
 interface AdvisorDocumentAssignerProps {
@@ -85,6 +86,7 @@ export default function AdvisorDocumentAssigner({
   onClose,
 }: AdvisorDocumentAssignerProps) {
   const t = useTranslations("documentPage");
+  const tf = useTranslations("formErrors");
   const { locale } = useLocale();
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<
@@ -236,9 +238,11 @@ export default function AdvisorDocumentAssigner({
             ? "You don't have permission to do this."
             : err instanceof ApiError && err.status === 404
               ? "Document type not found."
-              : err instanceof ApiError
-                ? `Failed to assign the document (${err.status}: ${err.message})`
-                : "Failed to assign the document.";
+              : getFormErrorSummary(err, {
+                  t: tf,
+                  fallback: "Failed to assign the document.",
+                  labels: { note: "Note", studentId: "Student", documentTypeId: "Document type" },
+                });
         console.error("[required-document] assign failed:", item.apiId, err);
         failures.push(`${item.name}: ${message}`);
       }

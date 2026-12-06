@@ -4,12 +4,14 @@ const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL?.replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // No `X-Powered-By: Next.js` header (AKK-439 item 3).
+  poweredByHeader: false,
+  // `/` is the public marketing landing page (app/(marketing)/page.tsx). It
+  // redirects to /dashboard itself when NEXT_PUBLIC_MARKETING_LANDING=false.
+  // It is the only home page: the old CMS page at /home permanently (308)
+  // redirects to it; Next.js keeps the query string (AKK-369).
   async redirects() {
-    return [
-      // There is no public landing page; the dashboard guard routes visitors
-      // to the login page or to their role's home.
-      { source: "/", destination: "/dashboard", permanent: false },
-    ];
+    return [{ source: "/home", destination: "/", permanent: true }];
   },
   async headers() {
     return [
@@ -180,6 +182,15 @@ if (backendUrl) {
     {
       source: "/api/v1/conversations",
       destination: `${backendUrl}/api/v1/conversations`,
+    },
+    // Site content management + public content/media (AKK-322).
+    {
+      source: "/api/v1/site-content/:path*",
+      destination: `${backendUrl}/api/v1/site-content/:path*`,
+    },
+    {
+      source: "/api/v1/public/:path*",
+      destination: `${backendUrl}/api/v1/public/:path*`,
     },
   ];
 }
