@@ -3,38 +3,67 @@ name: Deploy Frontend to VPS
 on:
   workflow_dispatch:
     inputs:
+      installation:
+        description: "Installation to deploy to (= GitHub environment)"
+        required: true
+        type: choice
+        options:
+          - production
+          - pilot
       ref:
         description: "Branch, tag or commit SHA to deploy"
         required: false
         default: master
 
-# Never let two deploys touch the release directory at the same time.
+# One deploy per installation at a time (AKK-543): production and the pilot
+# may deploy in parallel, two deploys of the same installation never.
 # cancel-in-progress stays false: killing a deploy mid-flight can leave the
 # symlink pointing at a half-installed release.
 concurrency:
-  group: deploy-vps-frontend
+  group: deploy-vps-${{ inputs.installation }}
   cancel-in-progress: false
+
+# Least privilege for the GITHUB_TOKEN.
+permissions:
+  contents: read
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Every variable and secret below comes from this GitHub environment
+    # (AKK-543): production / pilot, each with Murat as required reviewer. The
+    # signing key exists only there. Repository-level copies must be deleted
+    # (backend repo, docs/runbooks/vps-deploy.md, "GitHub settings").
+    environment: ${{ inputs.installation }}
 
     env:
-      # Relative to the deploy user's home (ssh starts there). Must match
-      # APP_ROOT in deploy/remote-release.sh.
-      APP_ROOT: apps/consultancy-frontend
-      # Loopback port of the Next.js server. 3000 is taken on the VPS. The
-      # backend's Caddy template proxies the web host to 127.0.0.1:3010, so
-      # change both together.
-      FRONTEND_PORT: ${{ vars.FRONTEND_PORT || '3010' }}
+      # The host-side name of the installation: production -> prod.
+      INST: ${{ inputs.installation == 'production' && 'prod' || inputs.installation }}
+      ENV_INSTALLATION: ${{ vars.CMP_INSTALLATION }}
+      # The installation's host names: the deploy gate checks them against
+      # the root-owned conf on the host.
+      WEB_HOST: ${{ vars.PUBLIC_WEB_HOST }}
+      API_HOST: ${{ vars.PUBLIC_API_HOST }}
+      # Loopback port of the Next.js server; must equal FRONTEND_PORT in the
+      # installation's conf (remote-release.sh refuses anything else). No
+      # default: production 3010, pilot its own.
+      FRONTEND_PORT: ${{ vars.FRONTEND_PORT }}
 
     steps:
       # Fail before anything touches the server.
       - name: Check deploy variables
         run: |
           set -euo pipefail
+          [[ "$INST" =~ ^[a-z][a-z0-9]{0,15}$ ]] || { echo "bad installation name" >&2; exit 1; }
+          test "$ENV_INSTALLATION" = "$INST" || { echo "Environment variable CMP_INSTALLATION is '$ENV_INSTALLATION', expected '$INST': this environment is not set up." >&2; exit 1; }
           [[ "$FRONTEND_PORT" =~ ^[0-9]{4,5}$ ]] || { echo "FRONTEND_PORT must be a port number" >&2; exit 1; }
+          # Same pattern as the backend's deploy gate: lower-case host names.
+          re='^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$'
+          for host in "$WEB_HOST" "$API_HOST"; do
+            [[ "$host" =~ $re ]] || { echo "PUBLIC_WEB_HOST / PUBLIC_API_HOST must be bare, lower-case host names." >&2; exit 1; }
+          done
+          test "$WEB_HOST" != "$API_HOST" || { echo "PUBLIC_WEB_HOST and PUBLIC_API_HOST must differ." >&2; exit 1; }
 
       - uses: actions/checkout@v6
         with:
@@ -151,24 +180,53 @@ jobs:
           # the release would silently take precedence over it.
           rm -f "$BUNDLE/.env"
 
-          # The user unit travels with the release; remote-release.sh installs it.
+          # The user unit and the deploy script travel with the release: the
+          # deploy gate runs .deploy/remote-release.sh from the signed release.
           mkdir -p "$BUNDLE/.deploy"
-          cp deploy/consultancy-frontend.service "$BUNDLE/.deploy/"
+          cp deploy/consultancy-frontend.service deploy/remote-release.sh "$BUNDLE/.deploy/"
 
           test -f "$BUNDLE/server.js"
           test -f "$BUNDLE/.deploy/consultancy-frontend.service"
+          test -f "$BUNDLE/.deploy/remote-release.sh"
           test -d "$BUNDLE/.next/static"
           test -d "$BUNDLE/public"
 
           tar czf release.tgz -C "$BUNDLE" .
           ls -lh release.tgz
 
+      # Sign the release with this installation's key (AKK-543, F5). The
+      # payload holds the bundle, the .env and a manifest naming installation,
+      # component, sha and both host names; the gate verifies it with
+      # ssh-keygen -Y verify -n cmp-<inst>.
+      - name: Sign release
+        env:
+          SIGNING_KEY: ${{ secrets.DEPLOY_SIGNING_KEY }}
+          SHA: ${{ steps.release.outputs.sha }}
+        run: |
+          set -euo pipefail
+          test -n "$SIGNING_KEY" || { echo "DEPLOY_SIGNING_KEY secret is empty in environment ${{ inputs.installation }}" >&2; exit 1; }
+          D="$RUNNER_TEMP/deploy"
+          mkdir -p "$D"
+          (umask 077; printf '%s\n' "$SIGNING_KEY" > "$D/signing_key")
+          ssh-keygen -y -P "" -f "$D/signing_key" > /dev/null 2>&1 || { echo "DEPLOY_SIGNING_KEY is not a usable private key." >&2; exit 1; }
+          printf 'cmp-release v1\ninst=%s\ncomponent=frontend\nsha=%s\nweb_host=%s\napi_host=%s\n' \
+            "$INST" "$SHA" "$WEB_HOST" "$API_HOST" > "$D/manifest"
+          cp release.tgz "$D/bundle.tgz"
+          (umask 077; cp .env "$D/env")
+          tar -czf "$D/payload.tgz" -C "$D" manifest bundle.tgz env
+          ssh-keygen -q -Y sign -f "$D/signing_key" -n "cmp-$INST" "$D/payload.tgz"
+          tar -cf "$D/envelope.tar" -C "$D" payload.tgz payload.tgz.sig
+          rm -f "$D/signing_key" "$D/env" "$D/bundle.tgz"
+          ls -lh "$D/envelope.tar"
+
       - name: Configure SSH
         env:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_PORT: ${{ vars.VPS_PORT }}
-          VPS_USER: ${{ vars.VPS_USER }}
+          # The deploy key belongs to cmp_deploy, whose only command is the
+          # gate (restrict,command="/usr/local/sbin/cmp-deploy-gate").
+          VPS_USER: ${{ vars.VPS_USER || 'cmp_deploy' }}
           # Optional: the server's known_hosts line(s). Set it to pin the host
           # key; without it the key is trusted on first use via ssh-keyscan.
           VPS_KNOWN_HOSTS: ${{ vars.VPS_KNOWN_HOSTS }}
@@ -216,45 +274,20 @@ jobs:
           fi
           test -s ~/.ssh/known_hosts || { echo "no known host key for the VPS" >&2; exit 1; }
 
-          ssh vps 'echo "ssh reachable as $(whoami)"'
-
-      - name: Upload environment file
-        run: |
-          set -euo pipefail
-          # Piped through stdin so the value never appears in a command line,
-          # where 'ps' on the runner would expose it. Written to a temp file and
-          # renamed, so a cut connection never leaves a truncated .env behind.
-          ssh vps "
-            set -eu
-            umask 077
-            mkdir -p '$APP_ROOT/shared'
-            cat > '$APP_ROOT/shared/.env.tmp'
-            chmod 600 '$APP_ROOT/shared/.env.tmp'
-            mv '$APP_ROOT/shared/.env.tmp' '$APP_ROOT/shared/.env'
-          " < .env
-
-      - name: Upload release bundle
+      # One ssh call: the forced command on the server puts this line into
+      # SSH_ORIGINAL_COMMAND for cmp-deploy-gate, the signed envelope is stdin.
+      # The gate verifies it, unpacks it as cmp_<inst> and runs the release's
+      # .deploy/remote-release.sh (unit, restart, health check, rollback).
+      - name: Deploy through the gate
         env:
           SHA: ${{ steps.release.outputs.sha }}
         run: |
           set -euo pipefail
-          scp release.tgz "vps:/tmp/release-$SHA.tgz"
-          ssh vps "
-            set -euo pipefail
-            mkdir -p '$APP_ROOT/releases/$SHA'
-            tar xzf '/tmp/release-$SHA.tgz' -C '$APP_ROOT/releases/$SHA'
-            rm -f '/tmp/release-$SHA.tgz'
-          "
-
-      - name: Activate release
-        env:
-          SHA: ${{ steps.release.outputs.sha }}
-        run: |
-          set -euo pipefail
-          # 'bash -s' streams the script from this repo, so the server never
-          # holds a stale copy of it.
-          ssh vps 'bash -s' -- "$SHA" "$FRONTEND_PORT" < deploy/remote-release.sh
+          # Expanded here on purpose: the server runs no shell on this line,
+          # the gate only parses it (all values were checked above).
+          # shellcheck disable=SC2029
+          ssh vps "release $INST frontend $SHA $WEB_HOST $API_HOST" < "$RUNNER_TEMP/deploy/envelope.tar"
 
       - name: Remove credentials
         if: always()
-        run: rm -f ~/.ssh/deploy_key ~/.ssh/config .env
+        run: rm -rf ~/.ssh/deploy_key ~/.ssh/config .env "$RUNNER_TEMP/deploy"

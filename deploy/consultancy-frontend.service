@@ -1,6 +1,7 @@
-# systemd USER unit for otto_agent: ~/.config/systemd/user/consultancy-frontend.service
+# systemd USER unit for the installation user cmp_<inst>:
+# ~/.config/systemd/user/consultancy-frontend.service
 # Shipped in the release bundle and installed by deploy/remote-release.sh.
-# Linger is on for otto_agent, so the service starts at boot without a login.
+# Linger is on for that user, so the service starts at boot without a login.
 [Unit]
 Description=Consultancy Frontend
 
@@ -14,9 +15,10 @@ Type=simple
 
 WorkingDirectory=%h/apps/consultancy-frontend/current
 
-# Next.js reads PORT and HOSTNAME directly. The fallback port is 3010 (3000 is
-# taken on the VPS); the deploy writes PORT from the FRONTEND_PORT repository
-# variable into .env, and EnvironmentFile= overrides Environment=.
+# Next.js reads PORT and HOSTNAME directly. The deploy writes PORT from the
+# FRONTEND_PORT variable of the installation's GitHub environment into .env
+# (remote-release.sh checks it equals the conf), and EnvironmentFile=
+# overrides Environment=. 3010 is only a fallback.
 Environment=PORT=3010
 Environment=HOSTNAME=127.0.0.1
 Environment=NEXT_TELEMETRY_DISABLED=1
