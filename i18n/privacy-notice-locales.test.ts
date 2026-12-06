@@ -16,6 +16,9 @@ describe.each(Object.entries(LOCALES))("%s intake acknowledgement strings", (_na
     privacyNoticeAckRequired: dict.onboarding.errors.privacyNoticeAckRequired,
     accountDataProcessing: dict.profilePage.account.dataProcessing,
     accountDataProcessingApproved: dict.profilePage.account.dataProcessingApproved,
+    // Landing-page feature copy describing this step (Probe / Aegis R2, AKK-541).
+    landingIntakeStep: dict.landing.how.steps[1]?.text,
+    landingSecurityPoint: dict.landing.security.points[5]?.text,
   };
 
   it.each(Object.entries(strings))("%s contains no consent wording", (_key, value) => {

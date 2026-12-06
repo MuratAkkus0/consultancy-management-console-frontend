@@ -1348,7 +1348,7 @@
         },
         {
           "title": "Aufnahmeformular",
-          "text": "Bildung, Zielländer, Sprachen, Budget, Visa-Historie, mit verpflichtender Einwilligung zur Datenverarbeitung."
+          "text": "Bildung, Zielländer, Sprachen, Budget, Visa-Historie, mit Kenntnisnahme der Datenschutzhinweise Ihrer Agentur."
         },
         {
           "title": "Zuweisen",
@@ -1394,7 +1394,7 @@
         },
         {
           "title": "Geschützte Anmeldung",
-          "text": "E-Mail-Bestätigung, Schutz vor Passwort-Raten, und die Einwilligung wird mit Zeitpunkt gespeichert."
+          "text": "E-Mail-Bestätigung, Schutz vor Passwort-Raten, und die Kenntnisnahme der Datenschutzhinweise wird mit Zeitpunkt gespeichert."
         }
       ]
     },

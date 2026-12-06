@@ -1348,7 +1348,7 @@
         },
         {
           "title": "Intake form",
-          "text": "Education, target countries, languages, budget and visa history, with mandatory consent to data processing."
+          "text": "Education, target countries, languages, budget and visa history, with an acknowledgement of your agency's privacy notice."
         },
         {
           "title": "Assign",
@@ -1394,7 +1394,7 @@
         },
         {
           "title": "Protected sign-in",
-          "text": "Email verification and protection against password guessing. Consent is stored with a timestamp."
+          "text": "Email verification and protection against password guessing. The privacy-notice acknowledgement is stored with a timestamp."
         }
       ]
     },

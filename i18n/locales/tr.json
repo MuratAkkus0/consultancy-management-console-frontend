@@ -1348,7 +1348,7 @@
         },
         {
           "title": "Tanışma formu",
-          "text": "Eğitim, hedef ülkeler, diller, bütçe, vize geçmişi; kişisel veri işleme onayı zorunludur."
+          "text": "Eğitim, hedef ülkeler, diller, bütçe, vize geçmişi; ajansınızın aydınlatma metninin okunduğu kaydedilir."
         },
         {
           "title": "Atama",
@@ -1394,7 +1394,7 @@
         },
         {
           "title": "Korunan giriş",
-          "text": "E-posta doğrulaması ve şifre tahmini saldırılarına karşı koruma. Onaylar zamanıyla birlikte kaydedilir."
+          "text": "E-posta doğrulaması ve şifre tahmini saldırılarına karşı koruma. Aydınlatma metninin okunduğu, zamanıyla birlikte kaydedilir."
         }
       ]
     },
