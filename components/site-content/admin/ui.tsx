@@ -37,7 +37,7 @@ export function Forbidden() {
 export function Spinner() {
   return (
     <div className="flex items-center justify-center py-16" aria-busy="true">
-      <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary0 border-t-transparent" />
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
     </div>
   );
 }
