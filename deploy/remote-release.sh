@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
 #
-# Runs ON THE VPS as the deploy user (otto_agent), rootless. Streamed via:
-#   ssh vps 'bash -s' -- <sha> <port> < this-file
+# Runs ON THE VPS as the installation user cmp_<inst>, rootless (AKK-543).
+# Started by the backend repo's deploy gate (deploy/host/cmp-deploy-gate,
+# apply step) from the signed release it just unpacked:
+#   CMP_INSTALLATION=<inst> CMP_CONF=/etc/cmp/installations/<inst>.conf \
+#     bash <release>/.deploy/remote-release.sh <sha> <web-host> <api-host>
 #
 # The app runs as a systemd USER service (linger is on). No sudo: Caddy is
 # configured by the backend repo's deploy (deploy/caddy/consultancy.caddy).
+# The loopback port is FRONTEND_PORT from the installation's root-owned conf.
 #
 # NEVER use 'set -x' here: the trace would leak env values into the Actions log.
 set -euo pipefail
@@ -12,10 +16,31 @@ set -euo pipefail
 APP_ROOT="$HOME/apps/consultancy-frontend"
 CURRENT_LINK="$APP_ROOT/current"
 RELEASE_SHA="${1:?"release sha is required"}"
-# Loopback port of the Next.js server (repository variable FRONTEND_PORT).
-# The backend's Caddy template proxies the web host to 127.0.0.1:3010; keep
-# the two in step.
-APP_PORT="${2:-3010}"
+WEB_HOST="${2:?"web host is required"}"
+API_HOST="${3:?"api host is required"}"
+
+# The root-owned conf of this installation (backend repo,
+# deploy/host/provision.sh), read as data.
+INST="${CMP_INSTALLATION:?"CMP_INSTALLATION is not set: deploys go through cmp-deploy-gate"}"
+CONF="${CMP_CONF:-/etc/cmp/installations/$INST.conf}"
+if [[ ! "$INST" =~ ^[a-z][a-z0-9]{0,15}$ ]] || [ ! -r "$CONF" ]; then
+  echo "Installation '$INST' has no readable conf at $CONF." >&2
+  exit 1
+fi
+conf_get() { sed -n "s/^$1=//p" "$CONF" | tail -n 1; }
+if [ "$(conf_get CMP_USER)" != "$(id -un)" ]; then
+  echo "This deploy must run as $(conf_get CMP_USER), not $(id -un)." >&2
+  exit 1
+fi
+# The gate checked the host names already; repeated so this script is safe on
+# its own.
+if [ "$WEB_HOST" != "$(conf_get WEB_HOST)" ] || [ "$API_HOST" != "$(conf_get API_HOST)" ]; then
+  echo "The host names are not the ones allowed for installation $INST ($CONF)." >&2
+  exit 1
+fi
+# Loopback port of the Next.js server. The backend's Caddy template proxies
+# the web host to the same FRONTEND_PORT of the conf.
+APP_PORT="$(conf_get FRONTEND_PORT)"
 RELEASES_DIR="$APP_ROOT/releases"
 RELEASE_DIR="$RELEASES_DIR/$RELEASE_SHA"
 SHARED_DIR="$APP_ROOT/shared"
@@ -133,6 +158,16 @@ if [ ! -f "$SHARED_DIR/.env" ]; then
   echo ".env file not found in $SHARED_DIR" >&2
   exit 1
 fi
+
+# The .env (built by the workflow, signed with the release) carries PORT for
+# Next.js; it must be this installation's port, or Caddy would proxy to
+# nothing (or to another installation's port, which nftables refuses).
+env_port="$(sed -n 's/^PORT=//p' "$SHARED_DIR/.env" | tail -n 1 | tr -d "\"'\r ")"
+if [ "$env_port" != "$APP_PORT" ]; then
+  echo "PORT in the uploaded .env ('$env_port') is not FRONTEND_PORT=$APP_PORT of $CONF: set the FRONTEND_PORT variable of this GitHub environment." >&2
+  exit 1
+fi
+echo "Installation: $INST, frontend port: $APP_PORT"
 
 # --- release ----------------------------------------------------------------
 
