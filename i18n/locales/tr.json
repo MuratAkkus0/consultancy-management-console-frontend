@@ -358,8 +358,8 @@
       "status": "Hesap Durumu",
       "memberSince": "Üyelik Tarihi",
       "timezone": "Saat Dilimi",
-      "dataProcessing": "Veri İşleme Onayı",
-      "dataProcessingApproved": "Onaylandı"
+      "dataProcessing": "Aydınlatma metni",
+      "dataProcessingApproved": "Okundu"
     },
     "status": {
       "active": "Aktif",
@@ -475,7 +475,7 @@
     },
     "errors": {
       "requiredFields": "Lütfen zorunlu alanları doldurun.",
-      "consentRequired": "Veri işlenmesi onayı gereklidir.",
+      "privacyNoticeAckRequired": "Lütfen aydınlatma metnini okuduğunuzu işaretleyin.",
       "submitFailed": "Gönderim başarısız oldu. Lütfen tekrar deneyin."
     },
     "steps": {
@@ -522,7 +522,8 @@
       "currentVisaProcess": "Mevcut Vize Süreci",
       "expectations": "Beklentiler",
       "notes": "Notlar",
-      "consentText": "Kişisel verilerimin işlenmesine onay veriyorum."
+      "privacyNoticeAck": "{org} tarafından sunulan <link>aydınlatma metnini</link> okudum.",
+      "privacyNoticeAckLabel": "Aydınlatma metni okundu"
     },
     "educationOptions": {
       "lise_ogrencisi": "Lise Öğrencisi",
@@ -1347,7 +1348,7 @@
         },
         {
           "title": "Tanışma formu",
-          "text": "Eğitim, hedef ülkeler, diller, bütçe, vize geçmişi; kişisel veri işleme onayı zorunludur."
+          "text": "Eğitim, hedef ülkeler, diller, bütçe, vize geçmişi; ajansınızın aydınlatma metninin okunduğu kaydedilir."
         },
         {
           "title": "Atama",
@@ -1393,7 +1394,7 @@
         },
         {
           "title": "Korunan giriş",
-          "text": "E-posta doğrulaması ve şifre tahmini saldırılarına karşı koruma. Onaylar zamanıyla birlikte kaydedilir."
+          "text": "E-posta doğrulaması ve şifre tahmini saldırılarına karşı koruma. Aydınlatma metninin okunduğu, zamanıyla birlikte kaydedilir."
         }
       ]
     },

@@ -3,6 +3,9 @@ import { buildStudentProfile, submitOnboarding, updateOnboarding } from "./onboa
 import { defaultPreInterview, type PreInterviewData } from "@/types/preInterview";
 
 jest.mock("./client", () => ({ apiFetch: jest.fn() }));
+jest.mock("@/lib/site-config", () => ({
+  ORG_PRIVACY_URL: "https://agentur.example/datenschutz",
+}));
 
 const fetchMock = apiFetch as jest.Mock;
 
@@ -85,7 +88,7 @@ describe("buildStudentProfile", () => {
 
 describe("submitOnboarding", () => {
   it("POSTs the profile with TR defaults and the consent flag", async () => {
-    await submitOnboarding({ ...defaultPreInterview, consent: true });
+    await submitOnboarding({ ...defaultPreInterview, consent: true }, "de");
 
     const [path, init] = fetchMock.mock.calls[0];
     expect(path).toBe("/api/v1/onboarding");
@@ -94,8 +97,17 @@ describe("submitOnboarding", () => {
     expect(body).toMatchObject({ nationality: "TR", countryOfResidence: "TR", isDataProcessingAccepted: true });
   });
 
+  it("sends the privacy-notice acknowledgement: version, shown locale and the organisation's URL", async () => {
+    await submitOnboarding({ ...defaultPreInterview, consent: true }, "de");
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).privacyNotice).toEqual({
+      version: "2026-12-06",
+      locale: "de",
+      url: "https://agentur.example/datenschutz",
+    });
+  });
+
   it("only accepts consent when it is exactly true", async () => {
-    await submitOnboarding({ ...filled, consent: "yes" as unknown as boolean });
+    await submitOnboarding({ ...filled, consent: "yes" as unknown as boolean }, "tr");
     expect(JSON.parse(fetchMock.mock.calls[0][1].body).isDataProcessingAccepted).toBe(false);
   });
 });
