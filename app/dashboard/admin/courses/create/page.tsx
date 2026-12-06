@@ -83,7 +83,7 @@ export default function CreateCoursePage() {
               required
               value={form.courseName}
               onChange={(e) => handleChange("courseName", e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="Örn: Almanca A1 Başlangıç"
             />
           </div>
@@ -98,7 +98,7 @@ export default function CreateCoursePage() {
               <select
                 value={form.consultantId || ""}
                 onChange={(e) => handleChange("consultantId", e.target.value)}
-                className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+                className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 <option value="">Danışman seçin...</option>
                 {consultants.map((c) => (
@@ -116,7 +116,7 @@ export default function CreateCoursePage() {
               type="text"
               value={form.level || ""}
               onChange={(e) => handleChange("level", e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="Örn: A1, B2, IELTS"
             />
           </div>
@@ -127,7 +127,7 @@ export default function CreateCoursePage() {
               type="date"
               value={form.startDate || ""}
               onChange={(e) => handleChange("startDate", e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
 
@@ -137,7 +137,7 @@ export default function CreateCoursePage() {
               type="date"
               value={form.endDate || ""}
               onChange={(e) => handleChange("endDate", e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
 
@@ -147,7 +147,7 @@ export default function CreateCoursePage() {
               type="text"
               value={form.schedule || ""}
               onChange={(e) => handleChange("schedule", e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="Örn: Pazartesi-Cuma 18:00-20:00"
             />
           </div>
@@ -158,7 +158,7 @@ export default function CreateCoursePage() {
               rows={3}
               value={form.courseDescription || ""}
               onChange={(e) => handleChange("courseDescription", e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="Kurs açıklaması..."
             />
           </div>
@@ -174,7 +174,7 @@ export default function CreateCoursePage() {
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-xl text-sm font-semibold hover:bg-orange-600 disabled:opacity-50 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary-dark disabled:opacity-50 transition-colors"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Kurs Oluştur

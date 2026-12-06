@@ -55,7 +55,7 @@ export default function AdvisorApplicationForm({ students, editData, saving, onS
           {!editData && (
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Öğrenci</label>
-              <select value={studentId} onChange={(e) => setStudentId(e.target.value)} required className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <select value={studentId} onChange={(e) => setStudentId(e.target.value)} required className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                 <option value="">Öğrenci seçin...</option>
                 {students.map((s) => <option key={s.userId} value={s.userId}>{s.firstName} {s.lastName}</option>)}
               </select>
@@ -63,25 +63,25 @@ export default function AdvisorApplicationForm({ students, editData, saving, onS
           )}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Kurum</label>
-            <input type="text" value={universityName} onChange={(e) => setUniversityName(e.target.value)} required={!editData} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Technical University of Munich" />
+            <input type="text" value={universityName} onChange={(e) => setUniversityName(e.target.value)} required={!editData} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Technical University of Munich" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Program</label>
-            <input type="text" value={targetProgram} onChange={(e) => setTargetProgram(e.target.value)} required={!editData} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Data Science MSc" />
+            <input type="text" value={targetProgram} onChange={(e) => setTargetProgram(e.target.value)} required={!editData} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Data Science MSc" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Lokasyon</label>
-            <input type="text" value={targetCity} onChange={(e) => setTargetCity(e.target.value)} required={!editData} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Münih" />
+            <input type="text" value={targetCity} onChange={(e) => setTargetCity(e.target.value)} required={!editData} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Münih" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Durum</label>
-            <select value={status} onChange={(e) => setStatus(e.target.value as "applied" | "accepted" | "rejected")} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+            <select value={status} onChange={(e) => setStatus(e.target.value as "applied" | "accepted" | "rejected")} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary">
               {statusOptions.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
           </div>
           <div className="flex gap-3 pt-2">
             <button type="button" onClick={onClose} className="flex-1 px-4 py-2.5 border border-gray-200 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-50">İptal</button>
-            <button type="submit" disabled={saving} className="flex-1 px-4 py-2.5 bg-orange-500 text-white rounded-xl text-sm font-medium hover:bg-orange-600 disabled:opacity-60">{editData ? "Güncelle" : "Ekle"}</button>
+            <button type="submit" disabled={saving} className="flex-1 px-4 py-2.5 bg-primary text-white rounded-xl text-sm font-medium hover:bg-primary-dark disabled:opacity-60">{editData ? "Güncelle" : "Ekle"}</button>
           </div>
         </form>
       </div>

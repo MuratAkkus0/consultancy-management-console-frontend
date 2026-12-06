@@ -73,14 +73,14 @@ export default function PaymentModal({
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
 
       <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
-        <div className="bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-4 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-primary to-primary-dark px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
               <CreditCard className="w-5 h-5 text-white" />
             </div>
             <div>
               <h3 className="text-white font-bold text-lg">{t("title")}</h3>
-              <p className="text-orange-100 text-xs">{description}</p>
+              <p className="text-primary-light text-xs">{description}</p>
             </div>
           </div>
           <button onClick={onClose} className="text-white/80 hover:text-white transition-colors">
@@ -89,9 +89,9 @@ export default function PaymentModal({
         </div>
 
         <div className="p-6 space-y-5">
-          <div className="bg-orange-50 rounded-xl p-4 text-center border border-orange-100">
-            <p className="text-sm text-orange-600 font-medium">{t("amountLabel")}</p>
-            <p className="text-3xl font-bold text-orange-700 mt-1">
+          <div className="bg-primary-soft rounded-xl p-4 text-center border border-primary-light">
+            <p className="text-sm text-primary-dark font-medium">{t("amountLabel")}</p>
+            <p className="text-3xl font-bold text-brand-700 mt-1">
               {amount.toLocaleString()} {currency}
             </p>
           </div>

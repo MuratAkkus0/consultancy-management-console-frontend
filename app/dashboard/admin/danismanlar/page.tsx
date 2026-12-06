@@ -200,7 +200,7 @@ export default function AdminAdvisors() {
         action={
           <button
             onClick={() => setShowModal(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-xl text-sm font-semibold hover:bg-orange-600 transition-all shadow-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary-dark transition-all shadow-sm"
           >
             <Plus className="w-4 h-4" /> {tCreate("title")}
           </button>
@@ -221,7 +221,7 @@ export default function AdminAdvisors() {
 
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
         </div>
       ) : advisors.length === 0 ? (
         <div className="bg-white rounded-xl p-12 text-center border border-gray-100">
@@ -232,14 +232,14 @@ export default function AdminAdvisors() {
           {advisors.map((a) => {
             const isActive = a.isActive !== false;
             return (
-              <div key={a.id} className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 hover:shadow-md hover:border-orange-200 transition-all">
+              <div key={a.id} className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 hover:shadow-md hover:border-brand-200 transition-all">
                 <Link
                   href={`/dashboard/admin/danismanlar/${a.id}`}
                   className="block"
                 >
                   <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
-                      <span className="text-lg font-bold text-orange-600">{a.avatar}</span>
+                    <div className="w-12 h-12 rounded-full bg-primary-light flex items-center justify-center shrink-0">
+                      <span className="text-lg font-bold text-primary-dark">{a.avatar}</span>
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
@@ -258,7 +258,7 @@ export default function AdminAdvisors() {
                   </div>
                 </Link>
                 <div className="flex items-center justify-between pt-2 border-t border-gray-100 mt-2">
-                  <div className="flex items-center gap-2 text-sm font-medium text-orange-600">
+                  <div className="flex items-center gap-2 text-sm font-medium text-primary-dark">
                     <Users className="w-4 h-4" />
                     <span>{a.studentCount} {t("studentCount")}</span>
                   </div>
@@ -279,10 +279,10 @@ export default function AdminAdvisors() {
                     </button>
                     <button
                       onClick={() => handleEditClick(a)}
-                      className="p-1.5 hover:bg-orange-50 rounded-lg transition-colors"
+                      className="p-1.5 hover:bg-primary-soft rounded-lg transition-colors"
                       title="Düzenle"
                     >
-                      <Pencil className="w-4 h-4 text-orange-400" />
+                      <Pencil className="w-4 h-4 text-brand-400" />
                     </button>
                     <button
                       onClick={() => handleDeleteClick(a)}
@@ -326,13 +326,13 @@ export default function AdminAdvisors() {
                   <label className="block text-xs font-medium text-gray-700 mb-1">{tCreate("firstName")}</label>
                   <input type="text" value={form.firstName} onChange={(e) => handleChange("firstName", e.target.value)}
                     placeholder={tCreate("firstNamePlaceholder")}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gray-700 mb-1">{tCreate("lastName")}</label>
                   <input type="text" value={form.lastName} onChange={(e) => handleChange("lastName", e.target.value)}
                     placeholder={tCreate("lastNamePlaceholder")}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
               </div>
 
@@ -341,13 +341,13 @@ export default function AdminAdvisors() {
                   <label className="block text-xs font-medium text-gray-700 mb-1">{tCreate("email")}</label>
                   <input type="email" value={form.email} onChange={(e) => handleChange("email", e.target.value)}
                     placeholder={tCreate("emailPlaceholder")}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gray-700 mb-1">{tCreate("password")}</label>
                   <input type="password" value={form.password} onChange={(e) => handleChange("password", e.target.value)}
                     placeholder={tCreate("passwordPlaceholder")}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
               </div>
 
@@ -357,7 +357,7 @@ export default function AdminAdvisors() {
                   <div className="relative">
                     <input type={showPassword ? "text" : "password"} value={form.password} onChange={(e) => handleChange("password", e.target.value)}
                       placeholder={tCreate("passwordPlaceholder")}
-                      className="w-full px-3 py-2 pr-10 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                      className="w-full px-3 py-2 pr-10 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
@@ -373,14 +373,14 @@ export default function AdminAdvisors() {
                   <label className="block text-xs font-medium text-gray-700 mb-1">Confirm password</label>
                   <input type={showPassword ? "text" : "password"} value={form.confirmPassword} onChange={(e) => handleChange("confirmPassword", e.target.value)}
                     placeholder="Confirm password"
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
               </div>
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">{tCreate("phone")}</label>
                 <input type="text" value={form.phone} onChange={(e) => handleChange("phone", e.target.value)}
                   placeholder={tCreate("phonePlaceholder")}
-                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
               </div>
             </div>
 
@@ -389,7 +389,7 @@ export default function AdminAdvisors() {
                 {tCreate("cancel")}
               </button>
               <button onClick={handleSubmit} disabled={isSubmitting || !form.firstName || !form.lastName || !form.email || !form.password || form.password !== form.confirmPassword}
-                className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-xl text-sm font-semibold hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed">
+                className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed">
                 {isSubmitting ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -431,13 +431,13 @@ export default function AdminAdvisors() {
                   <label className="block text-xs font-medium text-gray-700 mb-1">Ad</label>
                   <input type="text" value={editForm.firstName} onChange={(e) => handleEditChange("firstName", e.target.value)}
                     placeholder="Ad"
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gray-700 mb-1">Soyad</label>
                   <input type="text" value={editForm.lastName} onChange={(e) => handleEditChange("lastName", e.target.value)}
                     placeholder="Soyad"
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
               </div>
 
@@ -446,13 +446,13 @@ export default function AdminAdvisors() {
                   <label className="block text-xs font-medium text-gray-700 mb-1">E-posta</label>
                   <input type="email" value={editForm.email} onChange={(e) => handleEditChange("email", e.target.value)}
                     placeholder="E-posta"
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gray-700 mb-1">Telefon</label>
                   <input type="text" value={editForm.phone} onChange={(e) => handleEditChange("phone", e.target.value)}
                     placeholder="Telefon"
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
                 </div>
               </div>
 
@@ -460,7 +460,7 @@ export default function AdminAdvisors() {
                 <label className="block text-xs font-medium text-gray-700 mb-1">Maks. Aktif Öğrenci</label>
                 <input type="number" min={1} max={100} value={editForm.maxActiveStudents} onChange={(e) => handleEditChange("maxActiveStudents", e.target.value)}
                   placeholder="5"
-                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
               </div>
             </div>
 
@@ -469,7 +469,7 @@ export default function AdminAdvisors() {
                 İptal
               </button>
               <button onClick={handleEditSubmit} disabled={editSaving || !editForm.firstName || !editForm.lastName || !editForm.email}
-                className="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-xl text-sm font-semibold hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed">
+                className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed">
                 {editSaving ? (
                   <>
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

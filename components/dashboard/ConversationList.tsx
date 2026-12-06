@@ -87,7 +87,7 @@ export default function ConversationList({
             placeholder="Mesajlarda ara..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-sm bg-gray-50 rounded-xl border border-gray-200 outline-none focus:border-orange-300 transition-colors"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-gray-50 rounded-xl border border-gray-200 outline-none focus:border-brand-300 transition-colors"
           />
         </div>
       </div>
@@ -95,7 +95,7 @@ export default function ConversationList({
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         {loading && (
           <div className="flex items-center justify-center py-12">
-            <div className="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
+            <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
           </div>
         )}
 
@@ -119,10 +119,10 @@ export default function ConversationList({
               key={c.id}
               onClick={() => onSelect(c)}
               className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-gray-50 ${
-                isActive ? "bg-orange-50 border-r-2 border-orange-500" : ""
+                isActive ? "bg-primary-soft border-r-2 border-primary" : ""
               }`}
             >
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
                 {initials}
               </div>
 
@@ -131,7 +131,7 @@ export default function ConversationList({
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span
                       className={`text-sm font-medium truncate ${
-                        isActive ? "text-orange-600" : "text-gray-800"
+                        isActive ? "text-primary-dark" : "text-gray-800"
                       }`}
                     >
                       {otherName}

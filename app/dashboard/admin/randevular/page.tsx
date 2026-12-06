@@ -164,7 +164,7 @@ export default function AdminAppointmentsPage() {
         filters={STATUS_FILTERS.map((key) => ({
           key,
           label: tFilters(key === "completed" ? "filters.past" : `filters.${key}`),
-          color: { all: "text-orange-600", upcoming: "text-emerald-600", completed: "text-gray-600", cancelled: "text-red-600" }[key],
+          color: { all: "text-primary-dark", upcoming: "text-emerald-600", completed: "text-gray-600", cancelled: "text-red-600" }[key],
         }))}
         stats={filterStats}
         activeFilter={filterStatus}
@@ -181,13 +181,13 @@ export default function AdminAppointmentsPage() {
             setPage(1);
           }}
           placeholder="Danışman, öğrenci veya konu ara..."
-          className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+          className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary"
         />
       </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-6 h-6 text-orange-500 animate-spin" />
+          <Loader2 className="w-6 h-6 text-primary animate-spin" />
         </div>
       ) : paged.length === 0 ? (
         <div className="bg-white rounded-xl p-12 text-center border border-gray-100">

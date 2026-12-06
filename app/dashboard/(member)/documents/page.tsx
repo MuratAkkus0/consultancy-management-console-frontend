@@ -269,15 +269,15 @@ export default function DocumentsPage() {
       <Toaster />
       <PageTitle namespace="documentPage" helpKey="memberDocuments" />
 
-      <div className="bg-gradient-to-r from-orange-100/50 to-orange-50 rounded-xl p-5">
+      <div className="bg-gradient-to-r from-primary-light/50 to-primary-soft rounded-xl p-5">
         <div className="flex items-center justify-between gap-4">
           <h3 className="font-semibold text-gray-900">{t("progressTitle")}</h3>
-          <span className="text-sm font-semibold text-orange-600 shrink-0">%{Math.round(progress)} {t("progressCompleted")}</span>
+          <span className="text-sm font-semibold text-primary-dark shrink-0">%{Math.round(progress)} {t("progressCompleted")}</span>
         </div>
         <p className="text-sm text-gray-500 mt-1">{uploadedCount} / {totalCount} {t("progressSuffix")}</p>
         <div className="mt-3">
           <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
-            <div className="h-full bg-orange-500 rounded-full transition-all duration-500" style={{ width: `${progress}%` }} />
+            <div className="h-full bg-primary rounded-full transition-all duration-500" style={{ width: `${progress}%` }} />
           </div>
         </div>
       </div>
@@ -357,7 +357,7 @@ export default function DocumentsPage() {
                           onClick={() => setConfirmTarget({ type: "reupload", id: document.id })}
                           disabled={isUploading}
                           title={t("actions.upload")}
-                          className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-medium text-orange-600 bg-orange-50 rounded-lg hover:bg-orange-100 transition-colors disabled:opacity-50"
+                          className="flex-1 inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-medium text-primary-dark bg-primary-soft rounded-lg hover:bg-primary-light transition-colors disabled:opacity-50"
                         >
                           <RefreshCw className="w-3.5 h-3.5" />
                         </button>
@@ -389,10 +389,10 @@ export default function DocumentsPage() {
                       onClick={() => handleFileUpload(document.id)}
                       disabled={isUploading}
                       title={isUploading ? t("upload.loading") : t("actions.upload")}
-                      className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium text-orange-600 border border-orange-300 rounded-lg hover:bg-orange-50 transition-all disabled:opacity-50"
+                      className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium text-primary-dark border border-brand-300 rounded-lg hover:bg-primary-soft transition-all disabled:opacity-50"
                     >
                       {isUploading ? (
-                        <div className="w-4 h-4 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                       ) : (
                         <Upload className="w-4 h-4" />
                       )}

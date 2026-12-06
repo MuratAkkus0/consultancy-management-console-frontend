@@ -81,7 +81,7 @@ export default function DashboardPage() {
     basvurularim: { count: applicationCount, color: "bg-blue-500" },
     belgelerim: { count: missingDocumentCount, color: "bg-red-500" },
     randevularim: { count: upcomingAppointmentCount, color: "bg-yellow-500" },
-    odemelerim: { count: pendingPaymentCount, color: "bg-orange-500" },
+    odemelerim: { count: pendingPaymentCount, color: "bg-primary" },
     kurslarim: { count: courseCount, color: "bg-emerald-500" },
   };
 
@@ -128,7 +128,7 @@ function MenuCard({
   return (
     <Link
       href={href}
-      className="group relative bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:border-orange-200 transition-all duration-200"
+      className="group relative bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md hover:border-brand-200 transition-all duration-200"
     >
       {badge && badge.count > 0 && (
         <span className={`absolute -top-2 -right-2 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold text-white ${badge.color}`}>
@@ -136,18 +136,18 @@ function MenuCard({
         </span>
       )}
       <div className="flex items-start gap-4">
-        <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center shrink-0 group-hover:bg-orange-100 transition-colors">
-          <Icon className="w-6 h-6 text-orange-500" />
+        <div className="w-12 h-12 rounded-xl bg-primary-soft flex items-center justify-center shrink-0 group-hover:bg-primary-light transition-colors">
+          <Icon className="w-6 h-6 text-primary" />
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-gray-900 group-hover:text-orange-600 transition-colors">
+          <h3 className="font-semibold text-gray-900 group-hover:text-primary-dark transition-colors">
             {t(titleKey)}
           </h3>
           <p className="text-sm text-gray-500 mt-1 line-clamp-2">
             {t(descriptionKey)}
           </p>
         </div>
-        <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-orange-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+        <ArrowRight className="w-5 h-5 text-gray-300 group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0 mt-1" />
       </div>
     </Link>
   );

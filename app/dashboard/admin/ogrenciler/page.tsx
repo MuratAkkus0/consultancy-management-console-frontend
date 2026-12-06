@@ -115,7 +115,7 @@ export default function AdminStudents() {
         <input
           type="text" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }}
           placeholder={t("searchPlaceholder")}
-          className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+          className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary"
         />
       </div>
 
@@ -133,7 +133,7 @@ export default function AdminStudents() {
 
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
         </div>
       ) : students.length === 0 ? (
         <div className="bg-white rounded-xl p-12 text-center border border-gray-100">
@@ -150,7 +150,7 @@ export default function AdminStudents() {
               <div key={s.id} className="flex flex-col justify-between p-4 border border-gray-100 rounded-lg hover:shadow-md transition-shadow bg-white">
                 <div>
                   <div className="flex items-center justify-between">
-                    <Link href={`/dashboard/danisman-ogrenciler/${s.id}`} className="font-medium text-gray-900 hover:text-orange-600">
+                    <Link href={`/dashboard/danisman-ogrenciler/${s.id}`} className="font-medium text-gray-900 hover:text-primary-dark">
                       {s.preInterview.firstName} {s.preInterview.lastName}
                     </Link>
                     <div className="flex items-center gap-1">
@@ -183,7 +183,7 @@ export default function AdminStudents() {
                   {isDirty(s.id) && (
                     <button
                       onClick={() => handleSaveClick(s.id)}
-                      className="flex items-center gap-1 px-2 py-1 bg-orange-500 text-white rounded-lg text-xs font-medium hover:bg-orange-600"
+                      className="flex items-center gap-1 px-2 py-1 bg-primary text-white rounded-lg text-xs font-medium hover:bg-primary-dark"
                     >
                       <Save className="w-3 h-3" /> {t("save")}
                     </button>

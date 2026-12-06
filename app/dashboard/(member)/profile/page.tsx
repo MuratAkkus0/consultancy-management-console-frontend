@@ -768,7 +768,7 @@ export default function ProfilePage() {
             <button
             onClick={handleSave}
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-orange-500 text-white rounded-lg hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-medium"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-lg hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-medium"
           >
             {saving ? t("buttons.saving") : t("buttons.save")}
           </button>
@@ -806,7 +806,7 @@ export default function ProfilePage() {
                 onClick={() => setActiveTab(tab.key as TabType)}
                 className={`whitespace-nowrap pb-3 text-sm font-medium border-b-2 transition-colors ${
                   isActive
-                    ? "border-orange-500 text-orange-600"
+                    ? "border-primary text-primary-dark"
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
                 }`}
               >
@@ -841,7 +841,7 @@ export default function ProfilePage() {
                       </button>
                     </>
                   ) : (
-                    <label className="flex flex-col items-center justify-center w-28 h-36 bg-white border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-orange-400 transition-colors">
+                    <label className="flex flex-col items-center justify-center w-28 h-36 bg-white border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-brand-400 transition-colors">
                       <User className="w-10 h-10 text-gray-300 mb-1" />
                       <span className="text-xs text-gray-400">{t("biometricPhoto.noPhoto")}</span>
                       <input
@@ -875,7 +875,7 @@ export default function ProfilePage() {
                   <p>{t("biometricPhoto.purpose")}</p>
                   <p className="text-xs text-gray-400">{t("biometricPhoto.specs")}</p>
                   {personalInfo.profilePhoto && (
-                    <label className="inline-flex items-center gap-1.5 text-orange-600 hover:text-orange-700 cursor-pointer text-xs font-medium mt-2">
+                    <label className="inline-flex items-center gap-1.5 text-primary-dark hover:text-brand-700 cursor-pointer text-xs font-medium mt-2">
                       <Camera className="w-3.5 h-3.5" />
                       {t("biometricPhoto.change")}
                       <input

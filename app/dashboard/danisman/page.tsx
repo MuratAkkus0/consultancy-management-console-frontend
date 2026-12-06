@@ -99,7 +99,7 @@ export default function AdvisorDashboard() {
   return (
     <div className="space-y-8">
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex items-center gap-4">
-        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shrink-0 text-lg font-bold text-white">
+        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center shrink-0 text-lg font-bold text-white">
           {initials}
         </div>
         <div className="flex-1 min-w-0">
@@ -145,7 +145,7 @@ export default function AdvisorDashboard() {
             </div>
             <Link
               href="/dashboard/danisman-randevular"
-              className="flex items-center gap-1 text-xs font-medium text-orange-600 hover:text-orange-700"
+              className="flex items-center gap-1 text-xs font-medium text-primary-dark hover:text-brand-700"
             >
               {t("viewAll")} <ArrowRight className="w-3 h-3" />
             </Link>

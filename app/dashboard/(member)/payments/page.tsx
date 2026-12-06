@@ -57,7 +57,7 @@ export default function PaymentsPage() {
 
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <Loader2 className="w-8 h-8 text-orange-500 animate-spin" />
+          <Loader2 className="w-8 h-8 text-primary animate-spin" />
         </div>
       ) : (
         <>
@@ -126,7 +126,7 @@ export default function PaymentsPage() {
                       {!isPaid && (
                         <button
                           onClick={() => setSelectedPayment(payment)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-orange-500 text-white rounded-lg text-sm font-medium hover:bg-orange-600 transition-colors"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-dark transition-colors"
                         >
                           Öde
                         </button>

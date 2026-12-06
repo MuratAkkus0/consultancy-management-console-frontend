@@ -159,7 +159,7 @@ export default function InvoiceFileRecoveryDialog({ entry, onClose, onRecovered 
                   setError("");
                 }
               }}
-              className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-orange-50 file:text-orange-600 hover:file:bg-orange-100"
+              className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-primary-soft file:text-primary-dark hover:file:bg-primary-light"
             />
             <p className="text-xs text-gray-400 mt-1">{labels.pdf}</p>
           </div>
@@ -169,7 +169,7 @@ export default function InvoiceFileRecoveryDialog({ entry, onClose, onRecovered 
           <button type="button" onClick={close} disabled={saving} className="flex-1 py-2.5 text-sm font-medium text-gray-700 bg-gray-100 rounded-xl hover:bg-gray-200 transition-colors">
             {labels.cancel}
           </button>
-          <button type="button" onClick={() => { void submit(); }} disabled={saving || !file} className="flex-1 py-2.5 text-sm font-medium text-white bg-orange-500 rounded-xl hover:bg-orange-600 transition-colors disabled:opacity-50">
+          <button type="button" onClick={() => { void submit(); }} disabled={saving || !file} className="flex-1 py-2.5 text-sm font-medium text-white bg-primary rounded-xl hover:bg-primary-dark transition-colors disabled:opacity-50">
             {saving ? labels.saving : labels.submit}
           </button>
         </div>

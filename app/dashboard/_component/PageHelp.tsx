@@ -35,7 +35,7 @@ export default function PageHelp({ pageKey }: PageHelpProps) {
         onClick={() => setOpen(true)}
         aria-label={content.title}
         title={content.title}
-        className="inline-flex items-center p-1.5 rounded-full text-gray-500 bg-gray-100 hover:bg-orange-100 hover:text-orange-600 transition-colors shrink-0"
+        className="inline-flex items-center p-1.5 rounded-full text-gray-500 bg-gray-100 hover:bg-primary-light hover:text-primary-dark transition-colors shrink-0"
       >
         <CircleHelp className="w-4 h-4" />
       </button>
@@ -78,7 +78,7 @@ export default function PageHelp({ pageKey }: PageHelpProps) {
                 <ul className="space-y-2.5">
                   {content.whatYouCanDo.map((item, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-sm text-gray-600">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0" />
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                       {item}
                     </li>
                   ))}

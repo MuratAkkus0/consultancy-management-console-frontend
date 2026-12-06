@@ -77,7 +77,7 @@ export default function AdminCoursesPage() {
         action={
           <Link
             href="/dashboard/admin/courses/create"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-xl text-sm font-semibold hover:bg-orange-600 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary-dark transition-colors"
           >
             <Plus className="w-4 h-4" />
             Yeni Kurs
@@ -100,7 +100,7 @@ export default function AdminCoursesPage() {
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="w-8 h-8 text-orange-500 animate-spin" />
+            <Loader2 className="w-8 h-8 text-primary animate-spin" />
           </div>
         ) : courses.length === 0 ? (
           <div className="p-12 text-center text-gray-400">
@@ -154,7 +154,7 @@ export default function AdminCoursesPage() {
                       <div className="flex gap-1">
                         <Link
                           href={`/dashboard/admin/courses/${course.id}`}
-                          className="p-1.5 hover:bg-orange-50 rounded-lg text-orange-600"
+                          className="p-1.5 hover:bg-primary-soft rounded-lg text-primary-dark"
                           title="Düzenle"
                         >
                           <Edit className="w-4 h-4" />
@@ -183,7 +183,7 @@ export default function AdminCoursesPage() {
                   <>
                     <Link
                       href={`/dashboard/admin/courses/${course.id}`}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-orange-600 bg-orange-50 hover:bg-orange-100 rounded-lg transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-primary-dark bg-primary-soft hover:bg-primary-light rounded-lg transition-colors"
                     >
                       <Edit className="w-3.5 h-3.5" />
                       Düzenle

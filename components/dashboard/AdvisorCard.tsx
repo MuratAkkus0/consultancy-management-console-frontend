@@ -36,7 +36,7 @@ export function AdvisorCard() {
     return (
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
         <div className="flex items-center justify-center py-2">
-          <Loader2 className="w-5 h-5 text-orange-500 animate-spin" />
+          <Loader2 className="w-5 h-5 text-primary animate-spin" />
         </div>
       </div>
     );
@@ -63,20 +63,20 @@ export function AdvisorCard() {
   return (
     <div className="relative bg-white rounded-xl border border-gray-100 shadow-sm p-6">
       <div className="flex items-center gap-4">
-        <div className="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
-          <span className="text-xl font-bold text-orange-600">{initials}</span>
+        <div className="w-16 h-16 rounded-full bg-primary-light flex items-center justify-center shrink-0">
+          <span className="text-xl font-bold text-primary-dark">{initials}</span>
         </div>
         <div className="min-w-0">
           <h3 className="text-lg font-bold text-gray-900">
             {consultant.firstName} {consultant.lastName}
           </h3>
-          <p className="text-sm font-medium text-orange-600">Danışman</p>
+          <p className="text-sm font-medium text-primary-dark">Danışman</p>
           <p className="text-xs text-gray-400 mt-0.5">{consultant.email}</p>
         </div>
       </div>
       <Link
         href="/dashboard/messages"
-        className="absolute top-4 right-4 p-2 text-gray-400 hover:text-orange-500 hover:bg-orange-50 rounded-lg transition-colors"
+        className="absolute top-4 right-4 p-2 text-gray-400 hover:text-primary hover:bg-primary-soft rounded-lg transition-colors"
         title="Mesaj Gönder"
       >
         <MessageSquare className="w-5 h-5" />

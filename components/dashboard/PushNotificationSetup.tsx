@@ -175,7 +175,7 @@ export default function PushNotificationSetup({ userId, mode = "prompt" }: { use
   if (mode === "settings") {
     return <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5" aria-label={t.settingsTitle}>
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-600"><Bell size={21} /></span>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary-dark"><Bell size={21} /></span>
         <div className="min-w-0 flex-1">
           <h2 className="font-semibold text-gray-950">{t.settingsTitle}</h2>
           <p className="mt-1 text-sm text-gray-600">
@@ -183,7 +183,7 @@ export default function PushNotificationSetup({ userId, mode = "prompt" }: { use
           </p>
           {error && <p role="alert" className="mt-2 text-sm text-red-600">{error}</p>}
           {(state === "on" || state === "off") && <button type="button" disabled={busy} onClick={() => void (state === "on" ? disable() : enable())}
-            className="mt-3 rounded-lg border border-orange-500 px-3 py-2 text-sm font-medium text-orange-600 hover:bg-orange-50 disabled:opacity-50">
+            className="mt-3 rounded-lg border border-primary px-3 py-2 text-sm font-medium text-primary-dark hover:bg-primary-soft disabled:opacity-50">
             {busy ? t.busy : state === "on" ? t.disable : t.enable}
           </button>}
         </div>
@@ -195,13 +195,13 @@ export default function PushNotificationSetup({ userId, mode = "prompt" }: { use
 
   return (
     <aside role="status" aria-live="polite"
-      className="fixed inset-x-4 top-[calc(env(safe-area-inset-top)+1rem)] z-[1200] mx-auto max-w-lg rounded-2xl border border-orange-200 bg-white p-4 shadow-2xl sm:p-5">
+      className="fixed inset-x-4 top-[calc(env(safe-area-inset-top)+1rem)] z-[1200] mx-auto max-w-lg rounded-2xl border border-brand-200 bg-white p-4 shadow-2xl sm:p-5">
       <button type="button" onClick={dismiss} aria-label={t.close}
         className="absolute right-3 top-3 rounded-full p-1.5 text-gray-500 hover:bg-gray-100">
         <X size={18} />
       </button>
       <div className="flex items-start gap-3 pr-7">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary-dark">
           <Bell size={21} />
         </span>
         <div>
@@ -211,7 +211,7 @@ export default function PushNotificationSetup({ userId, mode = "prompt" }: { use
           </p>
           {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
           {state === "off" && <button type="button" disabled={busy} onClick={() => void enable()}
-            className="mt-3 rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600 disabled:opacity-50">
+            className="mt-3 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark disabled:opacity-50">
             {busy ? t.busy : t.enable}
           </button>}
         </div>

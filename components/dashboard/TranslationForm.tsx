@@ -40,12 +40,12 @@ export default function TranslationForm({ editData, onSave, onClose }: Props) {
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Belge Adı</label>
-            <input type="text" value={documentName} onChange={(e) => setDocumentName(e.target.value)} required className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Örn: Transkript Tercümesi" />
+            <input type="text" value={documentName} onChange={(e) => setDocumentName(e.target.value)} required className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Örn: Transkript Tercümesi" />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Kaynak Dil</label>
-              <select value={sourceLanguage} onChange={(e) => setSourceLanguage(e.target.value)} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <select value={sourceLanguage} onChange={(e) => setSourceLanguage(e.target.value)} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                 <option>Türkçe</option>
                 <option>İngilizce</option>
                 <option>Almanca</option>
@@ -53,7 +53,7 @@ export default function TranslationForm({ editData, onSave, onClose }: Props) {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Hedef Dil</label>
-              <select value={targetLanguage} onChange={(e) => setTargetLanguage(e.target.value)} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <select value={targetLanguage} onChange={(e) => setTargetLanguage(e.target.value)} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                 <option>Almanca</option>
                 <option>İngilizce</option>
                 <option>Türkçe</option>
@@ -62,11 +62,11 @@ export default function TranslationForm({ editData, onSave, onClose }: Props) {
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Notlar</label>
-            <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Tercüme ile ilgili notlar..." />
+            <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Tercüme ile ilgili notlar..." />
           </div>
           <div className="flex gap-3 pt-2">
             <button type="button" onClick={onClose} className="flex-1 px-4 py-2.5 border border-gray-200 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-50">İptal</button>
-            <button type="submit" className="flex-1 px-4 py-2.5 bg-orange-500 text-white rounded-xl text-sm font-medium hover:bg-orange-600">{editData ? "Güncelle" : "Başlat"}</button>
+            <button type="submit" className="flex-1 px-4 py-2.5 bg-primary text-white rounded-xl text-sm font-medium hover:bg-primary-dark">{editData ? "Güncelle" : "Başlat"}</button>
           </div>
         </form>
       </div>

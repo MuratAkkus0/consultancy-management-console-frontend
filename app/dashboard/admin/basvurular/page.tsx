@@ -185,7 +185,7 @@ export default function AdminApplicationsPage() {
         filters={STATUS_FILTERS.map((key) => ({
           key,
           label: t(`filters.${key}`),
-          color: { all: "text-orange-600", pending: "text-blue-600", approved: "text-green-600", rejected: "text-red-600" }[key],
+          color: { all: "text-primary-dark", pending: "text-blue-600", approved: "text-green-600", rejected: "text-red-600" }[key],
         }))}
         stats={filterCounts}
         activeFilter={filterStatus}
@@ -199,13 +199,13 @@ export default function AdminApplicationsPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t("search")}
-          className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+          className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary"
         />
       </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-6 h-6 text-orange-500 animate-spin" />
+          <Loader2 className="w-6 h-6 text-primary animate-spin" />
         </div>
       ) : filtered.length === 0 ? (
         <div className="bg-white rounded-xl p-12 text-center border border-gray-100">

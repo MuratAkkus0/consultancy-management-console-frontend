@@ -171,7 +171,7 @@ export default function AdminAllPayments() {
           {hasActiveFilters && (
             <button
               onClick={resetFilters}
-              className="ml-auto flex items-center gap-1 text-xs text-orange-600 hover:text-orange-700 font-medium"
+              className="ml-auto flex items-center gap-1 text-xs text-primary-dark hover:text-brand-700 font-medium"
             >
               <X className="w-3 h-3" />
               Temizle
@@ -185,7 +185,7 @@ export default function AdminAllPayments() {
             <select
               value={filterStudentId}
               onChange={(e) => { setFilterStudentId(e.target.value); setPage(1); }}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary bg-white"
             >
               <option value="">Tümü</option>
               {allStudents.map((s) => (
@@ -201,7 +201,7 @@ export default function AdminAllPayments() {
             <select
               value={filterStatus}
               onChange={(e) => { setFilterStatus(e.target.value as "all" | "pending" | "paid"); setPage(1); }}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary bg-white"
             >
               <option value="all">Tümü</option>
               <option value="paid">Ödendi</option>
@@ -215,7 +215,7 @@ export default function AdminAllPayments() {
               type="date"
               value={filterDateFrom}
               onChange={(e) => setFilterDateFrom(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
 
@@ -225,7 +225,7 @@ export default function AdminAllPayments() {
               type="date"
               value={filterDateTo}
               onChange={(e) => setFilterDateTo(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
         </div>
@@ -239,7 +239,7 @@ export default function AdminAllPayments() {
 
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <Loader2 className="w-8 h-8 text-orange-500 animate-spin" />
+          <Loader2 className="w-8 h-8 text-primary animate-spin" />
         </div>
       ) : filteredPayments.length === 0 ? (
         <div className="p-8 text-center text-gray-400">{t("empty")}</div>
@@ -295,7 +295,7 @@ export default function AdminAllPayments() {
                       value={p.status}
                       onChange={(e) => handleToggleStatus(p, e.target.value as "pending" | "paid")}
                       disabled={markingPaid === p.id}
-                      className={`text-xs font-semibold px-2.5 py-1 rounded-full border-0 cursor-pointer focus:ring-2 focus:ring-orange-500 disabled:opacity-50 ${
+                      className={`text-xs font-semibold px-2.5 py-1 rounded-full border-0 cursor-pointer focus:ring-2 focus:ring-primary disabled:opacity-50 ${
                         isPaid
                           ? "bg-green-100 text-green-700"
                           : "bg-yellow-100 text-yellow-700"
@@ -305,7 +305,7 @@ export default function AdminAllPayments() {
                       <option value="paid">Ödendi</option>
                     </select>
                     {markingPaid === p.id && (
-                      <Loader2 className="w-3 h-3 animate-spin text-orange-500" />
+                      <Loader2 className="w-3 h-3 animate-spin text-primary" />
                     )}
                   </div>
                 </div>

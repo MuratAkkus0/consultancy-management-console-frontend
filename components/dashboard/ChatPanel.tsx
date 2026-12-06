@@ -122,7 +122,7 @@ export default function ChatPanel({
   if (loading) {
     return (
       <div className="flex flex-col h-full items-center justify-center bg-gradient-to-b from-gray-50 to-white">
-        <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -140,7 +140,7 @@ export default function ChatPanel({
             <button
               onClick={onLoadMore}
               disabled={loadingMore}
-              className="flex items-center gap-1 text-xs text-orange-500 hover:text-orange-600 disabled:opacity-50"
+              className="flex items-center gap-1 text-xs text-primary hover:text-primary-dark disabled:opacity-50"
             >
               {loadingMore ? (
                 <Loader2 className="w-3 h-3 animate-spin" />
@@ -182,7 +182,7 @@ export default function ChatPanel({
                   {!isMe && (
                     <div className="w-8 mr-2 flex-shrink-0 self-end">
                       {showAvatar && (
-                        <div className="w-8 h-8 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-white text-xs font-semibold">
+                        <div className="w-8 h-8 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center text-white text-xs font-semibold">
                           {otherName?.[0] ?? "?"}
                         </div>
                       )}
@@ -193,7 +193,7 @@ export default function ChatPanel({
                     <div
                       className={`px-3.5 py-2 max-md:px-3 max-md:py-2 ${
                         isMe
-                          ? `bg-orange-500 text-white ${
+                          ? `bg-primary text-white ${
                               isFirstInGroup && isLastInGroup
                                 ? "rounded-2xl"
                                 : isFirstInGroup
@@ -250,7 +250,7 @@ export default function ChatPanel({
             onClick={handleSend}
             disabled={!input.trim()}
             aria-label={copy.send}
-            className="p-2 bg-orange-500 text-white rounded-xl hover:bg-orange-600 transition-colors disabled:opacity-30 disabled:cursor-not-allowed flex-shrink-0 mb-0.5"
+            className="p-2 bg-primary text-white rounded-xl hover:bg-primary-dark transition-colors disabled:opacity-30 disabled:cursor-not-allowed flex-shrink-0 mb-0.5"
           >
             <Send className="w-4 h-4" />
           </button>

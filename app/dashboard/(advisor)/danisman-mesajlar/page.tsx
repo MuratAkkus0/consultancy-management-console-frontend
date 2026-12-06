@@ -191,7 +191,7 @@ export default function AdvisorMessages() {
         </div>}
         {initializing ? (
           <div className="flex flex-1 items-center justify-center">
-            <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
           </div>
         ) : conversations.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center text-center px-4">

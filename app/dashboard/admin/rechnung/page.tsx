@@ -86,7 +86,7 @@ function apiMessage(reason: unknown, fallback: string, unavailable: string): str
   return reason instanceof Error ? reason.message : fallback;
 }
 
-const inputClass = "w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100 disabled:bg-gray-50";
+const inputClass = "w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-brand-400 focus:ring-2 focus:ring-primary disabled:bg-gray-50";
 
 async function previewToPdf(preview: HTMLDivElement): Promise<Blob> {
   const [{ default: html2canvas }, { default: JsPDF }] = await Promise.all([import("html2canvas-pro"), import("jspdf")]);
@@ -337,7 +337,7 @@ export default function RechnungPage() {
           <PageTitle title="Rechnung" />
           <p className="mt-1 text-sm text-gray-500">{t.subtitle}</p>
         </div>
-        <button type="button" onClick={resetForm} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:border-orange-300 hover:text-orange-700">
+        <button type="button" onClick={resetForm} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:border-brand-300 hover:text-brand-700">
           <Plus className="h-4 w-4" /> {t.new}
         </button>
       </div>
@@ -364,14 +364,14 @@ export default function RechnungPage() {
             </section>
 
             <section className="space-y-3 border-t border-gray-100 pt-5">
-              <div className="flex items-center justify-between"><h2 className="font-semibold text-gray-900">{t.lines}</h2><button type="button" onClick={() => setForm((previous) => ({ ...previous, items: [...previous.items, { key: nextLineKey.current++, description: "", amount: 0 }] }))} className="text-sm font-medium text-orange-600 hover:text-orange-700">+ {t.addLine}</button></div>
+              <div className="flex items-center justify-between"><h2 className="font-semibold text-gray-900">{t.lines}</h2><button type="button" onClick={() => setForm((previous) => ({ ...previous, items: [...previous.items, { key: nextLineKey.current++, description: "", amount: 0 }] }))} className="text-sm font-medium text-primary-dark hover:text-brand-700">+ {t.addLine}</button></div>
               {form.items.map((item) => (
                 <div key={item.key} className="rounded-xl border border-gray-100 bg-gray-50 p-3">
                   <div className="flex gap-2"><input aria-label={t.description} placeholder={t.description} className={inputClass} value={item.description} onChange={(event) => updateLine(item.key, { description: event.target.value })} /><button type="button" aria-label="Satırı sil" disabled={form.items.length === 1} onClick={() => setForm((previous) => ({ ...previous, items: previous.items.filter((line) => line.key !== item.key) }))} className="rounded-lg p-2 text-gray-400 hover:text-red-600 disabled:opacity-40"><Trash2 className="h-4 w-4" /></button></div>
                   <label className="mt-2 block text-xs font-medium text-gray-600">{t.amount}<input type="number" min="0" step="0.01" className={`mt-1 ${inputClass}`} value={item.amount || ""} onChange={(event) => updateLine(item.key, { amount: Number(event.target.value) })} /></label>
                 </div>
               ))}
-              <div className="flex justify-between rounded-xl bg-orange-50 px-4 py-3 font-bold text-orange-900"><span>Gesamtbetrag</span><span>{money(total)}</span></div>
+              <div className="flex justify-between rounded-xl bg-primary-soft px-4 py-3 font-bold text-night"><span>Gesamtbetrag</span><span>{money(total)}</span></div>
             </section>
 
             <section className="space-y-3 border-t border-gray-100 pt-5">
@@ -387,13 +387,13 @@ export default function RechnungPage() {
                     : <input className={`mt-1 ${inputClass}`} value={form.sender[key]} onChange={(event) => setForm((previous) => ({ ...previous, sender: { ...previous.sender, [key]: event.target.value } }))} />}</label>
                 ))}
                 <p className="text-xs text-gray-500">{locale === "de" ? "Für künftige Rechnungen auf diesem Gerät speichern." : locale === "en" ? "Save for future invoices on this device." : "Sonraki faturalar için bu cihazda saklayın."}</p>
-                <button type="button" onClick={saveDefaults} className="inline-flex items-center gap-2 rounded-lg border border-orange-300 px-3 py-2 text-sm font-semibold text-orange-700 hover:bg-orange-50"><Save className="h-4 w-4" />{locale === "de" ? "Stammdaten speichern" : locale === "en" ? "Save default details" : "Sabit bilgileri kaydet"}</button>
+                <button type="button" onClick={saveDefaults} className="inline-flex items-center gap-2 rounded-lg border border-brand-300 px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-primary-soft"><Save className="h-4 w-4" />{locale === "de" ? "Stammdaten speichern" : locale === "en" ? "Save default details" : "Sabit bilgileri kaydet"}</button>
               </div>
             </details>
           </fieldset>
           <div className="mt-4 flex flex-wrap gap-2">
-            {!currentEntry && <button type="button" onClick={requestInvoiceSave} disabled={saving || loadingList} className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-600 disabled:opacity-50">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{saving ? t.saving : t.save}</button>}
-            {!currentEntry && <button type="button" onClick={downloadDraft} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-semibold text-gray-700 hover:border-orange-300"><Download className="h-4 w-4" />{draftPdfLabel}</button>}
+            {!currentEntry && <button type="button" onClick={requestInvoiceSave} disabled={saving || loadingList} className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark disabled:opacity-50">{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{saving ? t.saving : t.save}</button>}
+            {!currentEntry && <button type="button" onClick={downloadDraft} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-semibold text-gray-700 hover:border-brand-300"><Download className="h-4 w-4" />{draftPdfLabel}</button>}
             {currentEntry && <button type="button" onClick={() => downloadPdf(currentEntry)} className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"><Download className="h-4 w-4" />{pdfLabel}</button>}
           </div>
         </div>
@@ -402,7 +402,7 @@ export default function RechnungPage() {
           <p className="mb-3 text-sm font-semibold text-gray-600">{t.preview}</p>
           <div ref={previewRef} className="mx-auto max-w-[820px] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg">
             <div className="border-b border-gray-100 px-7 py-7 md:px-10 md:py-9">
-              <div className="flex flex-wrap items-start justify-between gap-6"><div className="text-2xl font-black tracking-tight text-orange-600">{SITE_NAME}</div><div className="text-right"><h2 className="text-2xl font-bold tracking-widest text-slate-900">RECHNUNG</h2><p className="mt-1 text-sm text-gray-500">{currentEntry?.invoiceNumber || invoiceNumber || (loadingList ? t.unsaved : nextInvoiceNumber(entries, form.issueDate.slice(0, 4)))}</p></div></div>
+              <div className="flex flex-wrap items-start justify-between gap-6"><div className="text-2xl font-black tracking-tight text-primary-dark">{SITE_NAME}</div><div className="text-right"><h2 className="text-2xl font-bold tracking-widest text-slate-900">RECHNUNG</h2><p className="mt-1 text-sm text-gray-500">{currentEntry?.invoiceNumber || invoiceNumber || (loadingList ? t.unsaved : nextInvoiceNumber(entries, form.issueDate.slice(0, 4)))}</p></div></div>
               <div className="mt-10 grid gap-8 text-sm md:grid-cols-2"><div><p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">Absender</p><p className="font-semibold text-gray-900">{form.sender.name}</p><p className="whitespace-pre-line text-gray-600">{form.sender.address}</p><p className="mt-2 text-gray-600">Steuer-Nr. {form.sender.taxNumber}</p></div><div><p className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">Rechnungsempfänger</p><p className="font-semibold text-gray-900">{form.recipient.name || "—"}</p><p className="whitespace-pre-line text-gray-600">{form.recipient.address || "—"}</p></div></div>
               <div className="mt-8 grid grid-cols-2 gap-4 border-y border-gray-100 py-4 text-sm"><p><span className="block text-xs text-gray-400">Rechnungsdatum</span>{dateLabel(form.issueDate)}</p><p><span className="block text-xs text-gray-400">Leistungsdatum</span>{dateLabel(form.serviceDate)}</p></div>
               <div className="mt-7 overflow-x-auto"><table className="w-full text-sm"><thead><tr className="border-b-2 border-slate-900 text-left text-xs uppercase tracking-wider text-gray-500"><th className="pb-3">Pos.</th><th className="pb-3">Leistung</th><th className="pb-3 text-right">Betrag</th></tr></thead><tbody>{form.items.map((item, index) => <tr key={item.key} className="border-b border-gray-100 align-top"><td className="py-3 text-gray-400">{index + 1}</td><td className="py-3 text-gray-800">{item.description || "—"}</td><td className="py-3 text-right font-medium text-gray-900">{money(item.amount || 0)}</td></tr>)}</tbody></table></div>
@@ -428,8 +428,8 @@ export default function RechnungPage() {
         onCancel={() => setConfirmSaveOpen(false)}
       />
 
-      <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm md:p-6"><div className="flex items-center gap-2"><FileText className="h-5 w-5 text-orange-500" /><h2 className="text-lg font-bold text-gray-900">{t.list}</h2></div>
-        {loadingList ? <p className="mt-5 text-sm text-gray-500">...</p> : entries.filter((entry) => entry.invoiceNumber).length === 0 ? <p className="mt-5 text-sm text-gray-500">{t.empty}</p> : <div className="mt-4 divide-y divide-gray-100">{entries.filter((entry) => entry.invoiceNumber).map((entry) => <div key={entry.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"><div><p className="font-semibold text-gray-900">{entry.invoiceNumber} · {entry.description}</p><p className="text-xs text-gray-500">{dateLabel(entry.date)} · {money(entry.amount)}</p></div><button type="button" onClick={() => downloadPdf(entry)} className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-700 hover:border-orange-300">{pdfLabel}</button></div>)}</div>}
+      <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm md:p-6"><div className="flex items-center gap-2"><FileText className="h-5 w-5 text-primary" /><h2 className="text-lg font-bold text-gray-900">{t.list}</h2></div>
+        {loadingList ? <p className="mt-5 text-sm text-gray-500">...</p> : entries.filter((entry) => entry.invoiceNumber).length === 0 ? <p className="mt-5 text-sm text-gray-500">{t.empty}</p> : <div className="mt-4 divide-y divide-gray-100">{entries.filter((entry) => entry.invoiceNumber).map((entry) => <div key={entry.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"><div><p className="font-semibold text-gray-900">{entry.invoiceNumber} · {entry.description}</p><p className="text-xs text-gray-500">{dateLabel(entry.date)} · {money(entry.amount)}</p></div><button type="button" onClick={() => downloadPdf(entry)} className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-700 hover:border-brand-300">{pdfLabel}</button></div>)}</div>}
       </section>
     </div>
   );

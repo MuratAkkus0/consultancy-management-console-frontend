@@ -128,7 +128,7 @@ export default function PwaInstallPrompt() {
     <aside
       role="dialog"
       aria-label={t.title}
-      className="fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[1100] mx-auto max-h-[calc(100dvh-6rem)] max-w-md overflow-y-auto rounded-2xl border border-orange-100 bg-white p-5 shadow-2xl min-[769px]:bottom-6"
+      className="fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[1100] mx-auto max-h-[calc(100dvh-6rem)] max-w-md overflow-y-auto rounded-2xl border border-primary-light bg-white p-5 shadow-2xl min-[769px]:bottom-6"
     >
       <button type="button" onClick={dismiss} aria-label={t.close}
         className="absolute right-3 top-3 rounded-full p-1.5 text-gray-500 hover:bg-gray-100">
@@ -147,11 +147,11 @@ export default function PwaInstallPrompt() {
       </p>}
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {installPrompt && <button type="button" onClick={() => void install()}
-          className="inline-flex items-center gap-2 rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600">
+          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark">
           <Download size={16} />{t.install}
         </button>}
         {!installPrompt && <button type="button" onClick={markInstalled}
-          className="rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600">
+          className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark">
           {t.installed}
         </button>}
         <button type="button" onClick={dismiss}

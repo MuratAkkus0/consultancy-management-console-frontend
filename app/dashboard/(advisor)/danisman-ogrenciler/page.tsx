@@ -60,7 +60,7 @@ export default function AdvisorStudents() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
 
@@ -68,7 +68,7 @@ export default function AdvisorStudents() {
           <button
             onClick={() => setFilter("all")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-              filter === "all" ? "bg-orange-500 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+              filter === "all" ? "bg-primary text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
             {t("filterAll")}
@@ -79,7 +79,7 @@ export default function AdvisorStudents() {
                 key={st}
                 onClick={() => setFilter(st)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                  filter === st ? "bg-orange-500 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                  filter === st ? "bg-primary text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
                 {statusLabels[st] ?? st}
@@ -99,21 +99,21 @@ export default function AdvisorStudents() {
             <Link
               key={s.id}
               href={`/dashboard/danisman-ogrenciler/${s.id}`}
-              className="group bg-white rounded-xl border border-gray-100 shadow-sm p-5 hover:shadow-md hover:border-orange-200 transition-all"
+              className="group bg-white rounded-xl border border-gray-100 shadow-sm p-5 hover:shadow-md hover:border-brand-200 transition-all"
             >
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
-                  <span className="text-base font-bold text-orange-600">
+                <div className="w-12 h-12 rounded-full bg-primary-light flex items-center justify-center shrink-0">
+                  <span className="text-base font-bold text-primary-dark">
                     {s.firstName?.[0] ?? ""}{s.lastName?.[0] ?? ""}
                   </span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-semibold text-gray-900 group-hover:text-orange-600 transition-colors truncate">
+                  <h3 className="font-semibold text-gray-900 group-hover:text-primary-dark transition-colors truncate">
                     {s.firstName} {s.lastName}
                   </h3>
                   <p className="text-xs text-gray-400 truncate">{s.email}</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-gray-300 group-hover:text-orange-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
+                <ArrowRight className="w-4 h-4 text-gray-300 group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0 mt-1" />
               </div>
 
               <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-4 text-xs text-gray-500">

@@ -81,7 +81,7 @@ export function Toaster() {
                     dismiss(item.id);
                     item.action?.onClick();
                   }}
-                  className="mt-2 text-sm font-medium text-orange-600 hover:text-orange-700 underline"
+                  className="mt-2 text-sm font-medium text-primary-dark hover:text-brand-700 underline"
                 >
                   {item.action.label}
                 </button>

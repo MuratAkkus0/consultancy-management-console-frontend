@@ -95,12 +95,12 @@ export default function MessagesPage() {
       >
         <div className="hidden max-md:flex min-h-14 shrink-0 items-center gap-3 border-b border-gray-100 px-4 bg-white">
           <Link href="/dashboard" aria-label={copy.back} className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full text-gray-700 hover:bg-gray-100"><ArrowLeft size={22} /></Link>
-          {consultantName && <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-100 text-sm font-semibold text-orange-700">{consultantName[0]}</div>}
+          {consultantName && <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-light text-sm font-semibold text-brand-700">{consultantName[0]}</div>}
           <div className="min-w-0"><p className="truncate text-sm font-semibold text-gray-900">{consultantName || copy.messages}</p>{consultantName && <p className="text-xs text-gray-500">{copy.advisor}</p>}</div>
         </div>
         {initializing ? (
           <div className="flex flex-1 items-center justify-center">
-            <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
           </div>
         ) : !activeConversation ? (
           <div className="flex flex-1 flex-col items-center justify-center text-center px-4">
@@ -113,7 +113,7 @@ export default function MessagesPage() {
           <div className="flex flex-1 min-h-0 flex-col">
             {consultantName && (
               <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-100 bg-white max-md:hidden">
-                <div className="w-9 h-9 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
+                <div className="w-9 h-9 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center text-white text-sm font-semibold flex-shrink-0">
                   {consultantName[0]}
                 </div>
                 <div>

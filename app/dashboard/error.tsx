@@ -23,7 +23,7 @@ export default function DashboardError({
       <p className="text-gray-500">{t("description")}</p>
       <button
         onClick={() => reset()}
-        className="inline-flex items-center gap-2 px-5 py-2.5 bg-orange-500 text-white font-semibold rounded-xl hover:bg-orange-600 transition-all"
+        className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition-all"
       >
         <RefreshCw className="w-4 h-4" />
         {t("retry")}
