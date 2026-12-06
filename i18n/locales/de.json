@@ -358,8 +358,8 @@
       "status": "Kontostatus",
       "memberSince": "Mitglied seit",
       "timezone": "Zeitzone",
-      "dataProcessing": "Datenverarbeitungs-Einwilligung",
-      "dataProcessingApproved": "Zugestimmt"
+      "dataProcessing": "Datenschutzhinweise",
+      "dataProcessingApproved": "Zur Kenntnis genommen"
     },
     "status": {
       "active": "Aktiv",
@@ -475,7 +475,7 @@
     },
     "errors": {
       "requiredFields": "Bitte füllen Sie alle Pflichtfelder aus.",
-      "consentRequired": "Die Einwilligung zur Datenverarbeitung ist erforderlich.",
+      "privacyNoticeAckRequired": "Bitte bestätigen Sie, dass Sie die Datenschutzhinweise zur Kenntnis genommen haben.",
       "submitFailed": "Sendung fehlgeschlagen. Bitte versuchen Sie es erneut."
     },
     "steps": {
@@ -522,7 +522,8 @@
       "currentVisaProcess": "Aktueller Visum-Prozess",
       "expectations": "Erwartungen",
       "notes": "Notizen",
-      "consentText": "Ich stimme der Verarbeitung meiner persönlichen Daten zu."
+      "privacyNoticeAck": "Ich habe die <link>Datenschutzhinweise</link> von {org} zur Kenntnis genommen.",
+      "privacyNoticeAckLabel": "Datenschutzhinweise zur Kenntnis genommen"
     },
     "educationOptions": {
       "lise_ogrencisi": "Oberschüler",

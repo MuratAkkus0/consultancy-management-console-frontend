@@ -42,4 +42,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: shellcheck deploy/remote-release.sh
+      - run: shellcheck deploy/remote-release.sh deploy/check-privacy-url.sh

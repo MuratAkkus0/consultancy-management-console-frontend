@@ -1,5 +1,7 @@
 import { apiFetch } from "./client";
 import type { PreInterviewData } from "@/types/preInterview";
+import type { Locale } from "@/i18n/config";
+import { buildPrivacyNoticeAck } from "@/lib/privacy-notice";
 
 const EDUCATION_MAP: Record<string, string> = {
   lise_ogrencisi: "high_school",
@@ -93,7 +95,8 @@ export function buildStudentProfile(data: PreInterviewData) {
 }
 
 export async function submitOnboarding(
-  data: PreInterviewData
+  data: PreInterviewData,
+  locale: Locale,
 ): Promise<OnboardingResponse> {
   const profile = buildStudentProfile(data);
   const body = {
@@ -101,6 +104,8 @@ export async function submitOnboarding(
     nationality: profile.nationality || "TR",
     countryOfResidence: profile.countryOfResidence || "TR",
     isDataProcessingAccepted: data.consent === true,
+    // Recorded by the backend as one user_consents row (AKK-541).
+    privacyNotice: buildPrivacyNoticeAck(locale),
   };
 
   return apiFetch<OnboardingResponse>("/api/v1/onboarding", {

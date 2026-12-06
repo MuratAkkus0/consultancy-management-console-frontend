@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { useTranslations } from "@/i18n/client";
+import { useLocale, useTranslations } from "@/i18n/client";
 import { useRouter } from "next/navigation";
 import { X, AlertCircle, Check, LogOut } from "lucide-react";
 import type { PreInterviewData } from "@/types/preInterview";
@@ -13,6 +13,8 @@ import {
   submitPreInterviewToAdmin,
 } from "@/lib/preInterviewStore";
 import { getFormErrorSummary } from "@/lib/formErrors";
+import { ORGANIZATION, ORG_PRIVACY_URL } from "@/lib/site-config";
+import { parseAckText } from "@/lib/privacy-notice";
 
 // API field (onboarding body, or /me's studentProfile/user) → onboarding.fields label key.
 const API_FIELD_LABEL_KEYS: Record<string, string> = {
@@ -44,7 +46,8 @@ const API_FIELD_LABEL_KEYS: Record<string, string> = {
   visaRejectionReason: "visaRejectionReason",
   currentlyInVisaProcess: "currentVisaProcess",
   additionalInfo: "notes",
-  isDataProcessingAccepted: "consentText",
+  isDataProcessingAccepted: "privacyNoticeAckLabel",
+  privacyNotice: "privacyNoticeAckLabel",
 };
 
 interface Props {
@@ -78,6 +81,7 @@ const FUNDING_OPTIONS = [
 
 export default function PreInterviewModal({ open, onClose, required = false }: Props) {
   const t = useTranslations("onboarding");
+  const { locale } = useLocale();
   const tCommon = useTranslations("general.common");
   const tf = useTranslations("formErrors");
 
@@ -188,7 +192,7 @@ export default function PreInterviewModal({ open, onClose, required = false }: P
       case 4: return true;
       case 5:
         if (!data.consent) {
-          setError(t("errors.consentRequired"));
+          setError(t("errors.privacyNoticeAckRequired"));
           return false;
         }
         return true;
@@ -212,7 +216,7 @@ export default function PreInterviewModal({ open, onClose, required = false }: P
     setError("");
 
     try {
-      await submitPreInterviewToAdmin(data);
+      await submitPreInterviewToAdmin(data, locale);
       setSuccess(true);
       setTimeout(() => {
         router.push("/onboarding/success");
@@ -518,11 +522,16 @@ export default function PreInterviewModal({ open, onClose, required = false }: P
                     <label className="flex items-start gap-3 text-sm text-gray-600 cursor-pointer">
                       <input
                         type="checkbox"
+                        required
                         checked={data.consent}
                         onChange={(e) => update("consent", e.target.checked)}
                         className="mt-0.5 rounded border-gray-300 text-primary focus:ring-primary"
                       />
-                      {t("fields.consentText")}
+                      <PrivacyNoticeAckText
+                        template={t("fields.privacyNoticeAck")}
+                        org={ORGANIZATION.name}
+                        url={ORG_PRIVACY_URL}
+                      />
                     </label>
                   </div>
                 )}
@@ -546,7 +555,7 @@ export default function PreInterviewModal({ open, onClose, required = false }: P
                       }
                     />
                     <ReviewRow
-                      label={t("fields.consentText")}
+                      label={t("fields.privacyNoticeAckLabel")}
                       value={data.consent ? tCommon("yes") : tCommon("no")}
                     />
                   </div>
@@ -750,5 +759,40 @@ function ReviewRow({ label, value }: { label: string; value: string }) {
         {value || "-"}
       </span>
     </div>
+  );
+}
+
+/**
+ * The intake acknowledgement sentence with the organisation's name and a link
+ * to its own privacy notice (AKK-541). Without a configured URL the text is
+ * shown unlinked; the deploy workflow prevents that in production.
+ */
+export function PrivacyNoticeAckText({
+  template,
+  org,
+  url,
+}: {
+  template: string;
+  org: string;
+  url: string;
+}) {
+  return (
+    <span>
+      {parseAckText(template, org).map((part, i) =>
+        part.kind === "link" && url ? (
+          <a
+            key={i}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary underline"
+          >
+            {part.text}
+          </a>
+        ) : (
+          <span key={i}>{part.text}</span>
+        ),
+      )}
+    </span>
   );
 }
