@@ -115,7 +115,7 @@ export function RegisterView() {
   return (
     <section className="bg-gradient-to-br from-primary-soft via-white to-primary-soft min-h-[calc(100vh-80px)] flex items-center">
       <div className="container">
-        <div className="max-w-md mx-auto">
+        <div className="auth-form-layout">
           <PageHeader
             namespace="auth.register"
             badgeKey="title"

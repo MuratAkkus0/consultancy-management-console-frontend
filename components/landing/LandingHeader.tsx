@@ -25,15 +25,7 @@ export default function LandingHeader({ loggedIn, contactHref }: Props) {
   const t = useTranslations("landing.nav");
   const brand = useTranslations("landing")("brand");
   const { locale, switchLocale, isPending } = useLandingLocaleSwitch();
-  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -44,14 +36,12 @@ export default function LandingHeader({ loggedIn, contactHref }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const dark = !solid && !open;
   const accountHref = loggedIn ? "/dashboard" : "/auth/login";
   const accountLabel = loggedIn ? t("dashboard") : t("login");
 
   return (
     <header
-      className={`l-header fixed inset-x-0 top-0 z-50 ${dark ? "text-white" : "text-slate-900"}`}
-      data-solid={!dark}
+      className="sticky top-0 z-50 border-b border-emerald-900/10 bg-white text-slate-900"
     >
       <a
         href="#main"
@@ -60,9 +50,9 @@ export default function LandingHeader({ loggedIn, contactHref }: Props) {
         {t("skip")}
       </a>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5 no-underline" aria-label={brand}>
+        <Link href="/" className="flex min-w-0 items-center gap-2.5 no-underline" aria-label={brand}>
           <LogoMark />
-          <span className="text-[0.95rem] font-semibold tracking-tight sm:text-base">
+          <span className="min-w-0 truncate text-[0.95rem] font-semibold tracking-tight sm:text-base">
             {brand}
           </span>
         </Link>
@@ -75,13 +65,13 @@ export default function LandingHeader({ loggedIn, contactHref }: Props) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <LanguageSelect
             id="landing-language-select"
             label={t("language")}
             locale={locale}
             disabled={isPending}
-            dark={dark}
+            dark={false}
             onChange={switchLocale}
           />
           <Link

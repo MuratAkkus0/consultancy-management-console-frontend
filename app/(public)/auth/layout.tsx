@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 export default function AuthLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  return <ProvideSections sections={["auth"]}>{children}</ProvideSections>;
+  return <ProvideSections sections={["auth"]}><div className="auth-shell">{children}</div></ProvideSections>;
 }
