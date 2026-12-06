@@ -14,7 +14,7 @@ type Draft = { id: string | null; name: string; bio: string; avatarKey: string |
 
 const EMPTY: Draft = { id: null, name: "", bio: "", avatarKey: null, avatarUrl: null };
 
-const inputClass = "w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-800 focus:border-orange-400 focus:outline-none";
+const inputClass = "w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-800 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary";
 
 export default function AuthorManager() {
   const t = useTranslations("siteContent");
@@ -78,7 +78,7 @@ export default function AuthorManager() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <p className="text-sm text-gray-500">{t("authors.description")}</p>
-        <button type="button" onClick={() => { setDraft(EMPTY); setFormError(""); }} className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600">
+        <button type="button" onClick={() => { setDraft(EMPTY); setFormError(""); }} className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark">
           <Plus className="h-4 w-4" /> {t("authors.new")}
         </button>
       </div>
@@ -86,7 +86,7 @@ export default function AuthorManager() {
       {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
       {draft && (
-        <form onSubmit={submit} noValidate className="space-y-3 rounded-xl border border-orange-100 bg-white p-5 shadow-sm">
+        <form onSubmit={submit} noValidate className="space-y-3 rounded-xl border border-primary-light bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <p className="font-semibold text-gray-800">{draft.id ? t("authors.edit") : t("authors.new")}</p>
             <button type="button" onClick={() => setDraft(null)} aria-label={t("actions.cancel")} className="rounded p-1 text-gray-400 hover:bg-gray-50"><X className="h-4 w-4" /></button>
@@ -114,7 +114,7 @@ export default function AuthorManager() {
             </div>
           </div>
           {formError && <p role="alert" className="text-sm text-red-600">{formError}</p>}
-          <button type="submit" disabled={busy} className="rounded-lg bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600 disabled:opacity-50">{t("actions.save")}</button>
+          <button type="submit" disabled={busy} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark disabled:opacity-50">{t("actions.save")}</button>
         </form>
       )}
 
@@ -131,7 +131,7 @@ export default function AuthorManager() {
                   // eslint-disable-next-line @next/next/no-img-element -- signed media URL
                   <img src={a.avatarUrl} alt="" className="h-10 w-10 rounded-full object-cover" />
                 ) : (
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 font-bold text-orange-700">{a.name.slice(0, 1)}</span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-light font-bold text-primary-dark">{a.name.slice(0, 1)}</span>
                 )}
                 <div>
                   <p className="font-medium text-gray-900">{a.name}</p>
@@ -139,7 +139,7 @@ export default function AuthorManager() {
                 </div>
               </div>
               <div className="flex gap-1">
-                <button type="button" onClick={() => { setDraft({ id: a.id, name: a.name, bio: a.bio ?? "", avatarKey: a.avatarKey, avatarUrl: a.avatarUrl }); setFormError(""); }} className="rounded-lg p-1.5 text-orange-500 hover:bg-orange-50" aria-label={t("actions.edit")} title={t("actions.edit")}>
+                <button type="button" onClick={() => { setDraft({ id: a.id, name: a.name, bio: a.bio ?? "", avatarKey: a.avatarKey, avatarUrl: a.avatarUrl }); setFormError(""); }} className="rounded-lg p-1.5 text-primary hover:bg-primary-soft" aria-label={t("actions.edit")} title={t("actions.edit")}>
                   <Pencil className="h-4 w-4" />
                 </button>
                 <button type="button" onClick={() => setConfirm(a)} className="rounded-lg p-1.5 text-red-500 hover:bg-red-50" aria-label={t("actions.delete")} title={t("actions.delete")}>

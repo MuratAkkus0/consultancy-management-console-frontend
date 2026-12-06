@@ -38,7 +38,7 @@ export default function AdminOverview() {
     <div className="space-y-8">
       {/* Hero */}
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex items-center gap-4">
-        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center shrink-0 text-lg font-bold text-white">
+        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center shrink-0 text-lg font-bold text-white">
           {initials}
         </div>
         <div className="flex-1 min-w-0">

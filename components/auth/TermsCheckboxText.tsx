@@ -32,11 +32,11 @@ export function TermsCheckboxText({ locale }: { locale?: string }) {
   return (
     <>
       {t.prefix}
-      <Link href="/agb" target="_blank" className="text-orange-600 hover:text-orange-700 underline">
+      <Link href="/agb" target="_blank" className="text-primary-dark hover:text-brand-700 underline">
         {t.terms}
       </Link>
       {t.middle}
-      <Link href="/datenschutz" target="_blank" className="text-orange-600 hover:text-orange-700 underline">
+      <Link href="/datenschutz" target="_blank" className="text-primary-dark hover:text-brand-700 underline">
         {t.privacy}
       </Link>
       {t.suffix}

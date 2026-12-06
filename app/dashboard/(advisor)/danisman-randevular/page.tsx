@@ -189,7 +189,7 @@ export default function AdvisorAppointments() {
       <div className="space-y-6">
       <PageTitle title={t("title")} />
         <div className="flex items-center justify-center py-16">
-          <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
         </div>
       </div>
     );
@@ -204,7 +204,7 @@ export default function AdvisorAppointments() {
         action={
           <button
             onClick={() => { setEditAppointment(undefined); setShowForm(true); }}
-            className="flex items-center gap-1 px-4 py-2 bg-orange-500 text-white rounded-xl text-sm font-medium hover:bg-orange-600"
+            className="flex items-center gap-1 px-4 py-2 bg-primary text-white rounded-xl text-sm font-medium hover:bg-primary-dark"
           >
             <Plus className="w-4 h-4" /> Yeni Randevu
           </button>
@@ -217,7 +217,7 @@ export default function AdvisorAppointments() {
 
       <FilterStats
         filters={[
-          { key: "all", label: tFilters("filters.all"), color: "text-orange-600" },
+          { key: "all", label: tFilters("filters.all"), color: "text-primary-dark" },
           { key: "upcoming", label: tFilters("filters.upcoming"), color: "text-emerald-600" },
           { key: "completed", label: tFilters("filters.past"), color: "text-gray-600" },
           { key: "cancelled", label: tFilters("filters.cancelled"), color: "text-red-600" },
@@ -242,8 +242,8 @@ export default function AdvisorAppointments() {
                   onClick={() => toggle(s.id)}
                   className="w-full flex items-center gap-4 p-5 hover:bg-gray-50 transition-colors text-left"
                 >
-                  <div className="w-11 h-11 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
-                    <span className="text-sm font-bold text-orange-600">{(s.firstName[0] ?? "") + (s.lastName[0] ?? "")}</span>
+                  <div className="w-11 h-11 rounded-full bg-primary-light flex items-center justify-center shrink-0">
+                    <span className="text-sm font-bold text-primary-dark">{(s.firstName[0] ?? "") + (s.lastName[0] ?? "")}</span>
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-semibold text-gray-900">{s.firstName} {s.lastName}</h3>

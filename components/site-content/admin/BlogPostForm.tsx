@@ -102,7 +102,7 @@ function fromPost(post: BlogPost): BlogFormValues {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-800 focus:border-orange-400 focus:outline-none focus:ring-1 focus:ring-orange-200";
+  "w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-800 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary";
 
 export default function BlogPostForm({ postId }: { postId?: string }) {
   const t = useTranslations("siteContent");
@@ -247,7 +247,7 @@ export default function BlogPostForm({ postId }: { postId?: string }) {
               <label htmlFor="blog-body" className="text-xs font-semibold text-gray-600">{t("blog.fields.body")}</label>
               <div role="tablist" className="inline-flex rounded-lg bg-gray-100 p-0.5 text-xs">
                 {(["write", "preview"] as const).map((key) => (
-                  <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className={`rounded-md px-2.5 py-1 font-semibold ${tab === key ? "bg-white text-orange-600 shadow-sm" : "text-gray-500"}`}>
+                  <button key={key} type="button" role="tab" aria-selected={tab === key} onClick={() => setTab(key)} className={`rounded-md px-2.5 py-1 font-semibold ${tab === key ? "bg-white text-primary shadow-sm" : "text-gray-500"}`}>
                     {t(`blog.${key}`)}
                   </button>
                 ))}
@@ -327,7 +327,7 @@ export default function BlogPostForm({ postId }: { postId?: string }) {
             <button type="button" disabled={busy} onClick={() => void save("draft")} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50">
               <Save className="h-4 w-4" /> {post?.status === "published" ? t("actions.save") : t("actions.saveDraft")}
             </button>
-            <button type="button" disabled={busy} onClick={() => void save("published")} className="inline-flex items-center gap-1.5 rounded-lg bg-orange-500 px-3 py-2 text-sm font-semibold text-white hover:bg-orange-600 disabled:opacity-50">
+            <button type="button" disabled={busy} onClick={() => void save("published")} className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-primary-dark disabled:opacity-50">
               <Send className="h-4 w-4" /> {t("actions.publish")}
             </button>
             {post?.status === "published" && (

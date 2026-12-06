@@ -27,7 +27,7 @@ export default async function Security() {
             const Icon = POINT_ICONS[index] ?? KeyRound;
             return (
               <li key={point.title} className="l-glass l-reveal p-6">
-                <Icon size={22} className="text-amber-300" aria-hidden />
+                <Icon size={22} className="text-brand-300" aria-hidden />
                 <h3 className="mt-4 font-semibold">{point.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{point.text}</p>
               </li>

@@ -26,7 +26,7 @@ export default function BeforeAfter({ before, after }: { before: string; after: 
       aria-hidden
     >
       {/* After: the tidy screen underneath */}
-      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-50 to-orange-50 p-6">
+      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-50 to-primary-soft p-6">
         <div className="w-full max-w-xs rounded-2xl bg-white p-4 shadow-xl ring-1 ring-slate-200">
           <div className="flex items-center gap-2.5">
             <LogoMark size={28} />

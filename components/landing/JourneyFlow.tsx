@@ -49,7 +49,7 @@ export default function JourneyFlow() {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="l-eyebrow">{t("nav.how")}</p>
           <h2 className="l-h2 mt-4">{t("how.title")}</h2>
-          <p className="mt-8 hidden text-7xl font-bold tracking-tighter text-orange-600 lg:block" aria-hidden>
+          <p className="mt-8 hidden text-7xl font-bold tracking-tighter text-primary lg:block" aria-hidden>
             {String(reduce ? stepCount : Math.max(active, 0) + 1).padStart(2, "0")}
             <span className="text-3xl text-slate-500"> / {String(steps.length).padStart(2, "0")}</span>
           </p>
@@ -62,9 +62,9 @@ export default function JourneyFlow() {
         >
           {/* Rail */}
           <div className="absolute bottom-6 left-[1.2rem] top-6 w-[3px] rounded-full bg-slate-100 sm:left-[1.45rem]" aria-hidden>
-            <div className="l-journey-fill h-full w-full rounded-full bg-gradient-to-b from-amber-400 via-orange-500 to-rose-500" />
+            <div className="l-journey-fill h-full w-full rounded-full bg-gradient-to-b from-brand-300 via-primary to-primary-dark" />
             {!reduce && (
-              <span className="l-journey-dot absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-500 shadow-[0_0_0_6px_rgba(249,115,22,0.2),0_0_24px_rgba(249,115,22,0.8)]" />
+              <span className="l-journey-dot absolute left-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_0_6px_rgba(15,118,110,0.2),0_0_24px_rgba(15,118,110,0.8)]" />
             )}
           </div>
 
@@ -77,7 +77,7 @@ export default function JourneyFlow() {
                   <Icon size={18} aria-hidden />
                 </span>
                 <div className="l-step-card rounded-2xl border border-slate-100 bg-white p-5 sm:p-6">
-                  <p className="text-xs font-semibold tabular-nums text-orange-700">
+                  <p className="text-xs font-semibold tabular-nums text-primary-dark">
                     {String(index + 1).padStart(2, "0")}
                   </p>
                   <h3 className="mt-1 text-lg font-semibold tracking-tight">{step.title}</h3>

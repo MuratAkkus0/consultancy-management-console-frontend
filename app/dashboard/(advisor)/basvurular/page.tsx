@@ -201,7 +201,7 @@ export default function AdvisorApplicationsPage() {
         action={
           <button
             onClick={() => { setEditApp(undefined); setShowForm(true); }}
-            className="flex items-center gap-2 px-5 py-2.5 bg-orange-500 text-white rounded-xl text-sm font-semibold hover:bg-orange-600 shadow-sm"
+            className="flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary-dark shadow-sm"
           >
             <Plus className="w-4 h-4" /> {t("new")}
           </button>
@@ -212,7 +212,7 @@ export default function AdvisorApplicationsPage() {
         filters={(["all", "pending", "approved", "rejected"] as const).map((key) => ({
           key,
           label: t(`filters.${key}`),
-          color: { all: "text-orange-600", pending: "text-blue-600", approved: "text-green-600", rejected: "text-red-600" }[key],
+          color: { all: "text-primary-dark", pending: "text-blue-600", approved: "text-green-600", rejected: "text-red-600" }[key],
         }))}
         stats={stats}
         activeFilter={filterStatus}
@@ -226,13 +226,13 @@ export default function AdvisorApplicationsPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t("search")}
-          className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+          className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary"
         />
       </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-6 h-6 text-orange-500 animate-spin" />
+          <Loader2 className="w-6 h-6 text-primary animate-spin" />
         </div>
       ) : loadError ? (
         <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">

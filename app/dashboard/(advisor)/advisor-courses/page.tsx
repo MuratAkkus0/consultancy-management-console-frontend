@@ -71,7 +71,7 @@ export default function AdvisorCoursesPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[40vh]">
-        <Loader2 className="w-8 h-8 text-orange-500 animate-spin" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
@@ -148,7 +148,7 @@ export default function AdvisorCoursesPage() {
                   </h4>
                   <div className="flex flex-wrap gap-1.5">
                     {course.enrollments.map((enr) => (
-                      <span key={enr.studentId} className="inline-flex items-center px-2.5 py-1 bg-orange-50 text-orange-700 rounded-md text-xs font-medium">
+                      <span key={enr.studentId} className="inline-flex items-center px-2.5 py-1 bg-primary-soft text-brand-700 rounded-md text-xs font-medium">
                         {enr.student ? `${enr.student.firstName} ${enr.student.lastName}` : enr.studentId.slice(0, 8)}
                       </span>
                     ))}
@@ -184,7 +184,7 @@ export default function AdvisorCoursesPage() {
                     <button
                       onClick={() => handleSaveLink(course.id)}
                       disabled={savingLink}
-                      className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 bg-orange-500 text-white rounded-lg text-xs font-medium hover:bg-orange-600 disabled:opacity-50"
+                      className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-medium hover:bg-primary-dark disabled:opacity-50"
                     >
                       {savingLink ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
                       Kaydet
@@ -192,7 +192,7 @@ export default function AdvisorCoursesPage() {
                   ) : (
                     <button
                       onClick={() => startEditLink(course)}
-                      className="shrink-0 text-xs text-orange-600 hover:text-orange-700 font-medium"
+                      className="shrink-0 text-xs text-primary hover:text-primary-dark font-medium"
                     >
                       Düzenle
                     </button>

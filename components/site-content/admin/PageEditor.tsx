@@ -184,7 +184,7 @@ function Editor({ pageKey }: { pageKey: PageKey }) {
               role="tab"
               aria-selected={l === locale}
               onClick={() => switchLocale(l)}
-              className={`rounded-md px-3 py-1 text-sm font-semibold ${l === locale ? "bg-white text-orange-600 shadow-sm" : "text-gray-500"}`}
+              className={`rounded-md px-3 py-1 text-sm font-semibold ${l === locale ? "bg-white text-primary shadow-sm" : "text-gray-500"}`}
             >
               {l.toUpperCase()}
             </button>
@@ -208,7 +208,7 @@ function Editor({ pageKey }: { pageKey: PageKey }) {
               t("editor.published"),
             )
           }
-          className="inline-flex items-center gap-1.5 rounded-lg bg-orange-500 px-3 py-2 text-sm font-semibold text-white hover:bg-orange-600 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-primary-dark disabled:opacity-50"
         >
           <Send className="h-4 w-4" /> {t("actions.publish")}
         </button>
@@ -223,8 +223,8 @@ function Editor({ pageKey }: { pageKey: PageKey }) {
       </div>
 
       {preview && (
-        <section aria-label={t("actions.preview")} className="overflow-hidden rounded-xl border-2 border-dashed border-orange-200 bg-white">
-          <p className="bg-orange-50 px-4 py-2 text-xs font-medium text-orange-700">
+        <section aria-label={t("actions.preview")} className="overflow-hidden rounded-xl border-2 border-dashed border-brand-200 bg-white">
+          <p className="bg-primary-soft px-4 py-2 text-xs font-medium text-primary-dark">
             {t("editor.previewNote")} {dirty && t("editor.previewUnsaved")}
           </p>
           <div className="site-content-preview max-h-[80vh] overflow-y-auto">

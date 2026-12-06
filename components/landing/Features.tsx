@@ -133,7 +133,7 @@ function CalendarDemo() {
         ))}
       </div>
       <div className="absolute left-[23%] top-4 h-8 w-[17%] rounded-md bg-sky-500/90 shadow" />
-      <div className="absolute left-[61%] top-11 h-9 w-[17%] rounded-md bg-orange-500/90 shadow" />
+      <div className="absolute left-[61%] top-11 h-9 w-[17%] rounded-md bg-primary/90 shadow" />
       <div className="l-calendar-clash absolute left-[23%] top-7 h-8 w-[17%] rounded-md border-2 border-dashed border-rose-400 bg-rose-100/80">
         <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-rose-600 px-1.5 py-px text-[9px] font-bold text-white">
           {DEMO.conflict}
@@ -150,7 +150,7 @@ function ChatDemo() {
       <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-white px-3 py-2 text-slate-700 ring-1 ring-slate-100">
         {DEMO.chat.student}
       </p>
-      <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-orange-500 px-3 py-2 font-medium text-white">
+      <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-primary px-3 py-2 font-medium text-white">
         {DEMO.chat.advisor}
       </p>
       <div className="flex w-14 items-center justify-center gap-1 rounded-2xl rounded-bl-md bg-white py-2 ring-1 ring-slate-100">

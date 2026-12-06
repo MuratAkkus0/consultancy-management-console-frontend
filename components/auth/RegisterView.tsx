@@ -97,7 +97,7 @@ export function RegisterView() {
 
   if (success) {
     return (
-      <section className="bg-gradient-to-br from-orange-50 via-white to-orange-50 min-h-[60vh] flex items-center">
+      <section className="bg-gradient-to-br from-primary-soft via-white to-primary-soft min-h-[60vh] flex items-center">
         <div className="container">
           <div className="max-w-md mx-auto text-center">
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -113,7 +113,7 @@ export function RegisterView() {
   }
 
   return (
-    <section className="bg-gradient-to-br from-orange-50 via-white to-orange-50 min-h-[calc(100vh-80px)] flex items-center">
+    <section className="bg-gradient-to-br from-primary-soft via-white to-primary-soft min-h-[calc(100vh-80px)] flex items-center">
       <div className="container">
         <div className="max-w-md mx-auto">
           <PageHeader
@@ -152,7 +152,7 @@ export function RegisterView() {
                   onBlur={() => setTouched((p) => ({ ...p, name: true }))}
                   placeholder={t("namePlaceholder")}
                   className={`w-full pl-10 pr-4 py-2.5 rounded-xl border ${
-                    errors.name ? "border-red-300 focus:ring-red-500" : "border-gray-200 focus:ring-orange-500"
+                    errors.name ? "border-red-300 focus:ring-red-500" : "border-gray-200 focus:ring-primary"
                   } text-sm outline-none focus:ring-2 transition-shadow`}
                 />
               </div>
@@ -178,7 +178,7 @@ export function RegisterView() {
                   onBlur={() => setTouched((p) => ({ ...p, email: true }))}
                   placeholder={t("emailPlaceholder")}
                   className={`w-full pl-10 pr-4 py-2.5 rounded-xl border ${
-                    errors.email ? "border-red-300 focus:ring-red-500" : "border-gray-200 focus:ring-orange-500"
+                    errors.email ? "border-red-300 focus:ring-red-500" : "border-gray-200 focus:ring-primary"
                   } text-sm outline-none focus:ring-2 transition-shadow`}
                 />
               </div>
@@ -204,7 +204,7 @@ export function RegisterView() {
                   onBlur={() => setTouched((p) => ({ ...p, password: true }))}
                   placeholder={t("passwordPlaceholder")}
                   className={`w-full pl-10 pr-10 py-2.5 rounded-xl border ${
-                    errors.password ? "border-red-300 focus:ring-red-500" : "border-gray-200 focus:ring-orange-500"
+                    errors.password ? "border-red-300 focus:ring-red-500" : "border-gray-200 focus:ring-primary"
                   } text-sm outline-none focus:ring-2 transition-shadow`}
                 />
                 <button
@@ -238,7 +238,7 @@ export function RegisterView() {
                   onBlur={() => setTouched((p) => ({ ...p, confirmPassword: true }))}
                   placeholder={t("confirmPasswordPlaceholder")}
                   className={`w-full pl-10 pr-10 py-2.5 rounded-xl border ${
-                    errors.confirmPassword ? "border-red-300 focus:ring-red-500" : "border-gray-200 focus:ring-orange-500"
+                    errors.confirmPassword ? "border-red-300 focus:ring-red-500" : "border-gray-200 focus:ring-primary"
                   } text-sm outline-none focus:ring-2 transition-shadow`}
                 />
                 <button
@@ -261,7 +261,7 @@ export function RegisterView() {
                   type="checkbox"
                   checked={agreeTerms}
                   onChange={(e) => setAgreeTerms(e.target.checked)}
-                  className="mt-0.5 rounded border-gray-300 text-orange-500 focus:ring-orange-500"
+                  className="mt-0.5 rounded border-gray-300 text-primary focus:ring-primary"
                 />
                 <span>
                   <TermsCheckboxText locale={locale} />
@@ -272,7 +272,7 @@ export function RegisterView() {
             <button
               type="submit"
               disabled={isSubmitting || !isValid}
-              className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white font-semibold py-2.5 rounded-xl hover:from-orange-600 hover:to-orange-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
+              className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold py-2.5 rounded-xl hover:from-primary-dark hover:to-brand-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
             >
               {isSubmitting ? (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -286,7 +286,7 @@ export function RegisterView() {
               {t("hasAccount")}{" "}
               <Link
                 href="/auth/login"
-                className="text-orange-600 hover:text-orange-700 font-medium"
+                className="text-primary-dark hover:text-brand-700 font-medium"
               >
                 {t("loginLink")}
               </Link>

@@ -51,7 +51,7 @@ export default function HeroMockup() {
                 <div
                   key={label}
                   className={`l-assemble mb-1 flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-medium ${
-                    active ? "bg-orange-500/10 text-orange-700" : "text-slate-600"
+                    active ? "bg-primary/10 text-primary-dark" : "text-slate-600"
                   }`}
                   style={{ ["--d" as string]: `${250 + index * 70}ms` }}
                 >
@@ -89,7 +89,7 @@ export default function HeroMockup() {
                 <p className="text-xs font-semibold text-slate-700">{DEMO.checklist}</p>
                 <div className="h-1.5 w-20 overflow-hidden rounded-full bg-slate-100">
                   <div
-                    className="l-bar h-full w-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500"
+                    className="l-bar h-full w-full rounded-full bg-gradient-to-r from-brand-300 to-primary"
                     style={{ ["--d" as string]: "950ms" }}
                   />
                 </div>
@@ -145,7 +145,7 @@ export default function HeroMockup() {
         style={{ ["--d" as string]: "1700ms" }}
       >
         <div className="l-float flex items-start gap-3 rounded-xl bg-white p-3 text-slate-900 shadow-2xl ring-1 ring-slate-900/5" style={{ ["--fd" as string]: "0s" }}>
-          <span className="l-ping relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-orange-500 text-white">
+          <span className="l-ping relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-white">
             <Bell size={15} className="relative z-10" />
           </span>
           <div className="min-w-0">

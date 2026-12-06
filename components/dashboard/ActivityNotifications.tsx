@@ -237,7 +237,7 @@ export default function ActivityNotifications({ userId, role }: {
         const Icon = icons[notice.kind];
         return (
           <div key={notice.id} className={`pointer-events-auto flex items-start gap-3 rounded-xl border bg-white p-4 shadow-lg ${backgrounds[notice.kind]}`}>
-            <Icon className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" aria-hidden="true" />
+            <Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
             <Link href={notice.href} onClick={() => setNotices((current) => current.filter((item) => item.id !== notice.id))}
               className="min-w-0 flex-1 text-sm font-medium text-gray-800 hover:underline">{notice.text}</Link>
             <button type="button" aria-label={labels[locale].close}

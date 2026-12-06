@@ -36,7 +36,7 @@ export default async function Value() {
                   <tr key={row.before} className="l-value-row">
                     <td className="rounded-l-xl bg-rose-50/70 px-3 py-3 text-slate-600">{row.before}</td>
                     <td className="relative rounded-r-xl bg-emerald-50/70 py-3 pl-9 pr-3 font-medium text-slate-800">
-                      <ArrowRight size={16} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-orange-500" aria-hidden />
+                      <ArrowRight size={16} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-primary" aria-hidden />
                       {row.after}
                     </td>
                   </tr>

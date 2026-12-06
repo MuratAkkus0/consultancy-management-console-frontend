@@ -99,7 +99,7 @@ export default function AppointmentsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-6 h-6 text-orange-500 animate-spin" />
+        <Loader2 className="w-6 h-6 text-primary animate-spin" />
       </div>
     );
   }
@@ -198,7 +198,7 @@ export default function AppointmentsPage() {
                     </div>
                     <div className="flex items-center justify-end gap-1 mt-1">
                       {appointment.meetingLink ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-orange-50 text-orange-700 text-xs font-medium rounded-md">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-primary-soft text-brand-700 text-xs font-medium rounded-md">
                           {getLocationIcon(locType)}
                           {locType === "zoom" ? "Zoom" : locType === "meet" ? "Google Meet" : "Çevrimiçi"}
                         </span>
@@ -231,7 +231,7 @@ export default function AppointmentsPage() {
                           href={appointment.meetingLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2.5 px-6 py-3 bg-orange-500 text-white text-sm font-semibold rounded-xl hover:bg-orange-600 transition-colors shadow-sm"
+                          className="inline-flex items-center gap-2.5 px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-primary-dark transition-colors shadow-sm"
                         >
                           <Video className="w-5 h-5" />
                           {t("actions.joinMeeting")}

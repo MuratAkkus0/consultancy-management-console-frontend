@@ -82,7 +82,7 @@ export default function PageList() {
                 <td className="px-4 py-3 text-right">
                   <Link
                     href={`${SITE_CONTENT_BASE}/pages/${pageKey}`}
-                    className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-orange-600 hover:bg-orange-50"
+                    className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-primary hover:bg-primary-soft"
                   >
                     <Pencil className="h-4 w-4" /> {t("actions.edit")}
                   </Link>

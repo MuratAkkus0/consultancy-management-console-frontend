@@ -22,13 +22,13 @@ export default function ServicesView({ content }: { content: PageContent }) {
               const id = str(card, "id");
               return (
                 <article key={i} className="rounded-card border border-line bg-white p-6 shadow-card">
-                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary">
                     <ContentIcon name={str(card, "icon")} />
                   </div>
                   <h2 className="text-lg font-bold text-ink">{str(card, "title")}</h2>
                   <p className="mt-2 text-muted">{str(card, "desc")}</p>
                   {id && str(content, "detailLinkLabel") && (
-                    <a href={`#${id}`} className="mt-4 inline-block font-semibold text-orange-600 hover:underline">
+                    <a href={`#${id}`} className="mt-4 inline-block font-semibold text-primary hover:underline">
                       {str(content, "detailLinkLabel")} →
                     </a>
                   )}
@@ -45,7 +45,7 @@ export default function ServicesView({ content }: { content: PageContent }) {
             {details.map(([key, detail]) => (
               <article key={key} id={key} className="scroll-mt-24 rounded-card bg-white p-8 shadow-card">
                 <h2 className="flex items-center gap-3 text-2xl font-bold text-ink">
-                  <ContentIcon name={str(detail, "iconClass")} className="h-6 w-6 text-orange-600" />
+                  <ContentIcon name={str(detail, "iconClass")} className="h-6 w-6 text-primary" />
                   {str(detail, "title")}
                 </h2>
                 <p className="mt-3 text-muted">{str(detail, "description")}</p>

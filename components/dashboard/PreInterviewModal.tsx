@@ -283,13 +283,13 @@ export default function PreInterviewModal({ open, onClose, required = false }: P
                   <div key={s.key} className="flex items-center gap-1">
                     <div
                       className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                        i <= step ? "bg-orange-500" : "bg-gray-200"
+                        i <= step ? "bg-primary" : "bg-gray-200"
                       }`}
                     />
                     {i < steps.length - 1 && (
                       <div
                         className={`w-6 h-0.5 transition-colors ${
-                          i < step ? "bg-orange-500" : "bg-gray-200"
+                          i < step ? "bg-primary" : "bg-gray-200"
                         }`}
                       />
                     )}
@@ -299,7 +299,7 @@ export default function PreInterviewModal({ open, onClose, required = false }: P
 
               <div className="w-full bg-gray-100 rounded-full h-1.5 mb-6">
                 <div
-                  className="bg-orange-500 h-1.5 rounded-full transition-all duration-300"
+                  className="bg-primary h-1.5 rounded-full transition-all duration-300"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
@@ -423,7 +423,7 @@ export default function PreInterviewModal({ open, onClose, required = false }: P
                       noLabel={tCommon("no")}
                     />
                     {data.hasGreenPassport && (
-                      <div className="pl-4 border-l-2 border-orange-200 space-y-4">
+                      <div className="pl-4 border-l-2 border-brand-200 space-y-4">
                         <Input
                           label="Pasaport Numarası"
                           value={data.passportNumber}
@@ -520,7 +520,7 @@ export default function PreInterviewModal({ open, onClose, required = false }: P
                         type="checkbox"
                         checked={data.consent}
                         onChange={(e) => update("consent", e.target.checked)}
-                        className="mt-0.5 rounded border-gray-300 text-orange-500 focus:ring-orange-500"
+                        className="mt-0.5 rounded border-gray-300 text-primary focus:ring-primary"
                       />
                       {t("fields.consentText")}
                     </label>
@@ -568,7 +568,7 @@ export default function PreInterviewModal({ open, onClose, required = false }: P
               {step < steps.length - 1 ? (
                 <button
                   onClick={handleNext}
-                  className="px-6 py-2.5 text-sm font-semibold text-white bg-orange-500 rounded-xl hover:bg-orange-600 transition-colors"
+                  className="px-6 py-2.5 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-dark transition-colors"
                 >
                   {tCommon("next")}
                 </button>
@@ -625,7 +625,7 @@ function Input({
         className={`w-full px-3 py-2 border rounded-lg text-sm outline-none transition-all ${
           error
             ? "border-red-400 focus:border-red-400 focus:ring-2 focus:ring-red-100"
-            : "border-gray-200 focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+            : "border-gray-200 focus:border-brand-400 focus:ring-2 focus:ring-primary"
         }`}
       />
       {error && <p className="text-xs text-red-600 mt-1">{error}</p>}
@@ -651,7 +651,7 @@ function Textarea({
         rows={3}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm outline-none focus:border-orange-400 focus:ring-2 focus:ring-orange-100 transition-all"
+        className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-primary transition-all"
       />
     </div>
   );
@@ -686,8 +686,8 @@ function RadioGroup({
             onClick={() => onChange(opt)}
             className={`px-3 py-1.5 text-sm rounded-lg border transition-colors ${
               value === opt
-                ? "bg-orange-500 text-white border-orange-500"
-                : "bg-white text-gray-600 border-gray-200 hover:border-orange-300"
+                ? "bg-primary text-white border-primary"
+                : "bg-white text-gray-600 border-gray-200 hover:border-brand-300"
             }`}
           >
             {labels[i]}

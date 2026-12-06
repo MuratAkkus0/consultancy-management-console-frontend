@@ -58,7 +58,7 @@ export function ResetPasswordView() {
 
   if (success) {
     return (
-      <section className="bg-gradient-to-br from-orange-50 via-white to-orange-50 min-h-[60vh] flex items-center">
+      <section className="bg-gradient-to-br from-primary-soft via-white to-primary-soft min-h-[60vh] flex items-center">
         <div className="container">
           <div className="max-w-md mx-auto text-center">
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -68,7 +68,7 @@ export function ResetPasswordView() {
             <p className="text-gray-500 mb-6">{t("successText")}</p>
             <Link
               href="/auth/login"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white font-semibold px-6 py-2.5 rounded-xl hover:from-orange-600 hover:to-orange-700 transition-all shadow-md"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold px-6 py-2.5 rounded-xl hover:from-primary-dark hover:to-brand-700 transition-all shadow-md"
             >
               <ArrowLeft className="w-4 h-4" />
               {t("backToLogin")}
@@ -80,7 +80,7 @@ export function ResetPasswordView() {
   }
 
   return (
-    <section className="bg-gradient-to-br from-orange-50 via-white to-orange-50 min-h-[calc(100vh-80px)] flex items-center">
+    <section className="bg-gradient-to-br from-primary-soft via-white to-primary-soft min-h-[calc(100vh-80px)] flex items-center">
       <div className="container">
         <div className="max-w-md mx-auto">
           <PageHeader
@@ -119,7 +119,7 @@ export function ResetPasswordView() {
                   onBlur={() => setTouched((p) => ({ ...p, password: true }))}
                   placeholder={t("passwordPlaceholder")}
                   className={`w-full pl-10 pr-10 py-2.5 rounded-xl border ${
-                    errors.password ? "border-red-300 focus:ring-red-500" : "border-gray-200 focus:ring-orange-500"
+                    errors.password ? "border-red-300 focus:ring-red-500" : "border-gray-200 focus:ring-primary"
                   } text-sm outline-none focus:ring-2 transition-shadow`}
                 />
                 <button
@@ -153,7 +153,7 @@ export function ResetPasswordView() {
                   onBlur={() => setTouched((p) => ({ ...p, confirmPassword: true }))}
                   placeholder={t("confirmPasswordPlaceholder")}
                   className={`w-full pl-10 pr-10 py-2.5 rounded-xl border ${
-                    errors.confirmPassword ? "border-red-300 focus:ring-red-500" : "border-gray-200 focus:ring-orange-500"
+                    errors.confirmPassword ? "border-red-300 focus:ring-red-500" : "border-gray-200 focus:ring-primary"
                   } text-sm outline-none focus:ring-2 transition-shadow`}
                 />
                 <button
@@ -173,7 +173,7 @@ export function ResetPasswordView() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-orange-600 text-white font-semibold py-2.5 rounded-xl hover:from-orange-600 hover:to-orange-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
+              className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold py-2.5 rounded-xl hover:from-primary-dark hover:to-brand-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
             >
               {isSubmitting ? (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

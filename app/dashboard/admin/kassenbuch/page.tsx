@@ -574,7 +574,7 @@ export default function KassenbuchPage() {
         action={
           <button
             onClick={() => setShowForm(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-orange-500 text-white rounded-xl hover:bg-orange-600 transition-colors font-medium text-sm"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-white rounded-xl hover:bg-primary-dark transition-colors font-medium text-sm"
           >
             <Plus className="w-4 h-4" />
             {t("newEntry")}
@@ -696,10 +696,10 @@ export default function KassenbuchPage() {
                           {editingPendingId === entry.id ? (
                             <div className="flex flex-wrap gap-2">
                               <input aria-label={invoiceLabels.number} value={pendingInvoiceNumber} maxLength={100} onChange={(event) => setPendingInvoiceNumber(event.target.value)} className="rounded-lg border border-amber-300 px-3 py-1.5 text-sm" placeholder="RE-2026-001" />
-                              <button type="button" onClick={() => { void savePendingInvoiceNumber(entry.id); }} disabled={!pendingInvoiceNumber.trim()} className="rounded-lg bg-orange-500 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50">{t("save")}</button>
+                              <button type="button" onClick={() => { void savePendingInvoiceNumber(entry.id); }} disabled={!pendingInvoiceNumber.trim()} className="rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50">{t("save")}</button>
                             </div>
                           ) : (
-                            <button type="button" onClick={() => { setEditingPendingId(entry.id); setPendingInvoiceNumber(""); }} className="text-xs font-medium text-orange-700 underline">{invoiceLabels.addNumber}</button>
+                            <button type="button" onClick={() => { setEditingPendingId(entry.id); setPendingInvoiceNumber(""); }} className="text-xs font-medium text-brand-700 underline">{invoiceLabels.addNumber}</button>
                           )}
                         </div>
                       )}
@@ -808,7 +808,7 @@ export default function KassenbuchPage() {
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder={t("titlePlaceholder")}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-400"
+                  className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-brand-400"
                 />
               </div>
 
@@ -819,7 +819,7 @@ export default function KassenbuchPage() {
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder={t("descriptionPlaceholder")}
                   rows={2}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-400"
+                  className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-brand-400"
                 />
               </div>
 
@@ -833,7 +833,7 @@ export default function KassenbuchPage() {
                     value={form.invoiceNumber}
                     onChange={(e) => setForm({ ...form, invoiceNumber: e.target.value })}
                     placeholder="z. B. 2026-001"
-                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-400"
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-brand-400"
                   />
                   <p className="mt-1.5 text-xs text-gray-500">{invoiceLabels.required}</p>
               </div>
@@ -848,7 +848,7 @@ export default function KassenbuchPage() {
                     value={form.amount}
                     onChange={(e) => setForm({ ...form, amount: e.target.value })}
                     placeholder={t("amountPlaceholder")}
-                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-400"
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-brand-400"
                   />
                 </div>
                 <div>
@@ -856,7 +856,7 @@ export default function KassenbuchPage() {
                   <select
                     value={form.currency}
                     onChange={(e) => setForm({ ...form, currency: e.target.value })}
-                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-400"
+                    className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-brand-400"
                   >
                     <option value="€">€ - Euro</option>
                     <option value="₺">₺ - TL</option>
@@ -872,7 +872,7 @@ export default function KassenbuchPage() {
                   type="date"
                   value={form.date}
                   onChange={(e) => setForm({ ...form, date: e.target.value })}
-                  className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-400"
+                  className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-brand-400"
                 />
               </div>
 
@@ -891,7 +891,7 @@ export default function KassenbuchPage() {
                       setError("");
                     }
                   }}
-                  className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-orange-50 file:text-orange-600 hover:file:bg-orange-100"
+                  className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-primary-soft file:text-primary-dark hover:file:bg-primary-light"
                 />
                 {file && (
                   <p className="text-xs text-gray-400 mt-1">{file.name}</p>
@@ -909,7 +909,7 @@ export default function KassenbuchPage() {
               <button
                 onClick={handleSubmit}
                 disabled={saving || !form.title.trim() || !form.amount || !form.date || !file || (form.type === "income" && !form.invoiceNumber.trim())}
-                className="flex-1 py-2.5 text-sm font-medium text-white bg-orange-500 rounded-xl hover:bg-orange-600 transition-colors disabled:opacity-50"
+                className="flex-1 py-2.5 text-sm font-medium text-white bg-primary rounded-xl hover:bg-primary-dark transition-colors disabled:opacity-50"
               >
                 {saving ? "Yükleniyor..." : t("save")}
               </button>

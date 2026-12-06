@@ -84,7 +84,7 @@ export default function BlogPostList() {
             <option value="published">{t("status.published")}</option>
           </select>
         </div>
-        <Link href={`${SITE_CONTENT_BASE}/blog/new`} className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600">
+        <Link href={`${SITE_CONTENT_BASE}/blog/new`} className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark">
           <Plus className="h-4 w-4" /> {t("blog.new")}
         </Link>
       </div>
@@ -119,7 +119,7 @@ export default function BlogPostList() {
                   <td className="px-4 py-3 text-gray-500">{new Date(post.updatedAt).toLocaleString()}</td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-1">
-                      <Link href={`${SITE_CONTENT_BASE}/blog/${post.id}`} className="rounded-lg p-1.5 text-orange-500 hover:bg-orange-50" title={t("actions.edit")} aria-label={t("actions.edit")}>
+                      <Link href={`${SITE_CONTENT_BASE}/blog/${post.id}`} className="rounded-lg p-1.5 text-primary hover:bg-primary-soft" title={t("actions.edit")} aria-label={t("actions.edit")}>
                         <Pencil className="h-4 w-4" />
                       </Link>
                       {post.status === "published" ? (

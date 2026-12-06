@@ -89,16 +89,16 @@ export function BlogListView({
                   <Cover url={post.coverImageUrl} alt={post.title} />
                   <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center gap-2 text-xs text-muted">
-                      {post.category && <span className="font-semibold text-orange-600">{post.category.name}</span>}
+                      {post.category && <span className="font-semibold text-primary">{post.category.name}</span>}
                       <span>{formatDate(post.publishedAt, locale)}</span>
                     </div>
                     <h2 className="mt-2 text-lg font-bold text-ink">
-                      <Link href={`/blog/${encodeURIComponent(post.slug)}`} className="hover:text-orange-600">
+                      <Link href={`/blog/${encodeURIComponent(post.slug)}`} className="hover:text-primary">
                         {post.title}
                       </Link>
                     </h2>
                     {post.excerpt && <p className="mt-2 flex-1 text-muted">{post.excerpt}</p>}
-                    <Link href={`/blog/${encodeURIComponent(post.slug)}`} className="mt-4 font-semibold text-orange-600 hover:underline">
+                    <Link href={`/blog/${encodeURIComponent(post.slug)}`} className="mt-4 font-semibold text-primary hover:underline">
                       {str(page ?? undefined, "page.readMore") || "→"}
                     </Link>
                   </div>
@@ -139,12 +139,12 @@ export function BlogPostView({
   return (
     <article className="pb-16 pt-32">
       <div className="container max-w-3xl">
-        <Link href="/blog" className="text-sm font-medium text-orange-600 hover:underline">
+        <Link href="/blog" className="text-sm font-medium text-primary hover:underline">
           ← {str(page ?? undefined, "header.backLink") || "Blog"}
         </Link>
         <header className="mt-6">
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
-            {post.category && <span className="font-semibold text-orange-600">{post.category.name}</span>}
+            {post.category && <span className="font-semibold text-primary">{post.category.name}</span>}
             <time dateTime={post.publishedAt ?? undefined}>{formatDate(post.publishedAt, locale)}</time>
           </div>
           <h1 className="mt-3 text-4xl font-extrabold leading-tight text-ink">{post.title}</h1>
@@ -163,7 +163,7 @@ export function BlogPostView({
               // eslint-disable-next-line @next/next/no-img-element -- signed media URL
               <img src={post.author.avatarUrl} alt="" className="h-14 w-14 rounded-full object-cover" />
             ) : (
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-orange-100 text-xl font-bold text-orange-700">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-light text-xl font-bold text-primary-dark">
                 {post.author.name.slice(0, 1)}
               </span>
             )}

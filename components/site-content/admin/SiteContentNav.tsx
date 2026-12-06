@@ -34,7 +34,7 @@ export default function SiteContentNav() {
             href={tab.href}
             aria-current={active(tab.href) ? "page" : undefined}
             className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
-              active(tab.href) ? "border-orange-500 text-orange-600" : "border-transparent text-gray-500 hover:text-gray-800"
+              active(tab.href) ? "border-primary text-primary" : "border-transparent text-gray-500 hover:text-gray-800"
             }`}
           >
             {t(`tabs.${tab.key}`)}

@@ -9,16 +9,16 @@ function Hero({ hero }: { hero: JsonValue | undefined }) {
   const titleEnd = str(hero, "titleEnd");
   const badges = strings(hero, "trustBadges");
   return (
-    <section className="bg-gradient-to-br from-primary-soft via-white to-orange-50 pb-16 pt-32">
+    <section className="bg-gradient-to-br from-primary-soft via-white to-primary-soft pb-16 pt-32">
       <div className="container">
         <div className="max-w-3xl">
           {str(hero, "badge") && (
-            <span className="inline-flex rounded-full bg-orange-100 px-4 py-1.5 text-sm font-semibold text-orange-700">
+            <span className="inline-flex rounded-full bg-primary-light px-4 py-1.5 text-sm font-semibold text-primary-dark">
               {str(hero, "badge")}
             </span>
           )}
           <h1 className="mt-6 text-4xl font-extrabold leading-tight text-ink md:text-6xl">
-            {titleStart} {titleHighlight && <span className="text-orange-600">{titleHighlight}</span>} {titleEnd}
+            {titleStart} {titleHighlight && <span className="text-primary">{titleHighlight}</span>} {titleEnd}
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-muted">
             {str(hero, "descriptionStart")}{" "}
@@ -64,7 +64,7 @@ function CardGrid({ items }: { items: JsonValue[] }) {
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, i) => (
         <article key={i} className="rounded-card border border-line bg-white p-6 shadow-card">
-          <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+          <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary">
             <ContentIcon name={str(item, "icon")} />
           </div>
           <h3 className="text-lg font-bold text-ink">{str(item, "title")}</h3>
@@ -89,7 +89,7 @@ function OfferingSection({ section }: { section: JsonValue | undefined }) {
             {details.map(([key, detail]) => (
               <article key={key} className="rounded-card bg-canvas p-6">
                 <h3 className="flex items-center gap-2 text-lg font-bold text-ink">
-                  <ContentIcon name={str(detail, "iconClass")} className="h-5 w-5 text-orange-600" />
+                  <ContentIcon name={str(detail, "iconClass")} className="h-5 w-5 text-primary" />
                   {str(detail, "title")}
                 </h3>
                 <p className="mt-2 text-muted">{str(detail, "description")}</p>
@@ -174,7 +174,7 @@ export default function HomeView({ content }: { content: PageContent }) {
             <div className="grid gap-6 md:grid-cols-2">
               {comments.map((comment, i) => (
                 <figure key={i} className="rounded-card border border-line bg-white p-6 shadow-card">
-                  <div className="text-orange-500" aria-hidden="true">{str(comment, "stars")}</div>
+                  <div className="text-amber-600" aria-hidden="true">{str(comment, "stars")}</div>
                   <blockquote className="mt-3 text-ink">{str(comment, "text")}</blockquote>
                   <figcaption className="mt-3 text-sm text-muted">{str(comment, "author")}</figcaption>
                 </figure>

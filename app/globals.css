@@ -10,10 +10,14 @@
    They are also available via var() inside @apply blocks below.
    ============================================================ */
 @theme {
-    --color-primary: #03152d;
-    --color-primary-dark: #010a17;
-    --color-primary-light: #e8ecf1;
-    --color-primary-soft: #f4f6f8;
+    --color-primary: #0f766e;
+    --color-primary-dark: #115e59;
+    --color-primary-light: #ccfbf1;
+    --color-primary-soft: #f0fdfa;
+    --color-brand-200: #99f6e4;
+    --color-brand-300: #5eead4;
+    --color-brand-400: #0d9488;
+    --color-brand-700: #134e4a;
 
     --color-ink: #1f2937;
     --color-muted: #4b5563;
@@ -27,7 +31,7 @@
 
     --color-surface: #ffffff;
     --color-canvas: #f9fafb;
-    --color-night: #111827;
+    --color-night: #0f172a;
 
     --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
     --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -35,8 +39,8 @@
     --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-elevated: 0 4px 6px -1px rgb(0 0 0 / 0.1);
     --shadow-floating: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-    --shadow-hover: 0 25px 30px -12px rgb(3 21 45 / 0.25);
-    --shadow-glow: 0 4px 12px rgb(3 21 45 / 0.25);
+    --shadow-hover: 0 25px 30px -12px rgb(var(--color-primary-rgb) / 0.25);
+    --shadow-glow: 0 4px 12px rgb(var(--color-primary-rgb) / 0.25);
 
     --radius-card: 1.5rem;
     --radius-md: 1rem;
@@ -47,7 +51,7 @@
 }
 
 :root {
-    --color-primary-rgb: 3 21 45;
+    --color-primary-rgb: 15 118 110;
     --navbar-h: 64px;
 }
 
@@ -657,9 +661,9 @@
         @apply absolute inset-0;
         background: linear-gradient(
             180deg,
-            rgb(3 21 45 / 0.3) 0%,
-            rgb(3 21 45 / 0.5) 40%,
-            rgb(3 21 45 / 0.8) 100%
+            rgb(var(--color-primary-rgb) / 0.3) 0%,
+            rgb(var(--color-primary-rgb) / 0.5) 40%,
+            rgb(var(--color-primary-rgb) / 0.8) 100%
         );
         z-index: 0;
         transition: background 0.3s ease;
@@ -667,9 +671,9 @@
     .card--image:hover .card__overlay {
         background: linear-gradient(
             180deg,
-            rgb(3 21 45 / 0.2) 0%,
-            rgb(3 21 45 / 0.4) 40%,
-            rgb(3 21 45 / 0.7) 100%
+            rgb(var(--color-primary-rgb) / 0.2) 0%,
+            rgb(var(--color-primary-rgb) / 0.4) 40%,
+            rgb(var(--color-primary-rgb) / 0.7) 100%
         );
     }
     .card__body {
@@ -1031,7 +1035,7 @@
     /* ---------- PAGE: Contact ---------- */
     .contact-header {
         @apply text-center;
-        background: linear-gradient(135deg, #fef3c7 0%, var(--color-primary-light) 100%);
+        background: linear-gradient(135deg, var(--color-primary-soft) 0%, var(--color-primary-light) 100%);
         padding: 4rem 2rem;
     }
 
@@ -1055,7 +1059,7 @@
         @apply flex items-center justify-center mx-auto mb-6 rounded-full;
         width: 70px;
         height: 70px;
-        background: linear-gradient(135deg, #fef3c7, var(--color-primary-light));
+        background: linear-gradient(135deg, var(--color-primary-soft), var(--color-primary-light));
         font-size: 1.8rem;
         color: var(--color-primary);
     }
@@ -1426,9 +1430,9 @@
         @apply absolute inset-0;
         background: linear-gradient(
             180deg,
-            rgb(3 21 45 / 0.15) 0%,
-            rgb(3 21 45 / 0.05) 40%,
-            rgb(3 21 45 / 0.75) 100%
+            rgb(var(--color-primary-rgb) / 0.15) 0%,
+            rgb(var(--color-primary-rgb) / 0.05) 40%,
+            rgb(var(--color-primary-rgb) / 0.75) 100%
         );
         z-index: 0;
     }

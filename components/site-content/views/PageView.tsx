@@ -49,7 +49,7 @@ export default function PageView({
       return (
         <div className="border-b border-line bg-white">
           <div className="container flex h-16 items-center justify-between">
-            <span className="text-2xl font-black text-orange-600">
+            <span className="text-2xl font-black text-primary">
               {str(content, "brand")}
               <span className="text-primary">{str(content, "brandHighlight")}</span>
             </span>

@@ -13,6 +13,9 @@ import { DEMO } from "@/components/landing/demo-data";
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
+// ImageResponse renders without the app stylesheet. Match the palette in app/globals.css.
+const BRAND = { night: "#0f172a", primary: "#0f766e", dark: "#115e59", mint: "#5eead4", light: "#ccfbf1" };
+
 const SIZE = { width: 1200, height: 630 };
 const COPY: Record<Locale, typeof de.landing> = { de: de.landing, en: en.landing, tr: tr.landing };
 
@@ -40,7 +43,7 @@ export async function GET(
           padding: "64px 72px",
           color: "#fff",
           background:
-            "radial-gradient(circle at 12% 8%, rgba(249,115,22,0.45), transparent 45%), radial-gradient(circle at 92% 70%, rgba(56,189,248,0.35), transparent 50%), #03152d",
+            `radial-gradient(circle at 12% 8%, ${BRAND.primary}73, transparent 45%), radial-gradient(circle at 92% 70%, rgba(56,189,248,0.35), transparent 50%), ${BRAND.night}`,
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 600 }}>
@@ -50,7 +53,7 @@ export async function GET(
                 width: 56,
                 height: 56,
                 borderRadius: 16,
-                background: "linear-gradient(135deg, #fbbf24, #f97316)",
+                background: `linear-gradient(135deg, ${BRAND.light}, ${BRAND.mint})`,
               }}
             />
             <div style={{ fontSize: 32, fontWeight: 700 }}>{brand}</div>
@@ -59,7 +62,7 @@ export async function GET(
             <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2 }}>
               {hero.titleLead}
             </div>
-            <div style={{ fontSize: 64, fontWeight: 700, color: "#fbbf24", letterSpacing: -2 }}>
+            <div style={{ fontSize: 64, fontWeight: 700, color: BRAND.mint, letterSpacing: -2 }}>
               {hero.titleHighlight}
             </div>
           </div>
@@ -78,7 +81,7 @@ export async function GET(
             padding: 24,
             borderRadius: 24,
             background: "#fff",
-            color: "#0f172a",
+            color: BRAND.night,
             boxShadow: "0 30px 60px rgba(0,0,0,0.45)",
           }}
         >
@@ -93,7 +96,7 @@ export async function GET(
                 justifyContent: "center",
                 color: "#fff",
                 fontWeight: 700,
-                background: "linear-gradient(135deg, #38bdf8, #6366f1)",
+                background: `linear-gradient(135deg, ${BRAND.primary}, ${BRAND.dark})`,
               }}
             >
               {DEMO.student.initials}

@@ -266,7 +266,7 @@ export default function AdvisorDocumentAssigner({
         key={item.code}
         className={`rounded-xl border transition-all ${
           isChecked
-            ? "border-orange-300 bg-orange-50"
+            ? "border-brand-300 bg-primary-soft"
             : "border-gray-100 hover:border-gray-200"
         }`}
       >
@@ -277,7 +277,7 @@ export default function AdvisorDocumentAssigner({
           <div
             className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-colors ${
               isChecked
-                ? "bg-orange-500 border-orange-500"
+                ? "bg-primary border-primary"
                 : "border-gray-300"
             }`}
           >
@@ -295,7 +295,7 @@ export default function AdvisorDocumentAssigner({
               onChange={(e) => updateNote(item.code, e.target.value)}
               placeholder={t("assignNotePlaceholder")}
               rows={2}
-              className="w-full px-3 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none"
+              className="w-full px-3 py-1.5 border border-gray-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-primary resize-none"
               onClick={(e) => e.stopPropagation()}
             />
           </div>
@@ -333,7 +333,7 @@ export default function AdvisorDocumentAssigner({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t("searchPlaceholder")}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
         </div>
@@ -342,7 +342,7 @@ export default function AdvisorDocumentAssigner({
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
           {apiTypes === null ? (
             <div className="flex items-center justify-center py-12">
-              <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
             </div>
           ) : totalVisibleCount === 0 ? (
             <div className="text-center py-8 text-gray-400 text-sm">
@@ -442,7 +442,7 @@ export default function AdvisorDocumentAssigner({
             <button
               onClick={handleSubmit}
               disabled={selectedCount === 0 || isSubmitting}
-              className="flex items-center gap-1.5 px-4 py-2 bg-orange-500 text-white rounded-xl text-sm font-semibold hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center gap-1.5 px-4 py-2 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Plus className="w-4 h-4" />
               {t("assignButton")} ({selectedCount})

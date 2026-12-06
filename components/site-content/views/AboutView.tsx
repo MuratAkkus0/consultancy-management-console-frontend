@@ -55,11 +55,11 @@ export default function AboutView({ content }: { content: PageContent }) {
             <div className="grid gap-6 md:grid-cols-3">
               {team.map((member, i) => (
                 <article key={i} className="rounded-card border border-line bg-white p-6 text-center shadow-card">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-orange-100 text-xl font-bold text-orange-700">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary-light text-xl font-bold text-primary-dark">
                     {str(member, "name").slice(0, 1)}
                   </div>
                   <h3 className="mt-4 font-bold text-ink">{str(member, "name")}</h3>
-                  <p className="text-sm font-medium text-orange-600">{str(member, "role")}</p>
+                  <p className="text-sm font-medium text-primary">{str(member, "role")}</p>
                   <p className="mt-2 text-muted">{str(member, "desc")}</p>
                 </article>
               ))}

@@ -26,7 +26,7 @@ export function Forbidden() {
       <p className="mt-2 text-sm text-gray-500">{t("description")}</p>
       <Link
         href="/dashboard"
-        className="mt-6 inline-flex rounded-xl bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-600"
+        className="mt-6 inline-flex rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark"
       >
         {t("back")}
       </Link>
@@ -37,7 +37,7 @@ export function Forbidden() {
 export function Spinner() {
   return (
     <div className="flex items-center justify-center py-16" aria-busy="true">
-      <div className="h-8 w-8 animate-spin rounded-full border-4 border-orange-500 border-t-transparent" />
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
     </div>
   );
 }

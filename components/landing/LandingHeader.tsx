@@ -186,15 +186,15 @@ export function LogoMark({ size = 32 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden focusable="false">
       <defs>
         <linearGradient id="l-logo-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fbbf24" />
-          <stop offset="1" stopColor="#f97316" />
+          <stop offset="0" stopColor="var(--color-primary-light)" />
+          <stop offset="1" stopColor="var(--color-brand-300)" />
         </linearGradient>
       </defs>
       <rect width="32" height="32" rx="9" fill="url(#l-logo-g)" />
       <path
         d="M9 20.5 14 11l4 7 2.5-4L24 20.5"
         fill="none"
-        stroke="#1c0a00"
+        stroke="var(--color-night)"
         strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"

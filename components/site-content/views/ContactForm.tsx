@@ -54,7 +54,7 @@ function Form({ form, to }: { form: JsonValue | undefined; to: string }) {
     setDone(true);
   };
 
-  const input = "w-full rounded-xl border border-line px-4 py-3 text-ink focus:border-orange-400 focus:outline-none";
+  const input = "w-full rounded-xl border border-line px-4 py-3 text-ink focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary";
   const label = (key: string) => str(fields, `${key}.label`);
   const placeholder = (key: string) => str(fields, `${key}.placeholder`);
   const error = (key: string) =>

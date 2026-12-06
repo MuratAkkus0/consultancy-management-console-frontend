@@ -65,7 +65,7 @@ export function ContentBanner({
   subtitle?: string;
 }) {
   return (
-    <section className="page-banner bg-gradient-to-br from-primary-soft via-white to-orange-50">
+    <section className="page-banner bg-gradient-to-br from-primary-soft via-white to-primary-soft">
       <div className="container page-banner__container">
         <div className="page-banner__content">
           {badge && (
@@ -177,7 +177,7 @@ export function FeatureList({ items }: { items: string[] }) {
     <ul className="mt-4 space-y-2">
       {items.map((feature, i) => (
         <li key={i} className="flex items-start gap-2 text-muted">
-          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true" />
+          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
           <span>{feature}</span>
         </li>
       ))}

@@ -18,11 +18,11 @@ export default function PricingView({ content }: { content: PageContent }) {
               <article
                 key={key}
                 className={`relative flex flex-col rounded-card border bg-white p-8 shadow-card ${
-                  featured ? "border-orange-400 ring-2 ring-orange-200" : "border-line"
+                  featured ? "border-primary ring-2 ring-primary-light" : "border-line"
                 }`}
               >
                 {str(plan, "badge") && (
-                  <span className="absolute -top-3 left-8 rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold text-white">
+                  <span className="absolute -top-3 left-8 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">
                     {str(plan, "badge")}
                   </span>
                 )}

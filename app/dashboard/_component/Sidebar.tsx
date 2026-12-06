@@ -160,13 +160,13 @@ export default function DashboardSidebar() {
         {/* Sidebar Header */}
         <div className="p-3 border-b border-gray-200">
           <Link href="/" className="flex items-center gap-2 no-underline">
-            <span className="px-2 text-2xl font-black tracking-tight text-orange-600">
+            <span className="px-2 text-2xl font-black tracking-tight text-primary-dark">
               {SITE_NAME}
             </span>
           </Link>
           {!isPending && session && (
             <div className="mt-2 px-1">
-              <span className="inline-flex items-center max-w-full px-3 py-1 bg-orange-50 text-orange-700 rounded-full text-xs font-medium truncate">
+              <span className="inline-flex items-center max-w-full px-3 py-1 bg-primary-soft text-brand-700 rounded-full text-xs font-medium truncate">
                 {session.user.firstName} {session.user.lastName}
               </span>
             </div>
@@ -177,7 +177,7 @@ export default function DashboardSidebar() {
         <nav className="p-4">
           {isPending && (
             <div className="flex items-center justify-center py-8">
-              <div className="w-5 h-5 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
             </div>
           )}
           {!isPending && !isStudentNoConsultant && <>
@@ -189,9 +189,9 @@ export default function DashboardSidebar() {
                   href={item.href}
                   onClick={() => setIsOpen(false)}
                   className={`
-                    flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 mb-1
+                    flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 mb-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
                     ${isActive 
-                      ? 'bg-orange-50 text-orange-500' 
+                      ? 'bg-primary-soft text-primary'
                       : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
                     }
                   `}
@@ -225,7 +225,7 @@ export default function DashboardSidebar() {
         {role === "student" && !isStudentNoConsultant && (
           <div className="sticky top-8 p-6 mt-8 border-t border-gray-100">
             <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-100">
-              <h3 className="text-lg font-bold mb-3 pb-2 border-b-2 border-orange-100">
+              <h3 className="text-lg font-bold mb-3 pb-2 border-b-2 border-primary-light">
                 {t("quickTip")}
               </h3>
               <p className="text-sm text-gray-600">

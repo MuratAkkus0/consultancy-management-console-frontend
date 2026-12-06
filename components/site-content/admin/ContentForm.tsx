@@ -37,7 +37,7 @@ function isLong(key: string, value: string): boolean {
 }
 
 const inputClass =
-  "w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-800 focus:border-orange-400 focus:outline-none focus:ring-1 focus:ring-orange-200";
+  "w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-800 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary";
 
 function Field({
   id,
@@ -139,7 +139,7 @@ function Field({
             </li>
           ))}
         </ol>
-        <button type="button" onClick={add} disabled={disabled} className="mt-3 inline-flex items-center gap-1 rounded-lg border border-dashed border-orange-300 px-3 py-1.5 text-sm font-medium text-orange-600 hover:bg-orange-50 disabled:opacity-50">
+        <button type="button" onClick={add} disabled={disabled} className="mt-3 inline-flex items-center gap-1 rounded-lg border border-dashed border-brand-300 px-3 py-1.5 text-sm font-medium text-primary hover:bg-primary-soft disabled:opacity-50">
           <Plus className="h-4 w-4" /> {t("addItem")}
         </button>
       </fieldset>

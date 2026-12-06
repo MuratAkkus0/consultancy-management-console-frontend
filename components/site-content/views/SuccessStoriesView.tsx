@@ -19,7 +19,7 @@ export default function SuccessStoriesView({ content }: { content: PageContent }
               {stories.map((story, i) => (
                 <article key={i} className="flex flex-col rounded-card border border-line bg-white p-6 shadow-card">
                   {str(story, "badge") && (
-                    <span className="self-start rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700">
+                    <span className="self-start rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary-dark">
                       {str(story, "badge")}
                     </span>
                   )}

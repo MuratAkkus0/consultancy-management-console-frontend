@@ -306,7 +306,7 @@ export default function CourseDetailPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[40vh]">
-        <Loader2 className="w-8 h-8 text-orange-500 animate-spin" />
+        <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
@@ -347,7 +347,7 @@ export default function CourseDetailPage() {
           {!editing ? (
             <button
               onClick={() => setEditing(true)}
-              className="text-sm text-orange-600 hover:text-orange-700 font-medium"
+              className="text-sm text-primary-dark hover:text-brand-700 font-medium"
             >
               Düzenle
             </button>
@@ -355,7 +355,7 @@ export default function CourseDetailPage() {
             <button
               onClick={handleSaveCourse}
               disabled={saving}
-              className="inline-flex items-center gap-1 px-3 py-1.5 bg-orange-500 text-white rounded-lg text-sm font-medium hover:bg-orange-600 disabled:opacity-50"
+              className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-dark disabled:opacity-50"
             >
               {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
               Kaydet
@@ -483,14 +483,14 @@ export default function CourseDetailPage() {
       {/* Danışman Atama */}
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-4">
         <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-          <UserCog className="w-5 h-5 text-orange-500" />
+          <UserCog className="w-5 h-5 text-primary" />
           Danışman
         </h2>
         <div className="flex items-center gap-3">
           <select
             value={form.consultantId}
             onChange={(e) => handleAssignConsultant(e.target.value)}
-            className="px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="px-3 py-1.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           >
             <option value="">Danışman seçin...</option>
             {consultants.map((c) => (
@@ -505,7 +505,7 @@ export default function CourseDetailPage() {
       {/* Toplantı Linki */}
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-4">
         <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-          <LinkIcon className="w-5 h-5 text-orange-500" />
+          <LinkIcon className="w-5 h-5 text-primary" />
           Toplantı Linki
         </h2>
         <div className="flex items-center gap-3">
@@ -520,7 +520,7 @@ export default function CourseDetailPage() {
           <button
             onClick={handleSaveMeetingLink}
             disabled={saving}
-            className="inline-flex items-center gap-1 px-3 py-1.5 bg-orange-500 text-white rounded-lg text-sm font-medium hover:bg-orange-600 disabled:opacity-50"
+            className="inline-flex items-center gap-1 px-3 py-1.5 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-dark disabled:opacity-50"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             Kaydet
@@ -532,7 +532,7 @@ export default function CourseDetailPage() {
             href={course.meetingLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-orange-600 hover:underline inline-flex items-center gap-1"
+            className="text-sm text-primary-dark hover:underline inline-flex items-center gap-1"
           >
             {course.meetingLink} <ExternalLink className="w-3 h-3" />
           </a>
@@ -543,14 +543,14 @@ export default function CourseDetailPage() {
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
         <div className="flex items-center justify-between p-4 border-b border-gray-100">
           <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-            <Users className="w-5 h-5 text-orange-500" />
+            <Users className="w-5 h-5 text-primary" />
             Kayıtlı Öğrenciler ({enrolledStudents.length})
           </h2>
         </div>
 
         {loadingStudents ? (
           <div className="flex items-center justify-center py-8">
-            <Loader2 className="w-6 h-6 text-orange-500 animate-spin" />
+            <Loader2 className="w-6 h-6 text-primary animate-spin" />
           </div>
         ) : enrolledStudents.length === 0 ? (
           <div className="p-6 text-center text-gray-400 text-sm">
@@ -585,7 +585,7 @@ export default function CourseDetailPage() {
       {/* Öğrenci Ekle */}
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-4">
         <h3 className="font-bold text-gray-900 flex items-center gap-2">
-          <Plus className="w-4 h-4 text-orange-500" />
+          <Plus className="w-4 h-4 text-primary" />
           Öğrenci Ekle
         </h3>
         <div className="relative">
@@ -595,12 +595,12 @@ export default function CourseDetailPage() {
             value={studentSearch}
             onChange={(e) => setStudentSearch(e.target.value)}
             placeholder="Öğrenci adı veya email ile ara..."
-            className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
         {loadingStudents ? (
           <div className="flex items-center justify-center py-6">
-            <Loader2 className="w-6 h-6 text-orange-500 animate-spin" />
+            <Loader2 className="w-6 h-6 text-primary animate-spin" />
           </div>
         ) : availableStudents.length === 0 ? (
           <div className="p-4 text-center text-gray-400 text-sm">

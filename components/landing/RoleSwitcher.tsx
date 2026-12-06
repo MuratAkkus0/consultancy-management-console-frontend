@@ -150,7 +150,7 @@ function RoleScreen({ active }: { active: number }) {
 
   return (
     <div className="relative flex min-h-[29rem] items-center justify-center" aria-hidden>
-      <div className="absolute inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-amber-100 via-orange-50 to-sky-100 blur-2xl" />
+      <div className="absolute inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-primary-light via-primary-soft to-sky-100 blur-2xl" />
       <div className="l-role-frame overflow-hidden bg-white shadow-[0_40px_80px_-40px_rgba(3,21,45,0.55)] ring-1 ring-slate-200" data-student={student}>
         <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-4 py-3">
           <p className="text-sm font-semibold text-slate-800">{VIEW_TITLES[active]}</p>
@@ -194,7 +194,7 @@ function RoleScreen({ active }: { active: number }) {
                     {row.status}
                   </span>
                   {active === 1 && row.mine && (
-                    <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-semibold text-orange-800">
+                    <span className="rounded-full bg-primary-light px-2 py-0.5 text-[10px] font-semibold text-primary-dark">
                       {DEMO.advisor.name}
                     </span>
                   )}

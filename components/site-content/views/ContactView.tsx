@@ -30,14 +30,14 @@ export default function ContactView({ content }: { content: PageContent }) {
           <div className="container grid gap-6 md:grid-cols-3">
             {cards.map((card, i) => (
               <article key={i} className="rounded-card border border-line bg-white p-6 text-center shadow-card">
-                <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary">
                   <ContentIcon name={str(card, "icon")} />
                 </div>
                 <h2 className="font-bold text-ink">{str(card, "title")}</h2>
                 {strings(card, "details").map((detail, k) => (
                   <p key={k} className="mt-1 text-muted">{detail}</p>
                 ))}
-                {str(card, "badge") && <p className="mt-3 text-xs font-medium text-orange-600">{str(card, "badge")}</p>}
+                {str(card, "badge") && <p className="mt-3 text-xs font-medium text-primary">{str(card, "badge")}</p>}
               </article>
             ))}
           </div>

@@ -235,7 +235,7 @@ export default function StudentDetail() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -617,10 +617,10 @@ export default function StudentDetail() {
         onClick={() => handleUploadDocument(doc)}
         disabled={isUploading}
         title={docLabels.upload}
-        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-orange-600 bg-orange-50 rounded-lg hover:bg-orange-100 disabled:opacity-50 transition-colors"
+        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-primary-dark bg-primary-soft rounded-lg hover:bg-primary-light disabled:opacity-50 transition-colors"
       >
         {isUploading ? (
-          <div className="w-3.5 h-3.5 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-3.5 h-3.5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
         ) : (
           <Upload className="w-3.5 h-3.5" />
         )}
@@ -685,8 +685,8 @@ export default function StudentDetail() {
       <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex min-w-0 items-start gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-orange-100 flex items-center justify-center shrink-0">
-              <span className="text-xl font-bold text-orange-600">{initials}</span>
+            <div className="w-16 h-16 rounded-2xl bg-primary-light flex items-center justify-center shrink-0">
+              <span className="text-xl font-bold text-primary-dark">{initials}</span>
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-3 min-w-0">
@@ -711,7 +711,7 @@ export default function StudentDetail() {
               onClick={() => setActiveTab(tab.key)}
               className={`flex shrink-0 items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg whitespace-nowrap transition-colors ${
                 activeTab === tab.key
-                  ? "bg-orange-500 text-white"
+                  ? "bg-primary text-white"
                   : "text-gray-500 hover:text-gray-700 hover:bg-gray-50"
               }`}
             >
@@ -765,7 +765,7 @@ export default function StudentDetail() {
               <h3 className="font-bold text-gray-900">{t("tabs.documents")}</h3>
               <button
                 onClick={() => setShowAssigner(true)}
-                className="flex items-center gap-1.5 px-3 py-2 bg-orange-500 text-white rounded-lg text-xs font-medium hover:bg-orange-600"
+                className="flex items-center gap-1.5 px-3 py-2 bg-primary text-white rounded-lg text-xs font-medium hover:bg-primary-dark"
               >
                 <Plus className="w-3.5 h-3.5" /> {t("actions.assignDocument")}
               </button>
@@ -778,7 +778,7 @@ export default function StudentDetail() {
                 <article key={doc.apiDocId ?? doc.id} className="min-w-0 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex min-w-0 items-start gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-lg" aria-hidden="true">{doc.icon}</span>
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-lg" aria-hidden="true">{doc.icon}</span>
                       <div className="min-w-0">
                         <h4 className="break-words text-sm font-semibold text-gray-900 sm:text-base">{renderDocName(doc)}</h4>
                         <p className="mt-1 text-xs text-gray-500">{t("documentDate")}: {doc.uploadDate || "—"}</p>
@@ -858,7 +858,7 @@ export default function StudentDetail() {
             {CONTRACT_TEMPLATE_KEYS.map((key) => (
               <div key={key} className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-orange-50 flex items-center justify-center text-base shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-primary-soft flex items-center justify-center text-base shrink-0">
                     📄
                   </div>
                   <div className="flex-1 min-w-0">
@@ -872,7 +872,7 @@ export default function StudentDetail() {
                   <button
                     onClick={() => handleDownloadContractPdf(key)}
                     disabled={assigningKey !== null}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 bg-orange-50 text-orange-600 rounded-lg text-xs font-medium hover:bg-orange-100 border border-orange-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 bg-primary-soft text-primary-dark rounded-lg text-xs font-medium hover:bg-primary-light border border-primary-light disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     Düzenle & İndir
@@ -906,20 +906,20 @@ export default function StudentDetail() {
           <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
             <h3 className="font-bold text-gray-900 mb-4">{t("actions.addPayment")}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              <input type="text" value={newPayment.description} onChange={(e) => setNewPayment({ ...newPayment, description: e.target.value })} placeholder={t("paymentDescription")} className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
-              <input type="number" value={newPayment.amount} onChange={(e) => setNewPayment({ ...newPayment, amount: e.target.value })} placeholder={t("paymentAmount")} className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
-              <select value={newPayment.currency} onChange={(e) => setNewPayment({ ...newPayment, currency: e.target.value })} className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <input type="text" value={newPayment.description} onChange={(e) => setNewPayment({ ...newPayment, description: e.target.value })} placeholder={t("paymentDescription")} className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+              <input type="number" value={newPayment.amount} onChange={(e) => setNewPayment({ ...newPayment, amount: e.target.value })} placeholder={t("paymentAmount")} className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+              <select value={newPayment.currency} onChange={(e) => setNewPayment({ ...newPayment, currency: e.target.value })} className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                 <option>₺</option>
                 <option>€</option>
                 <option>$</option>
               </select>
-              <select value={newPayment.category} onChange={(e) => setNewPayment({ ...newPayment, category: e.target.value as Payment["category"] })} className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <select value={newPayment.category} onChange={(e) => setNewPayment({ ...newPayment, category: e.target.value as Payment["category"] })} className="px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary">
                 <option value="consulting">{t("paymentCategories.consultation")}</option>
                 <option value="application">{t("paymentCategories.application")}</option>
                 <option value="course">{t("paymentCategories.course")}</option>
                 <option value="visa">{t("paymentCategories.visa")}</option>
               </select>
-              <button onClick={handleAddPayment} className="px-4 py-2 bg-orange-500 text-white rounded-xl text-sm font-medium hover:bg-orange-600">{t("actions.save")}</button>
+              <button onClick={handleAddPayment} className="px-4 py-2 bg-primary text-white rounded-xl text-sm font-medium hover:bg-primary-dark">{t("actions.save")}</button>
             </div>
           </div>
           <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
@@ -1000,9 +1000,9 @@ export default function StudentDetail() {
         <div className="space-y-4">
           <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
             <h3 className="font-bold text-gray-900 mb-3">{t("notes.addNote")}</h3>
-            <textarea value={newNoteText} onChange={(e) => setNewNoteText(e.target.value)} rows={3} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder={t("notes.placeholder")} />
+            <textarea value={newNoteText} onChange={(e) => setNewNoteText(e.target.value)} rows={3} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary" placeholder={t("notes.placeholder")} />
             <div className="flex justify-end mt-3">
-              <button onClick={handleAddNote} className="px-4 py-2 bg-orange-500 text-white rounded-xl text-sm font-medium hover:bg-orange-600">{t("actions.save")}</button>
+              <button onClick={handleAddNote} className="px-4 py-2 bg-primary text-white rounded-xl text-sm font-medium hover:bg-primary-dark">{t("actions.save")}</button>
             </div>
           </div>
           {notes.length === 0 ? (

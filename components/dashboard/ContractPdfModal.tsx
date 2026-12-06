@@ -87,7 +87,7 @@ export default function ContractPdfModal({
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
               editMode
                 ? "bg-gray-900 text-white"
-                : "bg-orange-500 text-white hover:bg-orange-600"
+                : "bg-primary text-white hover:bg-primary-dark"
             }`}
           >
             {editMode ? (
@@ -122,7 +122,7 @@ export default function ContractPdfModal({
           {generating === "working" && (
             <div className="absolute inset-0 flex items-center justify-center bg-white/80 z-20">
               <div className="flex flex-col items-center gap-4 rounded-xl bg-white px-8 py-6 shadow-lg border border-gray-100">
-                <Loader2 className="w-10 h-10 text-orange-500 animate-spin" />
+                <Loader2 className="w-10 h-10 text-primary animate-spin" />
                 <div className="text-center">
                   <p className="text-sm font-medium text-gray-900">PDF oluşturuluyor...</p>
                   <p className="text-xs text-gray-400 mt-1">Bu işlem birkaç saniye sürebilir.</p>
@@ -170,7 +170,7 @@ export default function ContractPdfModal({
               style={{
                 width: 794,
                 backgroundColor: "#ffffff",
-                outline: editMode ? "2px dashed #f97316" : "none",
+                outline: editMode ? "2px dashed var(--color-primary)" : "none",
                 outlineOffset: 2,
                 minHeight: status === "loading" ? 400 : undefined,
               }}
@@ -194,7 +194,7 @@ export default function ContractPdfModal({
           <button
             onClick={handleGeneratePdf}
             disabled={status !== "ready" || generating !== "idle"}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-orange-500 text-white rounded-lg text-xs font-medium hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-medium hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {generating === "working" ? (
               <>

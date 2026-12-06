@@ -22,7 +22,7 @@ export default function PublicHeader({ navLinks = [] }: { navLinks?: NavLink[] }
     <header className="fixed inset-x-0 top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur">
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="no-underline">
-          <span className="text-2xl font-black tracking-tight text-orange-600">
+          <span className="text-2xl font-black tracking-tight text-primary-dark">
             {SITE_NAME}
           </span>
         </Link>

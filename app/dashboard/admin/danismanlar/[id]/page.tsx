@@ -32,7 +32,7 @@ export default function AdminAdvisorDetail() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="w-8 h-8 border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -52,8 +52,8 @@ export default function AdminAdvisorDetail() {
     <div className="space-y-6">
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
-            <span className="text-xl font-bold text-orange-600">{advisor.avatar}</span>
+          <div className="w-16 h-16 rounded-full bg-primary-light flex items-center justify-center shrink-0">
+            <span className="text-xl font-bold text-primary-dark">{advisor.avatar}</span>
           </div>
           <div>
             <div className="flex items-center gap-3">
@@ -78,11 +78,11 @@ export default function AdminAdvisorDetail() {
           <div className="divide-y divide-gray-50">
             {students.map((s) => (
               <div key={s.id} className="flex items-center gap-4 p-4 hover:bg-gray-50">
-                <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center shrink-0">
-                  <span className="text-sm font-bold text-orange-600">{s.preInterview.firstName?.[0] ?? ""}{s.preInterview.lastName?.[0] ?? ""}</span>
+                <div className="w-10 h-10 rounded-full bg-primary-light flex items-center justify-center shrink-0">
+                  <span className="text-sm font-bold text-primary-dark">{s.preInterview.firstName?.[0] ?? ""}{s.preInterview.lastName?.[0] ?? ""}</span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <Link href={`/dashboard/admin/ogrenciler`} className="font-semibold text-gray-900 text-sm hover:text-orange-600">
+                  <Link href={`/dashboard/admin/ogrenciler`} className="font-semibold text-gray-900 text-sm hover:text-primary-dark">
                     {s.preInterview.firstName} {s.preInterview.lastName}
                   </Link>
                   <p className="text-xs text-gray-500">{s.preInterview.email} — {s.preInterview.targetCountry}</p>
