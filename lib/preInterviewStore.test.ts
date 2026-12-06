@@ -91,9 +91,9 @@ describe("submitPreInterviewToAdmin", () => {
   it("creates the onboarding profile for a new student and patches the user fields", async () => {
     getMeMock.mockResolvedValue(user);
 
-    await submitPreInterviewToAdmin(data);
+    await submitPreInterviewToAdmin(data, "en");
 
-    expect(submitMock).toHaveBeenCalledWith(data);
+    expect(submitMock).toHaveBeenCalledWith(data, "en");
     expect(updateOnboardingMock).not.toHaveBeenCalled();
     expect(updateMeMock).toHaveBeenCalledWith({
       user: { firstName: "Ada", lastName: "Y", phone: "1", birthDate: "2000-05-06T00:00:00.000Z" },
@@ -103,7 +103,7 @@ describe("submitPreInterviewToAdmin", () => {
   it("updates the existing profile instead of creating one", async () => {
     getMeMock.mockResolvedValue({ ...user, studentProfile: { id: "p1" } });
 
-    await submitPreInterviewToAdmin({ ...defaultPreInterview });
+    await submitPreInterviewToAdmin({ ...defaultPreInterview }, "tr");
 
     expect(updateOnboardingMock).toHaveBeenCalled();
     expect(submitMock).not.toHaveBeenCalled();
@@ -114,7 +114,7 @@ describe("submitPreInterviewToAdmin", () => {
     getMeMock.mockRejectedValue(new Error("offline"));
     submitMock.mockRejectedValue(new ApiError(409, "exists"));
 
-    await expect(submitPreInterviewToAdmin(data)).resolves.toBeUndefined();
+    await expect(submitPreInterviewToAdmin(data, "tr")).resolves.toBeUndefined();
     expect(updateMeMock).toHaveBeenCalled();
   });
 
@@ -122,7 +122,7 @@ describe("submitPreInterviewToAdmin", () => {
     getMeMock.mockResolvedValue(user);
     submitMock.mockRejectedValue(new ApiError(422, "invalid"));
 
-    await expect(submitPreInterviewToAdmin(data)).rejects.toMatchObject({ status: 422 });
+    await expect(submitPreInterviewToAdmin(data, "tr")).rejects.toMatchObject({ status: 422 });
     expect(updateMeMock).not.toHaveBeenCalled();
   });
 });

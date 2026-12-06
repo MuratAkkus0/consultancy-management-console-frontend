@@ -1,4 +1,5 @@
 import type { PreInterviewData } from "@/types/preInterview";
+import type { Locale } from "@/i18n/config";
 import { defaultPreInterview } from "@/types/preInterview";
 import { submitOnboarding, updateOnboarding } from "@/lib/api/onboarding";
 import { getMe, updateMe } from "@/lib/api/me";
@@ -72,7 +73,8 @@ export async function getPreInterviewFromBackend(): Promise<PreInterviewData | n
 }
 
 export async function submitPreInterviewToAdmin(
-  data: PreInterviewData
+  data: PreInterviewData,
+  locale: Locale,
 ): Promise<void> {
   let hasProfile = false;
   try {
@@ -86,7 +88,7 @@ export async function submitPreInterviewToAdmin(
     await updateOnboarding(data);
   } else {
     try {
-      await submitOnboarding(data);
+      await submitOnboarding(data, locale);
     } catch (e: unknown) {
       if (!(e && typeof e === "object" && "status" in e && (e as { status: number }).status === 409)) {
         throw e;

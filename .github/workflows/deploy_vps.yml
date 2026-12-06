@@ -40,6 +40,16 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
 
+      # The intake acknowledgement names the consultancy and links its own
+      # privacy notice (AKK-541). Both are set per GitHub environment; no
+      # fallback. Runs from the checked-out script, still before the build and
+      # before SSH.
+      - name: Check organisation name and privacy notice URL
+        env:
+          NEXT_PUBLIC_ORG_NAME: ${{ vars.NEXT_PUBLIC_ORG_NAME }}
+          NEXT_PUBLIC_ORG_PRIVACY_URL: ${{ vars.NEXT_PUBLIC_ORG_PRIVACY_URL }}
+        run: bash deploy/check-privacy-url.sh
+
       # github.sha is NOT the deployed code on workflow_dispatch: it is the head
       # of the branch the workflow runs from, whatever 'ref' says. Naming the
       # release after it would extract other code into a release directory
@@ -78,6 +88,7 @@ jobs:
           NEXT_PUBLIC_ORG_ACCOUNT_HOLDER: ${{ vars.NEXT_PUBLIC_ORG_ACCOUNT_HOLDER }}
           NEXT_PUBLIC_ORG_IBAN: ${{ vars.NEXT_PUBLIC_ORG_IBAN }}
           NEXT_PUBLIC_ORG_BIC: ${{ vars.NEXT_PUBLIC_ORG_BIC }}
+          NEXT_PUBLIC_ORG_PRIVACY_URL: ${{ vars.NEXT_PUBLIC_ORG_PRIVACY_URL }}
         run: |
           set -euo pipefail
           # One file feeds both the build and the server. NEXT_PUBLIC_* values are
@@ -88,7 +99,7 @@ jobs:
           for key in \
             NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_PUBLIC_SITE_URL \
             NEXT_PUBLIC_BACKEND_URL NEXT_PUBLIC_SOCKET_URL \
-            BACKEND_URL
+            BACKEND_URL NEXT_PUBLIC_ORG_NAME NEXT_PUBLIC_ORG_PRIVACY_URL
           do
             value="${!key}"
             test -n "$value" || { echo "$key is not set in repository secrets/variables" >&2; exit 1; }
@@ -99,7 +110,7 @@ jobs:
           # page falls back to its default, so a missing one never fails a deploy.
           for key in \
             NEXT_PUBLIC_SITE_NAME \
-            NEXT_PUBLIC_ORG_NAME NEXT_PUBLIC_ORG_ADDRESS NEXT_PUBLIC_ORG_REPRESENTATIVE \
+            NEXT_PUBLIC_ORG_ADDRESS NEXT_PUBLIC_ORG_REPRESENTATIVE \
             NEXT_PUBLIC_ORG_JURISDICTION NEXT_PUBLIC_ORG_EMAIL NEXT_PUBLIC_ORG_PHONE \
             NEXT_PUBLIC_ORG_TAX_NUMBER NEXT_PUBLIC_ORG_BANK_NAME NEXT_PUBLIC_ORG_ACCOUNT_HOLDER \
             NEXT_PUBLIC_ORG_IBAN NEXT_PUBLIC_ORG_BIC

@@ -61,6 +61,15 @@ export const ORGANIZATION = {
 } as const;
 
 /**
+ * Privacy notice of the organisation running this installation (the
+ * controller), linked from the intake acknowledgement (AKK-541). Deliberately
+ * no fallback to this installation's own `/datenschutz` page: that page names
+ * the platform operator, not the consultancy. The deploy workflow refuses to
+ * build without an `https://` value.
+ */
+export const ORG_PRIVACY_URL = value(process.env.NEXT_PUBLIC_ORG_PRIVACY_URL);
+
+/**
  * The one address every "request a demo" link on the marketing page writes
  * to (CTA buttons, header, footer). It is deploy configuration, never a
  * hard-coded address: set `NEXT_PUBLIC_ORG_EMAIL` to a mailbox that really

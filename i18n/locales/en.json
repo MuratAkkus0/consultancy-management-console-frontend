@@ -358,8 +358,8 @@
       "status": "Account Status",
       "memberSince": "Member Since",
       "timezone": "Timezone",
-      "dataProcessing": "Data Processing Consent",
-      "dataProcessingApproved": "Approved"
+      "dataProcessing": "Privacy notice",
+      "dataProcessingApproved": "Read"
     },
     "status": {
       "active": "Active",
@@ -475,7 +475,7 @@
     },
     "errors": {
       "requiredFields": "Please fill in all required fields.",
-      "consentRequired": "Data processing consent is required.",
+      "privacyNoticeAckRequired": "Please confirm that you have read the privacy notice.",
       "submitFailed": "Submission failed. Please try again."
     },
     "steps": {
@@ -522,7 +522,8 @@
       "currentVisaProcess": "Current Visa Process",
       "expectations": "Expectations",
       "notes": "Notes",
-      "consentText": "I consent to the processing of my personal data."
+      "privacyNoticeAck": "I have read the <link>privacy notice</link> of {org}.",
+      "privacyNoticeAckLabel": "Privacy notice read"
     },
     "educationOptions": {
       "lise_ogrencisi": "High School Student",
@@ -1347,7 +1348,7 @@
         },
         {
           "title": "Intake form",
-          "text": "Education, target countries, languages, budget and visa history, with mandatory consent to data processing."
+          "text": "Education, target countries, languages, budget and visa history, with an acknowledgement of your agency's privacy notice."
         },
         {
           "title": "Assign",
@@ -1393,7 +1394,7 @@
         },
         {
           "title": "Protected sign-in",
-          "text": "Email verification and protection against password guessing. Consent is stored with a timestamp."
+          "text": "Email verification and protection against password guessing. The privacy-notice acknowledgement is stored with a timestamp."
         }
       ]
     },
