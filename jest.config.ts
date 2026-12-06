@@ -184,10 +184,8 @@ const config: Config = {
   //   "**/?(*.)+(spec|test).?([mc])[jt]s?(x)"
   // ],
 
-  // An array of regexp pattern strings that are matched against all test paths, matched tests are skipped
-  // testPathIgnorePatterns: [
-  //   "/node_modules/"
-  // ],
+  // Playwright owns e2e/ (browser tests). Jest keeps the unit/integration suites.
+  testPathIgnorePatterns: ["/node_modules/", "<rootDir>/e2e/"],
 
   // The regexp pattern or array of patterns that Jest uses to detect test files
   // testRegex: [],

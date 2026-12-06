@@ -36,6 +36,22 @@ jobs:
       # coverageThreshold in jest.config.ts.
       - run: npm run test:coverage
 
+  # Browser regression: Playwright drives the real Next.js app with synthetic
+  # data. The dashboard specs intercept /api in the browser, so no backend is
+  # needed. Kept separate from `build` so a browser failure names itself.
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24.x
+          cache: "npm"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
   # The deploy script runs on the production host; keep it lint-clean.
   # shellcheck is preinstalled on ubuntu-latest.
   shellcheck:
