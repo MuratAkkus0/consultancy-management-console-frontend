@@ -4,9 +4,11 @@ import { Check } from "lucide-react";
 import { signOut } from "@/lib/auth-client";
 import { resetSocket } from "@/hooks/useSocket";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "@/i18n/client";
 
 export default function OnboardingSuccessPage() {
   const router = useRouter();
+  const t = useTranslations("onboardingSuccess");
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4">
@@ -15,11 +17,10 @@ export default function OnboardingSuccessPage() {
           <Check className="w-10 h-10 text-green-600" />
         </div>
         <h1 className="text-2xl font-bold text-gray-900 mb-3">
-          Başvurunuz Alındı
+          {t("title")}
         </h1>
         <p className="text-gray-500 mb-8 leading-relaxed">
-          Ön görüşme formunuz başarıyla iletilmiştir. En kısa sürede
-          sizinle iletişime geçeceğiz.
+          {t("description")}
         </p>
         <button
           onClick={() => {
@@ -29,7 +30,7 @@ export default function OnboardingSuccessPage() {
           }}
           className="px-6 py-2.5 text-sm font-medium text-gray-600 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
         >
-          Ana Sayfaya Dön
+          {t("backHome")}
         </button>
       </div>
     </div>

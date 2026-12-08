@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "@/i18n/server";
 import type { LegalPageKey } from "@/lib/site-content/constants";
 import { loadPublicPage, seoFrom, seoMetadata } from "@/lib/site-content/server";
-import { str } from "@/lib/site-content/read";
+import { list, str } from "@/lib/site-content/read";
 import type { JsonValue, PageContent } from "@/lib/site-content/types";
 import LegalView from "./views/LegalView";
 
@@ -31,8 +31,14 @@ export async function legalPageMetadata(pageKey: LegalPageKey): Promise<Metadata
   );
 }
 
+/** A published page without any section would render an empty legal page. */
+export function hasSections(content: PageContent | null | undefined): boolean {
+  return list(content ?? undefined, "sections").length > 0;
+}
+
 export default async function LegalContentPage({ pageKey }: { pageKey: LegalPageKey }) {
   const { result } = await loadPublicPage(pageKey);
-  const content = result.ok ? result.data.content : await bundledContent(pageKey);
+  const content =
+    result.ok && hasSections(result.data.content) ? result.data.content : await bundledContent(pageKey);
   return <LegalView content={content} />;
 }
