@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useTranslations } from "@/i18n/client";
 import { getMyConsultant } from "@/lib/api/me";
-import { MessageSquare, Loader2 } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import Link from "next/link";
 
 interface ConsultantInfo {
@@ -34,9 +34,13 @@ export function AdvisorCard() {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-        <div className="flex items-center justify-center py-2">
-          <Loader2 className="w-5 h-5 text-primary animate-spin" />
+      <div className="rounded-panel border border-line bg-surface p-4 shadow-panel md:p-5" aria-busy="true">
+        <div className="flex items-center gap-4">
+          <div className="skeleton size-12 rounded-full" aria-hidden="true" />
+          <div className="space-y-2">
+            <div className="skeleton h-4 w-40" aria-hidden="true" />
+            <div className="skeleton h-3 w-28" aria-hidden="true" />
+          </div>
         </div>
       </div>
     );
@@ -44,42 +48,39 @@ export function AdvisorCard() {
 
   if (!consultant) {
     return (
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+      <div className="rounded-panel border border-line bg-surface p-4 shadow-panel md:p-5">
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center">
-            <span className="text-xl font-bold text-gray-400">?</span>
+          <div className="flex size-12 items-center justify-center rounded-full bg-neutral-bg" aria-hidden="true">
+            <span className="text-lg font-semibold text-muted">?</span>
           </div>
           <div>
-            <h3 className="font-semibold text-gray-900">{t("notAssignedTitle")}</h3>
-            <p className="text-sm text-gray-500 mt-1">{t("notAssignedDesc")}</p>
+            <h2 className="text-base font-semibold text-ink">{t("notAssignedTitle")}</h2>
+            <p className="mt-1 text-sm text-muted">{t("notAssignedDesc")}</p>
           </div>
         </div>
       </div>
     );
   }
 
-  const initials = `${consultant.firstName?.[0] ?? ""}${consultant.lastName?.[0] ?? ""}` || "?";
+  const initials = `${consultant.firstName?.[0] ?? ""}${consultant.lastName?.[0] ?? ""}`.toUpperCase() || "?";
 
   return (
-    <div className="relative bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-      <div className="flex items-center gap-4">
-        <div className="w-16 h-16 rounded-full bg-primary-light flex items-center justify-center shrink-0">
-          <span className="text-xl font-bold text-primary-dark">{initials}</span>
-        </div>
-        <div className="min-w-0">
-          <h3 className="text-lg font-bold text-gray-900">
-            {consultant.firstName} {consultant.lastName}
-          </h3>
-          <p className="text-sm font-medium text-primary-dark">Danışman</p>
-          <p className="text-xs text-gray-400 mt-0.5">{consultant.email}</p>
-        </div>
+    <div className="flex flex-wrap items-center gap-4 rounded-panel border border-line bg-surface p-4 shadow-panel md:p-5">
+      <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-soft" aria-hidden="true">
+        <span className="text-base font-semibold text-primary-dark">{initials}</span>
+      </div>
+      <div className="min-w-0 flex-1">
+        <h2 className="truncate text-base font-semibold text-ink">
+          {t("label")}: {consultant.firstName} {consultant.lastName}
+        </h2>
+        <p className="truncate text-[13px] text-muted">{consultant.email}</p>
       </div>
       <Link
         href="/dashboard/messages"
-        className="absolute top-4 right-4 p-2 text-gray-400 hover:text-primary hover:bg-primary-soft rounded-lg transition-colors"
-        title="Mesaj Gönder"
+        className="inline-flex min-h-11 items-center gap-2 rounded-control border border-line-strong bg-white px-4 text-sm font-medium text-ink hover:bg-canvas-app max-md:w-full max-md:justify-center"
       >
-        <MessageSquare className="w-5 h-5" />
+        <MessageSquare className="size-4" aria-hidden="true" />
+        {t("sendMessage")}
       </Link>
     </div>
   );

@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AKK-680 · Sidebar dashboard mockup · Consultancy Console</title>
+<!--
+  AKK-680 / AKK-681 design mockup. Self-contained, synthetic data only.
+  Query params: ?role=admin|consultant|student  &state=ready|loading|empty|error
+                &collapsed=1 (desktop icon rail)  &drawer=1 (open drawer <1024)  &controls=0 (hide mockup controls)
+  Token names mirror the proposed @theme additions in the design-spec (section 3).
+-->
+<style>
+:root {
+  /* existing @theme tokens (app/globals.css) */
+  --color-primary: #0f766e;
+  --color-primary-dark: #115e59;
+  --color-primary-light: #ccfbf1;
+  --color-primary-soft: #f0fdfa;
+  --color-ink: #1f2937;
+  --color-muted: #4b5563;
+  --color-line: #e5e7eb;
+  --color-surface: #ffffff;
+  /* proposed additions (design-spec §3) */
+  --color-canvas-app: #f5f7f6;
+  --color-line-strong: #d1d5db;
+  --color-muted-2: #6b7280;
+  --color-sidebar: #0f2a26;
+  --color-sidebar-raised: #1b3d37;
+  --color-sidebar-text: #d6e4e1;
+  --color-sidebar-muted: #8fb3ab;
+  --color-sidebar-accent: #5eead4;
+  --color-sidebar-line: rgb(255 255 255 / 0.08);
+  --color-sidebar-hover: rgb(255 255 255 / 0.06);
+  --color-sidebar-focus: #99f6e4;
+  --tone-success-bg: #ecfdf5; --tone-success-fg: #047857;
+  --tone-warning-bg: #fffbeb; --tone-warning-fg: #b45309;
+  --tone-danger-bg:  #fef2f2; --tone-danger-fg:  #b91c1c;
+  --tone-info-bg:    #eff6ff; --tone-info-fg:    #1d4ed8;
+  --tone-neutral-bg: #f3f4f6; --tone-neutral-fg: #374151;
+  --chart-paid: #0d9488;
+  --chart-pending: #d97706;
+  --radius-panel: 12px;
+  --radius-control: 8px;
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-floating: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --sidebar-w: 256px;
+  --sidebar-rail-w: 72px;
+  --header-h: 64px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--color-canvas-app); color: var(--color-ink); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.tabular { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- Shell ---------- */
+.shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; background: linear-gradient(to right, var(--color-sidebar) var(--sidebar-w), transparent 0); }
+.shell[data-collapsed="true"] { --sidebar-w: var(--sidebar-rail-w); }
+.skip-link { position: absolute; left: 8px; top: 8px; transform: translateY(-200%); z-index: 100; background: var(--color-surface); color: var(--color-primary-dark); padding: 10px 14px; border-radius: var(--radius-control); box-shadow: var(--shadow-floating); font-weight: 500; }
+.skip-link:focus { transform: none; }
+
+/* ---------- Sidebar ---------- */
+.sidebar { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; background: var(--color-sidebar); color: var(--color-sidebar-text); width: var(--sidebar-w); transition: width 200ms var(--ease); z-index: 40; }
+.sidebar :focus-visible { outline-color: var(--color-sidebar-focus); }
+.sb-brand { height: var(--header-h); display: flex; align-items: center; gap: 12px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--color-sidebar-line); flex: none; }
+.sb-logo { width: 32px; height: 32px; border-radius: 8px; background: var(--color-primary); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none; }
+.sb-name { font-size: 15px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+.icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: var(--radius-control); flex: none; position: relative; }
+.sidebar .icon-btn { color: var(--color-sidebar-muted); }
+.sidebar .icon-btn:hover { background: var(--color-sidebar-hover); color: #fff; }
+.sb-close { display: none; }
+.sb-nav { flex: 1; overflow-y: auto; padding: 12px 12px 16px; scrollbar-width: thin; scrollbar-color: var(--color-sidebar-raised) transparent; }
+.sb-group + .sb-group { margin-top: 16px; }
+.sb-label { display: block; padding: 0 12px 6px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-sidebar-muted); white-space: nowrap; overflow: hidden; }
+.sb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.sb-link { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: var(--radius-control); font-size: 14px; font-weight: 500; color: var(--color-sidebar-text); transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.sb-link:hover { background: var(--color-sidebar-hover); color: #fff; }
+.sb-link[aria-current="page"] { background: var(--color-sidebar-raised); color: #fff; }
+.sb-link[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--color-sidebar-accent); }
+.sb-link[aria-current="page"] svg.i { color: var(--color-sidebar-accent); }
+.sb-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-badge { min-width: 22px; height: 20px; padding: 0 6px; border-radius: 9999px; background: var(--color-sidebar-raised); color: var(--color-primary-light); font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; }
+.sb-link[aria-current="page"] .sb-badge { background: var(--color-sidebar); }
+.sb-waiting { margin: 8px 12px; padding: 12px; border-radius: var(--radius-control); background: var(--color-sidebar-raised); color: var(--color-sidebar-text); font-size: 13px; }
+.sb-collapse-row { padding: 0 12px 8px; flex: none; }
+.sb-collapse { width: 100%; color: var(--color-sidebar-muted); text-align: left; }
+.sb-footer { border-top: 1px solid var(--color-sidebar-line); padding: 12px; display: flex; align-items: center; gap: 12px; flex: none; }
+.avatar { width: 36px; height: 36px; border-radius: 9999px; display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
+.sidebar .avatar { background: var(--color-sidebar-raised); color: var(--color-primary-light); }
+.sb-user { flex: 1; min-width: 0; line-height: 1.3; }
+.sb-user strong { display: block; font-size: 14px; font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-user span { font-size: 12px; color: var(--color-sidebar-muted); }
+
+/* Icon rail (desktop collapsed, and tablet 768–1023) */
+.shell[data-collapsed="true"] .sb-name,
+.shell[data-collapsed="true"] .sb-text,
+.shell[data-collapsed="true"] .sb-user,
+.shell[data-collapsed="true"] .sb-badge { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.shell[data-collapsed="true"] .sb-brand { padding: 0; justify-content: center; }
+.shell[data-collapsed="true"] .sb-nav { padding-inline: 12px; }
+.shell[data-collapsed="true"] .sb-label { height: 1px; padding: 0; margin: 0 8px 8px; background: var(--color-sidebar-line); color: transparent; }
+.shell[data-collapsed="true"] .sb-link { justify-content: center; padding: 0; }
+.shell[data-collapsed="true"] .sb-link[data-has-badge]::after { content: ""; position: absolute; top: 9px; right: 11px; width: 8px; height: 8px; border-radius: 9999px; background: var(--color-sidebar-accent); box-shadow: 0 0 0 2px var(--color-sidebar); }
+.shell[data-collapsed="true"] .sb-footer { flex-direction: column; padding-inline: 0; }
+.tooltip { position: fixed; z-index: 90; pointer-events: none; background: var(--color-ink); color: #fff; font-size: 13px; font-weight: 500; padding: 6px 10px; border-radius: 6px; white-space: nowrap; box-shadow: var(--shadow-floating); }
+
+/* ---------- Header (content area) ---------- */
+.content-col { min-width: 0; display: flex; flex-direction: column; }
+.app-header { position: sticky; top: 0; z-index: 30; height: var(--header-h); display: flex; align-items: center; gap: 8px; padding: 0 24px; background: rgb(255 255 255 / 0.92); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--color-line); }
+.menu-trigger { display: none; color: var(--color-ink); }
+.menu-trigger:hover, .app-header .icon-btn:hover { background: var(--tone-neutral-bg); }
+.crumbs { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--color-muted); min-width: 0; flex: 1; }
+.crumbs ol { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; min-width: 0; }
+.crumbs li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.crumbs li + li::before { content: "/"; color: var(--color-line-strong); }
+.crumbs [aria-current="page"] { color: var(--color-ink); font-weight: 500; }
+.mobile-brand { display: none; font-weight: 600; font-size: 15px; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search { position: relative; width: min(320px, 32vw); }
+.search svg.i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--color-muted-2); width: 16px; height: 16px; }
+.search input { width: 100%; height: 40px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); background: var(--color-surface); padding: 0 52px 0 36px; font: inherit; color: var(--color-ink); }
+.search input::placeholder { color: var(--color-muted-2); }
+.search input:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 0; border-color: transparent; }
+.search kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: 500 11px/1 ui-monospace, monospace; color: var(--color-muted-2); border: 1px solid var(--color-line); border-radius: 4px; padding: 4px 6px; background: var(--color-canvas-app); }
+.search-btn { display: none; }
+.app-header .icon-btn { color: var(--color-muted); }
+.dot { position: absolute; top: 10px; right: 10px; width: 8px; height: 8px; border-radius: 9999px; background: var(--color-primary); box-shadow: 0 0 0 2px #fff; }
+.user-menu { position: relative; }
+.user-trigger { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 8px 4px 4px; border-radius: var(--radius-control); }
+.user-trigger:hover { background: var(--tone-neutral-bg); }
+.user-trigger .avatar { background: var(--color-primary-soft); color: var(--color-primary-dark); width: 36px; height: 36px; }
+.user-trigger .who { text-align: left; line-height: 1.25; }
+.user-trigger .who strong { display: block; font-size: 14px; font-weight: 500; }
+.user-trigger .who span { font-size: 12px; color: var(--color-muted); }
+.menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 200px; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-control); box-shadow: var(--shadow-floating); padding: 6px; display: none; }
+.menu[data-open="true"] { display: block; }
+.menu a, .menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 10px; border-radius: 6px; font-size: 14px; color: var(--color-ink); }
+.menu a:hover, .menu button:hover { background: var(--tone-neutral-bg); }
+.menu hr { border: 0; border-top: 1px solid var(--color-line); margin: 6px 0; }
+
+/* ---------- Content ---------- */
+main { flex: 1; }
+.page { max-width: 1440px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.page-head h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.page-head p { margin: 4px 0 0; color: var(--color-muted); }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--radius-control); font-weight: 500; font-size: 14px; white-space: nowrap; }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover { background: var(--color-primary-dark); }
+.btn-secondary { background: var(--color-surface); color: var(--color-ink); border: 1px solid var(--color-line-strong); }
+.btn-secondary:hover { background: var(--tone-neutral-bg); }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kpi { display: flex; flex-direction: column; gap: 8px; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-panel); padding: 20px; box-shadow: var(--shadow-card); transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease); min-height: 132px; }
+a.kpi:hover { border-color: var(--color-line-strong); box-shadow: 0 2px 6px rgb(0 0 0 / 0.06); }
+.kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kpi-label { font-size: 13px; font-weight: 500; color: var(--color-muted); }
+.kpi-icon { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: var(--color-primary-soft); color: var(--color-primary); }
+.kpi-icon svg.i { width: 16px; height: 16px; }
+.kpi-value { font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; }
+.kpi-meta { font-size: 13px; color: var(--color-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.pill { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 9999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.pill svg.i { width: 12px; height: 12px; }
+.t-success { background: var(--tone-success-bg); color: var(--tone-success-fg); }
+.t-warning { background: var(--tone-warning-bg); color: var(--tone-warning-fg); }
+.t-danger  { background: var(--tone-danger-bg);  color: var(--tone-danger-fg); }
+.t-info    { background: var(--tone-info-bg);    color: var(--tone-info-fg); }
+.t-neutral { background: var(--tone-neutral-bg); color: var(--tone-neutral-fg); }
+
+.grid-2-1 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; }
+.grid-1-1 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 24px; }
+.panel { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-panel); box-shadow: var(--shadow-card); min-width: 0; display: flex; flex-direction: column; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--color-line); min-height: 60px; }
+.panel-head h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.panel-head p { margin: 0; font-size: 13px; color: var(--color-muted); }
+.link-more { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--color-primary-dark); white-space: nowrap; }
+.link-more:hover { background: var(--color-primary-soft); }
+.link-more svg.i { width: 14px; height: 14px; }
+.panel-body { padding: 8px 0; flex: 1; overflow-x: auto; }
+
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { display: flex; align-items: center; gap: 16px; padding: 12px 20px; min-height: 64px; }
+.row + .row { border-top: 1px solid #f1f2f4; }
+a.row:hover, .row a:hover .row-title { color: var(--color-primary-dark); }
+.when { width: 64px; flex: none; line-height: 1.25; }
+.when strong { display: block; font-size: 14px; font-weight: 600; }
+.when span { font-size: 12px; color: var(--color-muted); }
+.row-main { flex: 1; min-width: 0; }
+.row-title { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.row-sub { font-size: 13px; color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.row-ico { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+.row-ico svg.i { width: 16px; height: 16px; }
+.count { font-size: 14px; font-weight: 600; min-width: 24px; text-align: right; }
+
+table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.data th { text-align: left; font-size: 12px; font-weight: 500; color: var(--color-muted); padding: 10px 20px; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+table.data td { padding: 12px 20px; border-bottom: 1px solid #f1f2f4; vertical-align: middle; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data tbody tr:hover { background: #fafbfa; }
+.cell-person { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cell-person .avatar { width: 32px; height: 32px; font-size: 12px; background: var(--tone-neutral-bg); color: var(--tone-neutral-fg); }
+.cell-person strong { font-weight: 500; display: block; white-space: nowrap; }
+.cell-person span, td.muted { color: var(--color-muted); font-size: 13px; }
+
+/* chart */
+.chart-wrap { padding: 16px 20px 20px; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--color-muted); margin-bottom: 8px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart .grid-line { stroke: #eef0f2; stroke-width: 1; }
+.chart .axis-label { fill: var(--color-muted); font-size: 12px; }
+.chart .bar { cursor: default; }
+.chart .hit:hover + g .bar, .chart .bar-g:hover .bar { opacity: 0.85; }
+.chart-tip { position: fixed; pointer-events: none; z-index: 80; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-control); box-shadow: var(--shadow-floating); padding: 8px 12px; font-size: 13px; display: none; min-width: 160px; }
+.chart-tip b { display: block; margin-bottom: 4px; font-weight: 600; }
+.chart-tip div { display: flex; justify-content: space-between; gap: 16px; color: var(--color-muted); }
+.chart-tip div span:last-child { color: var(--color-ink); font-weight: 500; }
+details.table-view { padding: 0 20px 16px; font-size: 13px; color: var(--color-muted); }
+details.table-view summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--color-primary-dark); font-weight: 500; width: max-content; }
+
+/* states */
+.skel { background: linear-gradient(90deg, #eceeed 0%, #f5f6f6 50%, #eceeed 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 6px; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.empty { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 32px 24px; color: var(--color-muted); }
+.empty .row-ico { width: 40px; height: 40px; background: var(--tone-neutral-bg); color: var(--color-muted-2); }
+.empty strong { color: var(--color-ink); font-weight: 500; font-size: 14px; }
+.empty p { margin: 0; font-size: 13px; max-width: 32ch; }
+.alert { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: var(--radius-control); background: var(--tone-danger-bg); color: var(--tone-danger-fg); border: 1px solid #fecaca; }
+.alert .grow { flex: 1; }
+.alert strong { font-weight: 600; display: block; }
+.alert p { margin: 2px 0 0; color: #7f1d1d; font-size: 13px; }
+.alert .btn { min-height: 36px; }
+.tip { display: flex; gap: 12px; align-items: flex-start; padding: 16px 20px; border-radius: var(--radius-panel); background: var(--color-primary-soft); border: 1px solid var(--color-primary-light); color: var(--color-primary-dark); }
+.tip strong { font-weight: 600; display: block; }
+.tip p { margin: 2px 0 0; font-size: 13px; color: #134e4a; }
+
+.advisor-card { display: flex; align-items: center; gap: 16px; padding: 20px; flex-wrap: wrap; }
+.advisor-card .row-main { flex: 1 1 200px; }
+.advisor-card .row-sub { white-space: normal; }
+.advisor-card .avatar { width: 48px; height: 48px; font-size: 15px; background: var(--color-primary-soft); color: var(--color-primary-dark); }
+
+/* scrim + drawer */
+.scrim { position: fixed; inset: 0; background: rgb(15 23 42 / 0.5); z-index: 45; opacity: 0; visibility: hidden; transition: opacity 200ms var(--ease), visibility 200ms; }
+
+/* mockup controls (not part of the product) */
+.mock-controls { position: fixed; right: 12px; bottom: 12px; z-index: 200; background: #111827; color: #f9fafb; border-radius: 10px; padding: 10px 12px; font-size: 12px; display: flex; gap: 10px; align-items: center; box-shadow: var(--shadow-floating); flex-wrap: wrap; max-width: calc(100vw - 24px); }
+.mock-controls select { font: inherit; padding: 4px; border-radius: 6px; }
+.mock-controls label { display: flex; gap: 6px; align-items: center; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1279px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2-1, .grid-1-1 { grid-template-columns: minmax(0, 1fr); }
+  table.data .col-updated { display: none; }
+}
+@media (max-width: 1023px) {
+  /* tablet: forced icon rail, hamburger opens full drawer */
+  .shell { --sidebar-w: var(--sidebar-rail-w); }
+  .shell:not([data-drawer-open="true"]) .sb-name, .shell:not([data-drawer-open="true"]) .sb-text,
+  .shell:not([data-drawer-open="true"]) .sb-user, .shell:not([data-drawer-open="true"]) .sb-badge { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .shell:not([data-drawer-open="true"]) .sb-brand { padding: 0; justify-content: center; }
+  .shell:not([data-drawer-open="true"]) .sb-label { height: 1px; padding: 0; margin: 0 8px 8px; background: var(--color-sidebar-line); color: transparent; }
+  .shell:not([data-drawer-open="true"]) .sb-link { justify-content: center; padding: 0; }
+  .shell:not([data-drawer-open="true"]) .sb-link[data-has-badge]::after { content: ""; position: absolute; top: 9px; right: 11px; width: 8px; height: 8px; border-radius: 9999px; background: var(--color-sidebar-accent); box-shadow: 0 0 0 2px var(--color-sidebar); }
+  .shell:not([data-drawer-open="true"]) .sb-footer { flex-direction: column; }
+  .sb-collapse { display: none; }
+  .menu-trigger { display: inline-grid; }
+  .shell[data-drawer-open="true"] .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 288px; max-width: 85vw; box-shadow: var(--shadow-floating); z-index: 50; }
+  .shell[data-drawer-open="true"] .sb-close { display: inline-grid; }
+  .shell[data-drawer-open="true"] .scrim { opacity: 1; visibility: visible; }
+  .shell[data-drawer-open="true"] .content-col { margin-left: var(--sidebar-rail-w); }
+  .page { padding: 24px; }
+  .user-trigger .who { display: none; }
+}
+@media (max-width: 767px) {
+  .shell { grid-template-columns: minmax(0, 1fr); background: none; }
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 288px; max-width: 85vw; transform: translateX(-100%); visibility: hidden; transition: transform 250ms var(--ease), visibility 250ms; }
+  .shell[data-drawer-open="true"] .sidebar { transform: none; visibility: visible; transition: transform 250ms var(--ease), visibility 0s; }
+  .shell[data-drawer-open="true"] .content-col { margin-left: 0; }
+  .app-header { padding: 0 8px 0 4px; gap: 4px; }
+  .crumbs { display: none; }
+  .mobile-brand { display: block; }
+  .search { display: none; }
+  .search-btn { display: inline-grid; }
+  .page { padding: 16px; gap: 16px; }
+  .page-head h1 { font-size: 20px; line-height: 28px; }
+  .page-head .btn, .advisor-card .btn { width: 100%; justify-content: center; }
+  .kpis { gap: 12px; }
+  .kpi { padding: 16px; min-height: 0; }
+  .kpi-value { font-size: 24px; line-height: 32px; }
+  .grid-1-1 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .grid-2-1 { gap: 16px; }
+  /* tables collapse into stacked rows */
+  table.data thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.data, table.data tbody, table.data tr, table.data td { display: block; width: 100%; }
+  table.data tr { padding: 12px 16px; border-bottom: 1px solid #f1f2f4; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  table.data tr:last-child { border-bottom: 0; }
+  table.data td { padding: 0; border: 0; }
+  table.data td.col-program { grid-column: 1 / -1; grid-row: 2; padding-left: 44px; }
+  table.data td.col-updated { display: none; }
+  .row { padding: 12px 16px; gap: 12px; }
+  .panel-head { padding-left: 16px; }
+}
+@media (max-width: 479px) {
+  .kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .kpi-icon { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .skel { animation: none; }
+}
+@media (forced-colors: active) {
+  .sb-link[aria-current="page"] { outline: 2px solid CanvasText; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">İçeriğe geç</a>
+<div class="shell" id="shell" data-collapsed="false" data-drawer-open="false">
+  <aside class="sidebar" id="dashboard-navigation" aria-label="Kenar çubuğu">
+    <div class="sb-brand">
+      <span class="sb-logo" aria-hidden="true">CC</span>
+      <a class="sb-name" href="#">Consultancy Console</a>
+      <button class="icon-btn sb-close" id="closeBtn" type="button" aria-label="Menüyü kapat"><svg class="i" viewBox="0 0 24 24" data-icon="x"></svg></button>
+    </div>
+    <nav class="sb-nav" aria-label="Ana menü" id="sbNav"></nav>
+    <div class="sb-collapse-row"><button class="sb-link sb-collapse" id="collapseBtn" type="button" aria-pressed="false" data-tip="Kenar çubuğunu genişlet"><svg class="i" viewBox="0 0 24 24" data-icon="panel-left-close"></svg><span class="sb-text">Daralt</span></button></div>
+    <div class="sb-footer">
+      <span class="avatar" id="sbAvatar" aria-hidden="true"></span>
+      <div class="sb-user"><strong id="sbName"></strong><span id="sbRole"></span></div>
+      <button class="icon-btn" type="button" data-dashboard-logout aria-label="Çıkış Yap" data-tip="Çıkış Yap"><svg class="i" viewBox="0 0 24 24" data-icon="log-out"></svg></button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <div class="content-col">
+    <header class="app-header">
+      <button class="icon-btn menu-trigger" id="menuTrigger" type="button" aria-controls="dashboard-navigation" aria-expanded="false" aria-label="Menüyü Aç"><svg class="i" viewBox="0 0 24 24" data-icon="menu"></svg></button>
+      <span class="mobile-brand">Consultancy Console</span>
+      <nav class="crumbs" aria-label="Breadcrumb"><ol id="crumbs"></ol></nav>
+      <div class="search" role="search">
+        <svg class="i" viewBox="0 0 24 24" data-icon="search"></svg>
+        <label class="sr-only" for="q">Ara</label>
+        <input id="q" type="search" placeholder="Öğrenci, başvuru veya randevu ara…" autocomplete="off">
+        <kbd aria-hidden="true">⌘K</kbd>
+      </div>
+      <button class="icon-btn search-btn" type="button" aria-label="Ara"><svg class="i" viewBox="0 0 24 24" data-icon="search"></svg></button>
+      <button class="icon-btn" type="button" id="bell" aria-label="Bildirimler, 3 okunmamış"><svg class="i" viewBox="0 0 24 24" data-icon="bell"></svg><span class="dot" aria-hidden="true"></span></button>
+      <div class="user-menu">
+        <button class="user-trigger" id="userTrigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="userMenu">
+          <span class="avatar" id="hdAvatar" aria-hidden="true"></span>
+          <span class="who"><strong id="hdName"></strong><span id="hdRole"></span></span>
+          <span class="sr-only">Kullanıcı menüsü</span>
+          <svg class="i" viewBox="0 0 24 24" data-icon="chevron-down" style="width:16px;height:16px;color:var(--color-muted)"></svg>
+        </button>
+        <div class="menu" id="userMenu" role="menu" aria-labelledby="userTrigger">
+          <a role="menuitem" href="#"><svg class="i" viewBox="0 0 24 24" data-icon="user"></svg>Profilim</a>
+          <hr>
+          <button role="menuitem" type="button" data-dashboard-logout><svg class="i" viewBox="0 0 24 24" data-icon="log-out"></svg>Çıkış Yap</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="page" id="page"></div>
+    </main>
+  </div>
+</div>
+<div class="chart-tip" id="chartTip" role="presentation"></div>
+
+<form class="mock-controls" id="mockControls" aria-label="Mockup kontrolleri (ürünün parçası değil)">
+  <strong>Mockup</strong>
+  <label>Rol <select name="role"><option value="admin">Admin</option><option value="consultant">Danışman</option><option value="student">Öğrenci</option><option value="student-waiting">Öğrenci (danışman bekliyor)</option></select></label>
+  <label>Durum <select name="state"><option value="ready">Dolu</option><option value="loading">Yükleniyor</option><option value="empty">Boş</option><option value="error">Hata</option></select></label>
+</form>
+
+<script>
+const ICONS = {"layout-dashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","calendar-check":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m9 16 2 2 4-4\"/>","user-cog":"<path d=\"M10 15H6a4 4 0 0 0-4 4v2\"/><path d=\"m14.305 16.53.923-.382\"/><path d=\"m15.228 13.852-.923-.383\"/><path d=\"m16.852 12.228-.383-.923\"/><path d=\"m16.852 17.772-.383.924\"/><path d=\"m19.148 12.228.383-.923\"/><path d=\"m19.53 18.696-.382-.924\"/><path d=\"m20.772 13.852.924-.383\"/><path d=\"m20.772 16.148.924.383\"/><circle cx=\"18\" cy=\"15\" r=\"3\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","credit-card":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/>","receipt":"<path d=\"M12 17V7\"/><path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","graduation-cap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","message-square":"<path d=\"M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z\"/>","upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","log-out":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","chevron-left":"<path d=\"m15 18-6-6 6-6\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","panel-left-close":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m16 15-3-3 3-3\"/>","panel-left-open":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m14 9 3 3-3 3\"/>","chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","user-plus":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\"/><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\"/>","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>","circle-alert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>"}
+;
+const svg = (n, extra = "") => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${ICONS[n] || ""}</svg>`;
+function hydrateIcons(root = document) { root.querySelectorAll("svg[data-icon]").forEach(s => { s.innerHTML = ICONS[s.dataset.icon] || ""; s.setAttribute("aria-hidden", "true"); }); }
+
+const params = new URLSearchParams(location.search);
+const ROLE = params.get("role") || "admin";
+const STATE = params.get("state") || "ready";
+
+/* ---------- Navigation model: existing routes + i18n keys, grouped (spec §5) ---------- */
+const NAV = {
+  admin: [
+    { group: "Genel", key: "overview", items: [{ k: "dashboard", label: "Gösterge Paneli", href: "/dashboard/admin", icon: "layout-dashboard" }] },
+    { group: "Müşteriler ve Dosyalar", key: "clients", items: [
+      { k: "adminStudents", label: "Öğrenciler", href: "/dashboard/admin/ogrenciler", icon: "users", badge: 4, badgeSr: "4 atanmamış" },
+      { k: "adminApplications", label: "Başvurular", href: "/dashboard/admin/basvurular", icon: "file-text", badge: 12, badgeSr: "12 bekleyen" },
+      { k: "adminAdvisors", label: "Danışmanlar", href: "/dashboard/admin/danismanlar", icon: "user-cog" },
+      { k: "kurslarim", label: "Kurslar", href: "/dashboard/admin/courses", icon: "graduation-cap" } ] },
+    { group: "Planlama", key: "scheduling", items: [{ k: "adminAppointments", label: "Randevular", href: "/dashboard/admin/randevular", icon: "calendar-check" }] },
+    { group: "Finans", key: "finance", items: [
+      { k: "adminPayments", label: "Ödemeler", href: "/dashboard/admin/payments", icon: "credit-card" },
+      { k: "kassenbuch", label: "Kassenbuch", href: "/dashboard/admin/kassenbuch", icon: "receipt" },
+      { k: "rechnung", label: "Rechnung", href: "/dashboard/admin/rechnung", icon: "file-text" } ] },
+    { group: "İçerik", key: "content", items: [{ k: "siteContent", label: "Site İçeriği", href: "/dashboard/site-content", icon: "globe" }] },
+    { group: "Hesap", key: "account", items: [{ k: "profilim", label: "Profilim", href: "/dashboard/profile", icon: "user-cog" }] },
+  ],
+  consultant: [
+    { group: "Genel", key: "overview", items: [{ k: "dashboard", label: "Gösterge Paneli", href: "/dashboard/danisman", icon: "layout-dashboard" }] },
+    { group: "Müşteriler ve Dosyalar", key: "clients", items: [
+      { k: "advisorStudents", label: "Öğrencilerim", href: "/dashboard/danisman-ogrenciler", icon: "users" },
+      { k: "advisorApplications", label: "Başvurular", href: "/dashboard/basvurular", icon: "file-text", badge: 5, badgeSr: "5 bekleyen" },
+      { k: "kurslarim", label: "Kurslarım", href: "/dashboard/advisor-courses", icon: "graduation-cap" } ] },
+    { group: "Planlama ve İletişim", key: "scheduling", items: [
+      { k: "advisorAppointments", label: "Randevularım", href: "/dashboard/danisman-randevular", icon: "calendar-check" },
+      { k: "advisorMessages", label: "Mesajlarım", href: "/dashboard/danisman-mesajlar", icon: "message-square", badge: 3, badgeSr: "3 okunmamış" } ] },
+    { group: "İçerik", key: "content", items: [{ k: "siteContent", label: "Site İçeriği", href: "/dashboard/site-content", icon: "globe" }] },
+    { group: "Hesap", key: "account", items: [{ k: "profilim", label: "Profilim", href: "/dashboard/profile", icon: "user-cog" }] },
+  ],
+  student: [
+    { group: "Genel", key: "overview", items: [{ k: "dashboard", label: "Gösterge Paneli", href: "/dashboard", icon: "layout-dashboard" }] },
+    { group: "Dosyam", key: "myCase", items: [
+      { k: "basvurularim", label: "Başvurularım", href: "/dashboard/applications", icon: "file-text" },
+      { k: "belgelerim", label: "Belgelerim", href: "/dashboard/documents", icon: "upload", badge: 2, badgeSr: "2 eksik" },
+      { k: "kurslarim", label: "Kurslarım", href: "/dashboard/courses", icon: "graduation-cap" } ] },
+    { group: "Planlama ve İletişim", key: "scheduling", items: [
+      { k: "randevularim", label: "Randevularım", href: "/dashboard/appointments", icon: "calendar-check" },
+      { k: "mesajlarim", label: "Mesajlarım", href: "/dashboard/messages", icon: "message-square", badge: 1, badgeSr: "1 okunmamış" } ] },
+    { group: "Finans", key: "finance", items: [{ k: "odemelerim", label: "Ödemelerim", href: "/dashboard/payments", icon: "credit-card", badge: 1, badgeSr: "1 bekleyen" }] },
+    { group: "Hesap", key: "account", items: [{ k: "profilim", label: "Profilim", href: "/dashboard/profile", icon: "user-cog" }] },
+  ],
+};
+const USERS = {
+  admin: { name: "Deniz Arslan", role: "Yönetici", ini: "DA" },
+  consultant: { name: "Selin Yıldız", role: "Danışman", ini: "SY" },
+  student: { name: "Mert Kaya", role: "Öğrenci", ini: "MK" },
+  "student-waiting": { name: "Mert Kaya", role: "Öğrenci", ini: "MK" },
+};
+const navRole = ROLE === "student-waiting" ? "student" : ROLE;
+
+function renderNav() {
+  const nav = document.getElementById("sbNav");
+  if (ROLE === "student-waiting") {
+    nav.innerHTML = `<div class="sb-waiting" role="status">Danışman atanması bekleniyor...</div>`;
+    return;
+  }
+  const active = NAV[navRole][0].items[0].href;
+  nav.innerHTML = NAV[navRole].map((g, gi) => `
+    <div class="sb-group">
+      <span class="sb-label" id="g-${g.key}">${g.group}</span>
+      <ul class="sb-list" aria-labelledby="g-${g.key}">
+        ${g.items.map(it => `<li><a class="sb-link" href="#${it.href}" data-tip="${it.label}" ${it.href === active ? 'aria-current="page"' : ""} ${it.badge ? "data-has-badge" : ""}>
+          ${svg(it.icon)}<span class="sb-text">${it.label}</span>${it.badge ? `<span class="sb-badge tabular" aria-hidden="true">${it.badge}</span><span class="sr-only">, ${it.badgeSr}</span>` : ""}
+        </a></li>`).join("")}
+      </ul>
+    </div>`).join("");
+}
+
+/* ---------- Synthetic data ---------- */
+const APPTS = [
+  { d: "Bugün", t: "10:30", title: "Ön görüşme", who: "Elif Demir", type: "Danışmanlık" },
+  { d: "Bugün", t: "14:00", title: "Vize evrak kontrolü", who: "Jonas Weber", type: "Vize" },
+  { d: "Yarın", t: "09:15", title: "Dil kursu planlaması", who: "Ayşe Polat", type: "Dil" },
+  { d: "10 Ara", t: "11:00", title: "Başvuru stratejisi", who: "Can Öztürk", type: "Başvuru" },
+  { d: "11 Ara", t: "16:30", title: "Takip görüşmesi", who: "Lea Schmidt", type: "Danışmanlık" },
+];
+const APPS = [
+  { who: "Elif Demir", ini: "ED", inst: "Hochschule Nord", prog: "B.Sc. Informatik", st: ["İnceleniyor", "t-info"], upd: "2 saat önce" },
+  { who: "Can Öztürk", ini: "CÖ", inst: "Universität Musterstadt", prog: "M.Sc. Maschinenbau", st: ["Mülakat", "t-warning"], upd: "Dün" },
+  { who: "Lea Schmidt", ini: "LS", inst: "Technische Hochschule Süd", prog: "B.A. Design", st: ["Kabul", "t-success"], upd: "3 gün önce" },
+  { who: "Ayşe Polat", ini: "AP", inst: "Hochschule am See", prog: "M.A. Wirtschaft", st: ["İnceleniyor", "t-info"], upd: "4 gün önce" },
+  { who: "Jonas Weber", ini: "JW", inst: "Universität Beispielstadt", prog: "B.Sc. Biologie", st: ["Red", "t-danger"], upd: "1 hafta önce" },
+];
+const EARN = [["Tem", 18400, 2100], ["Ağu", 16900, 3200], ["Eyl", 22300, 1800], ["Eki", 24100, 2600], ["Kas", 21700, 4100], ["Ara", 9800, 6200]];
+const fmt = n => new Intl.NumberFormat("tr-TR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+
+/* ---------- Building blocks ---------- */
+const kpi = (label, value, icon, meta, href) => `
+  <a class="kpi" href="#${href}">
+    <div class="kpi-top"><span class="kpi-label">${label}</span><span class="kpi-icon">${svg(icon)}</span></div>
+    <span class="kpi-value tabular">${value}</span>
+    <span class="kpi-meta">${meta}</span>
+  </a>`;
+const kpiSkel = () => `<div class="kpi" aria-hidden="true"><div class="skel" style="height:14px;width:55%"></div><div class="skel" style="height:30px;width:40%;margin-top:6px"></div><div class="skel" style="height:12px;width:70%"></div></div>`;
+const panel = (title, sub, more, body, id) => `
+  <section class="panel" aria-labelledby="${id}">
+    <div class="panel-head"><div><h2 id="${id}">${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div>${more ? `<a class="link-more" href="#${more}">Tümünü Gör ${svg("arrow-right")}</a>` : ""}</div>
+    <div class="panel-body">${body}</div>
+  </section>`;
+const rowsSkel = n => `<div aria-hidden="true">${Array.from({ length: n }, () => `<div class="row"><div class="skel" style="width:48px;height:32px"></div><div style="flex:1;display:grid;gap:6px"><div class="skel" style="height:12px;width:60%"></div><div class="skel" style="height:10px;width:40%"></div></div></div>`).join("")}</div>`;
+const empty = (icon, title, text, action) => `<div class="empty">${`<span class="row-ico">${svg(icon)}</span>`}<strong>${title}</strong><p>${text}</p>${action || ""}</div>`;
+
+function body(kind, ready) {
+  if (STATE === "loading") return rowsSkel(kind === "table" ? 5 : 4);
+  if (STATE === "empty") return ({
+    appts: empty("calendar-check", "Yaklaşan randevu yok", "Yeni bir randevu oluşturulduğunda burada görünecek."),
+    table: empty("inbox", "Henüz başvuru yok", "Öğrenciler başvuru yaptığında en yenileri burada listelenir."),
+    tasks: empty("circle-check", "Her şey yolunda", "Şu anda ilgilenmeniz gereken bir konu yok."),
+    chart: empty("credit-card", "Bu dönem için ödeme verisi yok", "İlk ödeme kaydedildiğinde grafik oluşur."),
+  })[kind];
+  return ready();
+}
+
+const apptRows = (list, showWho = true) => `<ul class="rows">${list.map(a => `
+  <li class="row"><div class="when tabular"><strong>${a.t}</strong><span>${a.d}</span></div>
+    <div class="row-main"><a class="row-title" href="#">${a.title}</a><span class="row-sub">${showWho ? a.who + " · " : ""}45 dk · Online</span></div>
+    <span class="pill t-neutral">${a.type}</span></li>`).join("")}</ul>`;
+
+const appTable = () => `
+  <table class="data">
+    <caption class="sr-only">Son başvurular</caption>
+    <thead><tr><th scope="col">Öğrenci</th><th scope="col">Kurum / Program</th><th scope="col">Durum</th><th scope="col" class="col-updated">Güncellendi</th></tr></thead>
+    <tbody>${APPS.map(a => `<tr>
+      <td><div class="cell-person"><span class="avatar" aria-hidden="true">${a.ini}</span><div><strong>${a.who}</strong></div></div></td>
+      <td class="col-program"><span style="display:block">${a.inst}</span><span class="row-sub">${a.prog}</span></td>
+      <td><span class="pill ${a.st[1]}">${a.st[0]}</span></td>
+      <td class="muted col-updated">${a.upd}</td></tr>`).join("")}</tbody>
+  </table>`;
+
+const taskRows = list => `<ul class="rows">${list.map(t => `
+  <li><a class="row" href="#${t.href}"><span class="row-ico ${t.tone}">${svg(t.icon)}</span>
+    <span class="row-main"><span class="row-title">${t.title}</span><span class="row-sub">${t.sub}</span></span>
+    <span class="count tabular">${t.n}</span>${svg("chevron-right", 'style="color:var(--color-muted-2);width:16px;height:16px"')}</a></li>`).join("")}</ul>`;
+
+function chart() { return `<div class="chart-slot"></div>`; }
+function chartSvg(W) {
+  const H = 240, pad = { l: 48, r: 8, t: 8, b: 28 };
+  const max = 30000, iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const bw = Math.min(40, iw / EARN.length * 0.5);
+  const y = v => pad.t + ih - (v / max) * ih;
+  let g = "";
+  [0, 10000, 20000, 30000].forEach(v => { g += `<line class="grid-line" x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}"/><text class="axis-label" x="${pad.l - 8}" y="${y(v) + 4}" text-anchor="end">${v / 1000}k €</text>`; });
+  EARN.forEach(([m, paid, pend], i) => {
+    const cx = pad.l + iw / EARN.length * (i + 0.5), x = cx - bw / 2;
+    const yp = y(paid), hp = pad.t + ih - yp, yq = y(paid + pend) , hq = yp - yq - 2;
+    g += `<g class="bar-g" data-i="${i}">
+      <rect class="hit" x="${cx - iw / EARN.length / 2}" y="${pad.t}" width="${iw / EARN.length}" height="${ih}" fill="transparent"/>
+      <path class="bar" fill="var(--chart-paid)" d="M${x},${pad.t + ih} V${yp} H${x + bw} V${pad.t + ih} Z"/>
+      <path class="bar" fill="var(--chart-pending)" d="M${x},${yp - 2} V${yq + 4} Q${x},${yq} ${x + 4},${yq} H${x + bw - 4} Q${x + bw},${yq} ${x + bw},${yq + 4} V${yp - 2} Z"/>
+      <text class="axis-label" x="${cx}" y="${H - 8}" text-anchor="middle">${m}</text></g>`;
+  });
+  return `<div class="chart-wrap"><div class="legend" aria-hidden="true"><span><i style="background:var(--chart-paid)"></i>Ödendi</span><span><i style="background:var(--chart-pending)"></i>Beklemede</span></div>
+    <div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Aylık kazanç, son 6 ay. Ödenen ve bekleyen tutarlar. Ayrıntılar tablo görünümünde.">${g}</svg></div></div>
+    <details class="table-view"><summary>Tablo olarak göster</summary>
+      <table class="data"><thead><tr><th scope="col">Ay</th><th scope="col">Ödendi</th><th scope="col">Beklemede</th></tr></thead><tbody>${EARN.map(([m, p, q]) => `<tr><td>${m}</td><td class="tabular">${fmt(p)}</td><td class="tabular">${fmt(q)}</td></tr>`).join("")}</tbody></table></details>`;
+}
+
+const errorBanner = () => STATE === "error" ? `<div class="alert" role="alert">${svg("circle-alert")}<div class="grow"><strong>Veriler yüklenemedi</strong><p>Bağlantı sorunu olabilir. Gösterilen bilgiler eksik olabilir.</p></div><button class="btn btn-secondary" type="button">${svg("refresh-cw")}Tekrar dene</button></div>` : "";
+const kpiRow = items => `<section aria-label="Özet göstergeler"><div class="kpis">${STATE === "loading" ? items.map(kpiSkel).join("") : items.map(a => kpi(...(STATE === "empty" ? [a[0], "0", a[2], a[5] || "Henüz veri yok", a[4]] : a))).join("")}</div></section>`;
+const head = (title, sub, action) => `<div class="page-head"><div><h1>${title}</h1><p>${sub}</p></div>${action || ""}</div>`;
+const today = "Salı, 8 Aralık 2026";
+
+/* ---------- Pages ---------- */
+const PAGES = {
+  admin: () => [
+    head("Gösterge Paneli", `Merhaba Deniz · ${today}`, `<a class="btn btn-primary" href="#/dashboard/admin/ogrenciler">${svg("user-plus")}Öğrenci ata</a>`),
+    errorBanner(),
+    kpiRow([
+      ["Toplam Öğrenci", "248", "users", `<span class="pill t-success">+12</span> bu ay · 9 danışman`, "/dashboard/admin/ogrenciler"],
+      ["Bekleyen Başvuru", "12", "file-text", "5'i 7 günden eski", "/dashboard/admin/basvurular"],
+      ["Yaklaşan Randevu", "18", "calendar-check", "Önümüzdeki 7 gün", "/dashboard/admin/randevular"],
+      ["Atanmamış Öğrenci", "4", "user-plus", `<span class="pill t-warning">${svg("triangle-alert")}İşlem gerekli</span>`, "/dashboard/admin/ogrenciler"],
+    ]),
+    `<div class="grid-2-1">
+      ${panel("Aylık Kazanç", "Son 6 ay · EUR", "/dashboard/admin/payments", body("chart", chart), "p-earn")}
+      ${panel("İlgilenilmesi gerekenler", "", "", body("tasks", () => taskRows([
+        { icon: "user-plus", tone: "t-warning", title: "Danışman atanmamış öğrenci", sub: "En eskisi 3 gün önce kaydoldu", n: 4, href: "/dashboard/admin/ogrenciler" },
+        { icon: "file-text", tone: "t-info", title: "İncelenmeyi bekleyen başvuru", sub: "5 başvuru 7 günden eski", n: 12, href: "/dashboard/admin/basvurular" },
+        { icon: "credit-card", tone: "t-danger", title: "Vadesi geçmiş ödeme", sub: "Toplam 2.350 €", n: 3, href: "/dashboard/admin/payments" },
+        { icon: "receipt", tone: "t-neutral", title: "Kesilecek fatura", sub: "Bu ay için taslak", n: 6, href: "/dashboard/admin/rechnung" },
+      ])), "p-attn")}
+    </div>
+    <div class="grid-1-1">
+      ${panel("Yaklaşan Randevular", "", "/dashboard/admin/randevular", body("appts", () => apptRows(APPTS)), "p-appt")}
+      ${panel("Son Başvurular", "", "/dashboard/admin/basvurular", body("table", appTable), "p-apps")}
+    </div>`,
+  ],
+  consultant: () => [
+    head("Hoş geldin, Selin", `Bugünün özeti ve öğrencilerinin son durumu · ${today}`),
+    errorBanner(),
+    kpiRow([
+      ["Öğrenci", "32", "users", "3 yeni bu ay", "/dashboard/danisman-ogrenciler"],
+      ["Yaklaşan Randevu", "7", "calendar-check", "2'si bugün", "/dashboard/danisman-randevular"],
+      ["Bekleyen Başvuru", "5", "file-text", "En eskisi 6 gün", "/dashboard/basvurular"],
+      ["Okunmamış Mesaj", "3", "message-square", "Son mesaj 12 dk önce", "/dashboard/danisman-mesajlar"],
+    ]),
+    `<div class="grid-2-1">
+      ${panel("Yaklaşan Randevular", "Bugün ve önümüzdeki günler", "/dashboard/danisman-randevular", body("appts", () => apptRows(APPTS)), "p-appt")}
+      ${panel("Görevler", "", "", body("tasks", () => taskRows([
+        { icon: "file-text", tone: "t-info", title: "Başvuruları incele", sub: "5 bekleyen başvuru", n: 5, href: "/dashboard/basvurular" },
+        { icon: "message-square", tone: "t-neutral", title: "Mesajları yanıtla", sub: "3 okunmamış konuşma", n: 3, href: "/dashboard/danisman-mesajlar" },
+        { icon: "upload", tone: "t-warning", title: "Eksik belgesi olan öğrenci", sub: "Hatırlatma gönderin", n: 4, href: "/dashboard/danisman-ogrenciler" },
+      ])), "p-tasks")}
+    </div>
+    ${panel("Son Başvurular", "Öğrencilerinizin en son başvuruları", "/dashboard/basvurular", body("table", appTable), "p-apps")}`,
+  ],
+  student: () => [
+    head("Hoş geldiniz, Mert", `Başvuru sürecinizin özeti · ${today}`, `<a class="btn btn-primary" href="#/dashboard/documents">${svg("upload")}Belge yükle</a>`),
+    errorBanner(),
+    `<section class="panel" aria-labelledby="p-adv"><div class="advisor-card"><span class="avatar" aria-hidden="true">SY</span><div class="row-main"><h2 id="p-adv" style="margin:0;font-size:16px;font-weight:600">Danışmanınız: Selin Yıldız</h2><span class="row-sub">Genellikle 1 iş günü içinde yanıt verir</span></div><a class="btn btn-secondary" href="#/dashboard/messages">${svg("message-square")}Mesaj gönder</a></div></section>`,
+    kpiRow([
+      ["Başvurularım", "3", "file-text", "1'i mülakat aşamasında", "/dashboard/applications"],
+      ["Eksik Belge", "2", "upload", `<span class="pill t-warning">${svg("triangle-alert")}Yükleme gerekli</span>`, "/dashboard/documents"],
+      ["Yaklaşan Randevu", "1", "calendar-check", "Yarın 09:15", "/dashboard/appointments"],
+      ["Bekleyen Ödeme", "1", "credit-card", "Son gün 15 Aralık", "/dashboard/payments"],
+    ]),
+    `<div class="grid-2-1">
+      ${panel("Sonraki adımlar", "", "", body("tasks", () => taskRows([
+        { icon: "upload", tone: "t-warning", title: "Pasaport kopyasını yükleyin", sub: "Başvuru için gerekli", n: "", href: "/dashboard/documents" },
+        { icon: "upload", tone: "t-warning", title: "Dil sertifikasını yükleyin", sub: "Başvuru için gerekli", n: "", href: "/dashboard/documents" },
+        { icon: "credit-card", tone: "t-info", title: "Danışmanlık ücreti ödemesi", sub: "Son gün 15 Aralık", n: "", href: "/dashboard/payments" },
+      ])), "p-next")}
+      ${panel("Yaklaşan Randevular", "", "/dashboard/appointments", body("appts", () => apptRows(APPTS.slice(2, 3), false)), "p-appt")}
+    </div>
+    <div class="tip">${svg("circle-check")}<div><strong>Hızlı İpucu</strong><p>Profesyonel CV'nizi oluşturmak için Profil sayfasını ziyaret edin.</p></div></div>`,
+  ],
+  "student-waiting": () => [
+    head("Hoş geldiniz, Mert", today),
+    `<section class="panel">${empty("clock", "Danışman atanması bekleniyor", "Bir danışman atandığında başvurularınızı, belgelerinizi ve randevularınızı buradan yönetebileceksiniz.")}</section>`,
+  ],
+};
+
+/* ---------- Render ---------- */
+function render() {
+  renderNav();
+  const u = USERS[ROLE];
+  for (const p of ["sb", "hd"]) { document.getElementById(p + "Avatar").textContent = u.ini; document.getElementById(p + "Name").textContent = u.name; document.getElementById(p + "Role").textContent = u.role; }
+  const first = ROLE === "student-waiting" ? { group: "Genel", label: "Gösterge Paneli" } : { group: NAV[navRole][0].group, label: NAV[navRole][0].items[0].label };
+  document.getElementById("crumbs").innerHTML = `<li>${first.group}</li><li><span aria-current="page">${first.label}</span></li>`;
+  const page = document.getElementById("page");
+  page.innerHTML = PAGES[ROLE]().join("");
+  page.setAttribute("aria-busy", STATE === "loading" ? "true" : "false");
+  hydrateIcons();
+  drawChart();
+}
+function drawChart() {
+  const slot = document.querySelector(".chart-slot"); if (!slot) return;
+  const w = Math.max(280, slot.clientWidth - 40);
+  slot.innerHTML = chartSvg(w);
+  wireChart();
+}
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawChart, 100); });
+
+function wireChart() {
+  const tip = document.getElementById("chartTip");
+  document.querySelectorAll(".bar-g").forEach(gEl => {
+    const [m, p, q] = EARN[+gEl.dataset.i];
+    gEl.addEventListener("pointermove", e => {
+      tip.innerHTML = `<b>${m} 2026</b><div><span>Ödendi</span><span class="tabular">${fmt(p)}</span></div><div><span>Beklemede</span><span class="tabular">${fmt(q)}</span></div>`;
+      tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 12, innerWidth - 180) + "px"; tip.style.top = (e.clientY + 12) + "px";
+    });
+    gEl.addEventListener("pointerleave", () => tip.style.display = "none");
+  });
+}
+
+/* ---------- Shell behaviour (spec §4.4) ---------- */
+const shell = document.getElementById("shell");
+const trigger = document.getElementById("menuTrigger");
+const sidebar = document.getElementById("dashboard-navigation");
+const collapseBtn = document.getElementById("collapseBtn");
+
+function setCollapsed(v) {
+  shell.dataset.collapsed = String(v);
+  collapseBtn.setAttribute("aria-pressed", String(v));
+  collapseBtn.setAttribute("aria-label", v ? "Kenar çubuğunu genişlet" : "Kenar çubuğunu daralt");
+  collapseBtn.querySelector(".sb-text").textContent = v ? "Genişlet" : "Daralt";
+  collapseBtn.querySelector("svg").innerHTML = ICONS[v ? "panel-left-open" : "panel-left-close"];
+  try { localStorage.setItem("cm.sidebar.collapsed", v ? "1" : "0"); } catch {}
+}
+collapseBtn.addEventListener("click", () => setCollapsed(shell.dataset.collapsed !== "true"));
+
+let lastFocus = null;
+function openDrawer() {
+  lastFocus = document.activeElement;
+  shell.dataset.drawerOpen = "true"; trigger.setAttribute("aria-expanded", "true");
+  sidebar.setAttribute("role", "dialog"); sidebar.setAttribute("aria-modal", "true");
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => document.getElementById("closeBtn").focus());
+}
+function closeDrawer() {
+  if (shell.dataset.drawerOpen !== "true") return;
+  shell.dataset.drawerOpen = "false"; trigger.setAttribute("aria-expanded", "false");
+  sidebar.removeAttribute("role"); sidebar.removeAttribute("aria-modal");
+  document.body.style.overflow = "";
+  (lastFocus || trigger).focus();
+}
+trigger.addEventListener("click", openDrawer);
+document.getElementById("closeBtn").addEventListener("click", closeDrawer);
+document.getElementById("scrim").addEventListener("click", closeDrawer);
+sidebar.addEventListener("click", e => { if (e.target.closest(".sb-link")) closeDrawer(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeDrawer(); closeUserMenu(); }
+  if (e.key === "Tab" && shell.dataset.drawerOpen === "true") {
+    const f = [...sidebar.querySelectorAll("a[href], button:not([disabled])")].filter(el => el.offsetParent !== null);
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("q").focus(); }
+});
+matchMedia("(min-width: 1024px)").addEventListener("change", e => { if (e.matches) closeDrawer(); });
+
+const userTrigger = document.getElementById("userTrigger"), userMenu = document.getElementById("userMenu");
+function closeUserMenu() { userMenu.dataset.open = "false"; userTrigger.setAttribute("aria-expanded", "false"); }
+userTrigger.addEventListener("click", () => { const o = userMenu.dataset.open !== "true"; userMenu.dataset.open = String(o); userTrigger.setAttribute("aria-expanded", String(o)); if (o) userMenu.querySelector("[role=menuitem]").focus(); });
+document.addEventListener("click", e => { if (!e.target.closest(".user-menu")) closeUserMenu(); });
+
+/* Rail tooltips (hover + keyboard focus) */
+const tipEl = document.createElement("div"); tipEl.className = "tooltip"; tipEl.setAttribute("role", "presentation"); tipEl.hidden = true; document.body.appendChild(tipEl);
+function isRail() { return (shell.dataset.collapsed === "true" && innerWidth >= 1024) || (innerWidth >= 768 && innerWidth < 1024 && shell.dataset.drawerOpen !== "true"); }
+function showTip(el) { if (!isRail() || !el.dataset.tip) return; const r = el.getBoundingClientRect(); tipEl.textContent = el.dataset.tip; tipEl.hidden = false; tipEl.style.left = (r.right + 8) + "px"; tipEl.style.top = (r.top + r.height / 2 - tipEl.offsetHeight / 2) + "px"; }
+function hideTip() { tipEl.hidden = true; }
+sidebar.addEventListener("pointerover", e => { const el = e.target.closest("[data-tip]"); el ? showTip(el) : hideTip(); });
+sidebar.addEventListener("pointerleave", hideTip);
+sidebar.addEventListener("focusin", e => { const el = e.target.closest("[data-tip]"); el ? showTip(el) : hideTip(); });
+sidebar.addEventListener("focusout", hideTip);
+
+/* Mockup controls */
+const mc = document.getElementById("mockControls");
+mc.role.value = ROLE; mc.state.value = STATE;
+mc.addEventListener("change", () => { const p = new URLSearchParams(location.search); p.set("role", mc.role.value); p.set("state", mc.state.value); location.search = p.toString(); });
+if (params.get("controls") === "0") mc.hidden = true;
+
+hydrateIcons();
+render();
+const stored = (() => { try { return localStorage.getItem("cm.sidebar.collapsed"); } catch { return null; } })();
+setCollapsed(params.has("collapsed") ? params.get("collapsed") === "1" : stored === "1");
+if (params.get("drawer") === "1" && innerWidth < 1024) openDrawer();
+</script>
+</body>
+</html>

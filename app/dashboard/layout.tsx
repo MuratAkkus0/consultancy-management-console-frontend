@@ -1,4 +1,4 @@
-import Sidebar from './_component/Sidebar';
+import DashboardShell from './_component/DashboardShell';
 import DashboardGuard from '@/components/dashboard/DashboardGuard';
 import './../globals.css'
 import type { Metadata } from "next";
@@ -38,16 +38,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       sections={sections}
       fallbackSections={fallbackSections}
     >
-      <div className="dashboard-shell min-h-screen">
-        <Sidebar />
-        <main className="min-w-0">
-          <div className="dashboard-content mx-auto max-w-[100rem] p-4 pt-16 md:px-8 md:pt-8 xl:px-12">
-            <DashboardGuard>
-              {children}
-            </DashboardGuard>
-          </div>
-        </main>
-      </div>
+      <DashboardShell>
+        <DashboardGuard>
+          {children}
+        </DashboardGuard>
+      </DashboardShell>
     </LocaleSectionsProvider>
   );
 }

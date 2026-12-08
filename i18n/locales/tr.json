@@ -252,7 +252,34 @@
       "advisorCourses": "Kurslarım",
       "logout": "Çıkış Yap",
       "kassenbuch": "Kassenbuch",
-      "siteContent": "Site İçeriği"
+      "siteContent": "Site İçeriği",
+      "groups": {
+        "overview": "Genel",
+        "clients": "Müşteriler ve Dosyalar",
+        "scheduling": "Planlama",
+        "schedulingComms": "Planlama ve İletişim",
+        "finance": "Finans",
+        "content": "İçerik",
+        "account": "Hesap",
+        "myCase": "Dosyam"
+      },
+      "roles": {
+        "admin": "Yönetici",
+        "consultant": "Danışman",
+        "student": "Öğrenci"
+      },
+      "mainNav": "Ana gezinme",
+      "openMenu": "Menüyü aç",
+      "closeMenu": "Menüyü kapat",
+      "collapse": "Daralt",
+      "expand": "Genişlet",
+      "userMenu": "Kullanıcı menüsü",
+      "notifications": "Bildirimler",
+      "search": "Ara",
+      "searchPlaceholder": "Ara…",
+      "skipToContent": "İçeriğe geç",
+      "waitingForAdvisor": "Danışman atanması bekleniyor...",
+      "detail": "Detay"
     },
     "routes": {
       "dashboard": "Gösterge Paneli",
@@ -265,7 +292,15 @@
       "profilim": "Profilim"
     },
     "quickTip": "Hızlı İpucu",
-    "quickTipText": "Profesyonel CV'nizi oluşturmak için Profil sayfasını ziyaret edin."
+    "quickTipText": "Profesyonel CV'nizi oluşturmak için Profil sayfasını ziyaret edin.",
+    "states": {
+      "loadError": "Veriler yüklenemedi",
+      "loadErrorText": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+      "retry": "Tekrar dene",
+      "emptyGeneric": "Henüz veri yok",
+      "allClear": "Her şey yolunda",
+      "allClearText": "Şu anda ilgilenmeniz gereken bir şey yok."
+    }
   },
   "profilePage": {
     "title": "Profilim & CV Oluşturucu",
@@ -799,7 +834,22 @@
     "upcomingAppointments": "Yaklaşan Randevu",
     "monthlyEarnings": "Aylık Kazanç",
     "paid": "Ödendi",
-    "pending": "Beklemede"
+    "pending": "Beklemede",
+    "assignStudent": "Öğrenci ata",
+    "attention": "İlgilenilmesi gerekenler",
+    "recentApplications": "Son Başvurular",
+    "colStudent": "Öğrenci",
+    "colProgram": "Kurum / Program",
+    "colStatus": "Durum",
+    "colUpdated": "Güncellendi",
+    "viewAll": "Tümünü Gör",
+    "noAppointments": "Yaklaşan randevu yok",
+    "noApplications": "Henüz başvuru yok",
+    "advisorsMeta": "danışman",
+    "actionNeeded": "İşlem gerekli",
+    "showTable": "Tablo olarak göster",
+    "chartLabel": "Aylık kazanç grafiği: ödenen ve bekleyen tutarlar",
+    "noData": "Henüz veri yok"
   },
   "advisorOverviewPage": {
     "greeting": "Hoş geldin,",
@@ -832,7 +882,15 @@
       "interview": "Mülakat",
       "reviewing": "İnceleniyor",
       "rejected": "Red"
-    }
+    },
+    "tasks": "Görevler",
+    "taskReviewApplications": "Bekleyen başvuruları incele",
+    "taskReplyMessages": "Okunmamış mesajları yanıtla",
+    "recentApplications": "Son Başvurular",
+    "colStudent": "Öğrenci",
+    "colProgram": "Kurum / Program",
+    "colStatus": "Durum",
+    "noData": "Henüz veri yok"
   },
   "advisorStudentsPage": {
     "title": "Öğrencilerim",
@@ -1073,7 +1131,25 @@
       "notAssignedTitle": "Danışman Atanmamış",
       "notAssignedDesc": "Size bir danışman atanana kadar bu sayfa boş kalacaktır.",
       "assignedDate": "Atanma Tarihi",
-      "sendMessage": "Mesaj Gönder"
+      "sendMessage": "Mesaj Gönder",
+      "label": "Danışmanınız"
+    },
+    "home": {
+      "kpiApplications": "Başvurular",
+      "kpiMissingDocs": "Eksik Belge",
+      "kpiAppointments": "Yaklaşan Randevu",
+      "kpiPayments": "Bekleyen Ödeme",
+      "nextSteps": "Sonraki adımlar",
+      "uploadDocument": "Belge yükle",
+      "upcomingAppointments": "Yaklaşan Randevular",
+      "noAppointments": "Yaklaşan randevu yok",
+      "missingDocument": "Eksik belge",
+      "pendingPayment": "Bekleyen ödeme",
+      "advisorLabel": "Danışmanınız",
+      "waitingTitle": "Danışman atanması bekleniyor",
+      "waitingText": "Size bir danışman atandığında burada göreceksiniz.",
+      "viewAll": "Tümünü Gör",
+      "noData": "Henüz veri yok"
     }
   },
   "siteContent": {
