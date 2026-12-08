@@ -1,245 +1,234 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from "@/i18n/client";
-import {
-  CalendarCheck,
-  CreditCard,
-  FileText,
-  GraduationCap,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  MessageSquare,
-  Upload,
-  UserCog,
-  Users,
-  Receipt,
-  Globe,
-} from "lucide-react";
-import { signOut, useSession } from "@/lib/auth-client";
-import { resetSocket } from "@/hooks/useSocket";
-import { getMyConsultant } from "@/lib/api/me";
-import { detachPushSubscriptionOnLogout } from "@/lib/api/push";
+import { LogOut, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import { SITE_NAME } from "@/lib/site-config";
-import { useContentAccess } from "@/components/site-content/admin/useContentAccess";
+import { useDashboardNav } from "./DashboardNav";
+import { findActiveItem, groupMenu, type MenuItem } from "./nav";
 
-interface MenuItem {
-  key: string;
-  href: string;
-  icon: React.ElementType;
-  label?: string;
-  translationNs?: string;
-}
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export default function DashboardSidebar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
-  const isMessagePage = pathname === '/dashboard/messages' || pathname === '/dashboard/danisman-mesajlar';
+export function useNavLabel() {
   const t = useTranslations("dashboard");
   const tKassenbuch = useTranslations("kassenbuch");
   const tApplications = useTranslations("applications");
-  const { data: session, isPending } = useSession();
-  const [consultantState, setConsultantState] = useState<boolean | null>(null);
-  const role = !isPending && session
-    ? (session.user as Record<string, unknown>)?.role as string | undefined
-    : undefined;
-  const hasConsultant = role !== "student" ? true : consultantState;
-  // "Site content": admins, and consultants an admin has granted it to.
-  const contentAccess = useContentAccess();
-  const siteContentItem: MenuItem = { key: 'siteContent', href: '/dashboard/site-content', icon: Globe };
+  return (item: MenuItem): string =>
+    item.label ??
+    (item.translationNs === "kassenbuch"
+      ? tKassenbuch("title")
+      : item.translationNs === "applications"
+        ? tApplications("title")
+        : t(`sidebar.${item.key}`));
+}
 
+function initialsOf(name: string): string {
+  const parts = name.split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase() || "?";
+}
+
+export default function DashboardSidebar() {
+  const pathname = usePathname();
+  const t = useTranslations("dashboard");
+  const labelOf = useNavLabel();
+  const {
+    isPending, role, userName, items, badges, isStudentNoConsultant,
+    drawerOpen, closeDrawer, collapsed, toggleCollapsed, logout,
+  } = useDashboardNav();
+  const asideRef = useRef<HTMLElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  const active = findActiveItem(pathname, items);
+  const groups = groupMenu(items);
+
+  // Close on navigation.
   useEffect(() => {
-    if (role !== "student") return;
-    getMyConsultant()
-      .then((c) => setConsultantState(!!c))
-      .catch(() => setConsultantState(false));
-  }, [role]);
+    closeDrawer();
+  }, [pathname, closeDrawer]);
 
-  const adminMenu: MenuItem[] = [
-    { key: 'dashboard', href: '/dashboard/admin', icon: LayoutDashboard },
-    { key: 'kurslarim', href: '/dashboard/admin/courses', icon: GraduationCap },
-    { key: 'adminStudents', href: '/dashboard/admin/ogrenciler', icon: Users },
-    { key: 'adminApplications', href: '/dashboard/admin/basvurular', icon: FileText, translationNs: 'applications' },
-    { key: 'adminAppointments', href: '/dashboard/admin/randevular', icon: CalendarCheck, label: 'Randevular' },
-    { key: 'adminAdvisors', href: '/dashboard/admin/danismanlar', icon: UserCog },
-    { key: 'adminPayments', href: '/dashboard/admin/payments', icon: CreditCard },
-    { key: 'kassenbuch', href: '/dashboard/admin/kassenbuch', icon: Receipt, translationNs: 'kassenbuch' },
-    { key: 'rechnung', href: '/dashboard/admin/rechnung', icon: FileText, label: 'Rechnung' },
-    siteContentItem,
-    { key: 'profilim', href: '/dashboard/profile', icon: UserCog },
-  ];
-
-  const studentMenu: MenuItem[] = [
-    { key: 'dashboard', href: '/dashboard', icon: LayoutDashboard },
-    { key: 'basvurularim', href: '/dashboard/applications', icon: FileText },
-    { key: 'belgelerim', href: '/dashboard/documents', icon: Upload },
-    { key: 'randevularim', href: '/dashboard/appointments', icon: CalendarCheck },
-    { key: 'mesajlarim', href: '/dashboard/messages', icon: MessageSquare },
-    { key: 'odemelerim', href: '/dashboard/payments', icon: CreditCard },
-    { key: 'kurslarim', href: '/dashboard/courses', icon: GraduationCap },
-    { key: 'profilim', href: '/dashboard/profile', icon: UserCog },
-  ];
-
-  const advisorMenu: MenuItem[] = [
-    { key: 'dashboard', href: '/dashboard/danisman', icon: LayoutDashboard },
-    { key: 'advisorApplications', href: '/dashboard/basvurular', icon: FileText, translationNs: 'applications' },
-    { key: 'kurslarim', href: '/dashboard/advisor-courses', icon: GraduationCap },
-    { key: 'advisorStudents', href: '/dashboard/danisman-ogrenciler', icon: Users },
-    { key: 'advisorAppointments', href: '/dashboard/danisman-randevular', icon: CalendarCheck },
-    { key: 'advisorMessages', href: '/dashboard/danisman-mesajlar', icon: MessageSquare },
-    ...(contentAccess.status === "allowed" ? [siteContentItem] : []),
-    { key: 'profilim', href: '/dashboard/profile', icon: UserCog },
-  ];
-
-  const isStudentNoConsultant = role === "student" && hasConsultant === false;
-  const menuItems = role === "admin" ? adminMenu  : role === "consultant" ? advisorMenu : studentMenu;
-
-  const closeMenu = () => setIsOpen(false);
-  const openMenu = () => setIsOpen(true);
-
-  const handleLogout = async () => {
-    closeMenu();
-    resetSocket();
-    await detachPushSubscriptionOnLogout().catch(() => {});
-    await signOut();
-    window.location.href = "/";
-  };
-
-  // Sayfa boyutu değişince otomatik kapatma
+  // Close when the viewport crosses up to >= 1024.
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768 && isOpen) {
-        closeMenu();
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches) closeDrawer();
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [closeDrawer]);
+
+  // Scroll lock, focus management, focus trap and Esc while the drawer is open.
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const trigger = document.querySelector<HTMLElement>('button[aria-controls="dashboard-navigation"]');
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeDrawer();
+        return;
+      }
+      if (e.key !== "Tab" || !asideRef.current) return;
+      const nodes = Array.from(asideRef.current.querySelectorAll<HTMLElement>(FOCUSABLE))
+        .filter((n) => n.offsetParent !== null || n === document.activeElement);
+      if (nodes.length === 0) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      const current = document.activeElement as HTMLElement | null;
+      if (e.shiftKey && (current === first || !asideRef.current.contains(current))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (current === last || !asideRef.current.contains(current))) {
+        e.preventDefault();
+        first.focus();
       }
     };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [isOpen]);
-
-  // Body'ye scroll engelleme
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = 'unset';
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      trigger?.focus();
     };
-  }, [isOpen]);
+  }, [drawerOpen, closeDrawer]);
+
+  const groupLabel = (g: string) => t(`sidebar.groups.${g}`);
 
   return (
     <>
-      {/* Mobil Menü Butonu */}
-      {!isMessagePage && <button
-        onClick={openMenu}
-        className="fixed top-4 left-4 z-50 md:hidden bg-white rounded-lg p-2 shadow-md hover:bg-gray-50 transition-colors"
-        aria-expanded={isOpen}
-        aria-controls="dashboard-navigation"
-        aria-label="Menüyü Aç"
-      >
-        <Menu className="text-2xl text-gray-700" />
-      </button>}
-
-      {/* Sidebar Overlay */}
       <div
-        className={`fixed inset-0 bg-black/50 z-40 transition-opacity duration-300 ${
-          isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
-        } md:hidden`}
-        onClick={closeMenu}
+        data-testid="dashboard-scrim"
+        aria-hidden="true"
+        onClick={closeDrawer}
+        className={`fixed inset-0 z-40 bg-slate-900/50 transition-opacity duration-300 ${
+          drawerOpen ? "visible opacity-100" : "invisible opacity-0"
+        }`}
       />
 
-      {/* Sidebar */}
       <aside
+        ref={asideRef}
         id="dashboard-navigation"
-        className={`dashboard-navigation fixed inset-y-0 left-0 w-72 max-w-[85vw] z-50 transform transition-transform duration-300 ease-in-out ${
-          isOpen ? 'visible translate-x-0' : 'invisible -translate-x-full'
-        } md:visible md:translate-x-0 md:static md:z-auto md:grid md:w-full md:max-w-none md:grid-cols-[minmax(0,1fr)_auto] overflow-y-auto`}
+        data-open={drawerOpen}
+        {...(drawerOpen ? { role: "dialog", "aria-modal": true, "aria-label": t("sidebar.mainNav") } : {})}
+        className="dashboard-navigation"
       >
-        {/* Sidebar Header */}
-        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 md:px-8 xl:px-12">
-          <Link href="/" className="flex items-center gap-2 no-underline">
-            <span className="text-xl font-bold tracking-tight text-white">
-              {SITE_NAME}
+        {/* Brand row */}
+        <div className="flex h-16 shrink-0 items-center gap-3 border-b border-white/10 px-4">
+          <Link href="/" className="flex min-w-0 flex-1 items-center gap-3 no-underline" aria-label={SITE_NAME}>
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-[--radius-control] bg-primary text-sm font-semibold text-white" aria-hidden="true">
+              {SITE_NAME.slice(0, 2).toUpperCase()}
             </span>
+            <span className="rail-hide truncate text-[15px] font-semibold text-white">{SITE_NAME}</span>
           </Link>
-          {!isPending && session && (
-            <div className="min-w-0">
-              <span className="inline-flex items-center max-w-full px-3 py-1 bg-white/10 text-emerald-50 rounded-md text-xs font-medium truncate">
-                {session.user.firstName} {session.user.lastName}
-              </span>
-            </div>
+          {drawerOpen && (
+            <button
+              ref={closeBtnRef}
+              type="button"
+              onClick={closeDrawer}
+              aria-label={t("sidebar.closeMenu")}
+              className="flex size-11 shrink-0 items-center justify-center rounded-[--radius-control] text-sidebar-text hover:bg-white/6 hover:text-white"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
           )}
         </div>
 
-        {/* Sidebar Navigation */}
-        <nav className="dashboard-navigation-links px-3 py-3 md:col-span-2 md:row-start-2 md:flex md:flex-wrap md:items-center md:gap-1 md:px-8 xl:px-12">
+        {/* Navigation */}
+        <nav aria-label={t("sidebar.mainNav")} className="dashboard-navigation-links min-h-0 flex-1 overflow-y-auto px-3 py-3">
           {isPending && (
-            <div className="flex items-center justify-center py-8">
-              <div className="w-5 h-5 border-2 border-emerald-100 border-t-transparent rounded-full animate-spin" />
+            <div className="space-y-2" aria-hidden="true">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="skeleton h-11 opacity-20" />
+              ))}
             </div>
           )}
-          {!isPending && !isStudentNoConsultant && <>
-            {menuItems.map((item) => {
-              const isActive = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href + "/"));
-              return (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`
-                    flex min-h-11 items-center gap-2 rounded-md px-3 py-2 transition-colors
-                    ${isActive
-                      ? 'bg-emerald-100 text-emerald-950'
-                      : 'text-emerald-50 hover:bg-white/10'
-                    }
-                  `}
-                >
-                  <item.icon className="size-4 shrink-0 text-current" />
-                  <span className="text-sm font-medium">{item.label ?? (item.translationNs === "kassenbuch" ? tKassenbuch("title") : item.translationNs === "applications" ? tApplications("title") : t(`sidebar.${item.key}`))}</span>
-                </Link>
-              );
-            })}
-          </>}
+          {!isPending && !isStudentNoConsultant && groups.map((g) => (
+            <div key={g.group} className="mb-3 last:mb-0">
+              <span
+                id={`nav-group-${g.group}`}
+                className="rail-hide mb-1 block px-3 text-[11px] font-semibold uppercase leading-4 tracking-[0.06em] text-sidebar-muted"
+              >
+                {groupLabel(g.group)}
+              </span>
+              <ul aria-labelledby={`nav-group-${g.group}`} className="m-0 list-none p-0">
+                {g.items.map((item) => {
+                  const isActive = active?.key === item.key && active?.href === item.href;
+                  const count = item.badgeKey ? badges[item.badgeKey] ?? 0 : 0;
+                  const label = labelOf(item);
+                  return (
+                    <li key={`${item.key}-${item.href}`}>
+                      <Link
+                        href={item.href}
+                        aria-current={isActive ? "page" : undefined}
+                        className="nav-item"
+                      >
+                        <item.icon className="nav-icon size-[18px] shrink-0" aria-hidden="true" />
+                        <span className="rail-hide rail-label min-w-0 flex-1 truncate">{label}</span>
+                        {count > 0 && (
+                          <>
+                            <span className="rail-badge ms-auto min-w-[22px] items-center justify-center rounded-full bg-sidebar-raised px-1.5 text-xs font-semibold tabular-nums leading-5 text-primary-light">
+                              <span aria-hidden="true">{count > 99 ? "99+" : count}</span>
+                            </span>
+                            <span className="rail-dot absolute end-2 top-2 size-2 rounded-full bg-sidebar-accent" aria-hidden="true" />
+                            <span className="sr-only">, {count > 99 ? "99+" : count}</span>
+                          </>
+                        )}
+                        <span className="nav-tip" aria-hidden="true">{label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
           {!isPending && isStudentNoConsultant && (
-            <div className="py-8 text-center text-sm text-emerald-50">
-              Danışman atanması bekleniyor...
+            <div role="status" className="rounded-[--radius-control] bg-sidebar-raised p-3 text-sm text-sidebar-text">
+              {t("sidebar.waitingForAdvisor")}
             </div>
           )}
         </nav>
 
-        {/* Çıkış Butonu */}
-        <div className="px-3 pb-3 md:col-start-2 md:row-start-1 md:self-center md:py-2 md:pr-8 xl:pr-12">
+        {/* Collapse (>= lg only) */}
+        <div className="hidden shrink-0 px-3 pb-2 lg:block">
           <button
-            data-dashboard-logout
-            onClick={handleLogout}
-            className="flex items-center gap-3 px-3 py-2 min-h-11 rounded-md transition-colors w-full text-emerald-50 hover:bg-white/10"
+            type="button"
+            onClick={toggleCollapsed}
+            aria-pressed={collapsed}
+            aria-label={collapsed ? t("sidebar.expand") : t("sidebar.collapse")}
+            className="nav-item w-full"
           >
-            <LogOut className="w-6" />
-            <span className="text-sm font-medium">{t("sidebar.logout")}</span>
+            {collapsed
+              ? <PanelLeftOpen className="nav-icon size-[18px] shrink-0" aria-hidden="true" />
+              : <PanelLeftClose className="nav-icon size-[18px] shrink-0" aria-hidden="true" />}
+            <span className="rail-hide">{collapsed ? t("sidebar.expand") : t("sidebar.collapse")}</span>
           </button>
         </div>
 
-        {/* Sidebar Widget (Opsiyonel) - Sadece danışmanı olan öğrenciler görebilir */}
-        {role === "student" && !isStudentNoConsultant && (
-          <div className="border-t border-white/15 px-5 py-3 md:col-span-2 md:px-8 xl:px-12">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h3 className="text-sm font-semibold text-white">
-                {t("quickTip")}
-              </h3>
-              <p className="text-sm text-emerald-50">
-                {t("quickTipText")}
-              </p>
+        {/* User block */}
+        {!isPending && role && (
+          <div className="flex shrink-0 items-center gap-3 border-t border-white/10 p-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sidebar-raised text-sm font-medium text-primary-light" aria-hidden="true">
+              {initialsOf(userName)}
+            </span>
+            <div className="rail-hide min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-white">{userName}</p>
+              <p className="truncate text-xs text-sidebar-muted">{t(`sidebar.roles.${role}`)}</p>
             </div>
+            <button
+              type="button"
+              data-dashboard-logout
+              onClick={logout}
+              aria-label={t("sidebar.logout")}
+              className="flex size-11 shrink-0 items-center justify-center rounded-[--radius-control] text-sidebar-text hover:bg-white/6 hover:text-white"
+            >
+              <LogOut className="size-[18px]" aria-hidden="true" />
+            </button>
           </div>
         )}
       </aside>
     </>
   );
-};
-
+}

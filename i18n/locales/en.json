@@ -252,7 +252,34 @@
       "advisorCourses": "My Courses",
       "logout": "Log Out",
       "kassenbuch": "Kassenbuch",
-      "siteContent": "Site Content"
+      "siteContent": "Site Content",
+      "groups": {
+        "overview": "General",
+        "clients": "Clients & Files",
+        "scheduling": "Scheduling",
+        "schedulingComms": "Scheduling & Communication",
+        "finance": "Finance",
+        "content": "Content",
+        "account": "Account",
+        "myCase": "My File"
+      },
+      "roles": {
+        "admin": "Administrator",
+        "consultant": "Advisor",
+        "student": "Student"
+      },
+      "mainNav": "Main navigation",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "collapse": "Collapse",
+      "expand": "Expand",
+      "userMenu": "User menu",
+      "notifications": "Notifications",
+      "search": "Search",
+      "searchPlaceholder": "Search…",
+      "skipToContent": "Skip to content",
+      "waitingForAdvisor": "Waiting for an advisor to be assigned...",
+      "detail": "Detail"
     },
     "routes": {
       "dashboard": "Dashboard",
@@ -265,7 +292,15 @@
       "profilim": "My Profile"
     },
     "quickTip": "Quick Tip",
-    "quickTipText": "Visit the Profile page to create your professional CV."
+    "quickTipText": "Visit the Profile page to create your professional CV.",
+    "states": {
+      "loadError": "Data could not be loaded",
+      "loadErrorText": "Something went wrong. Please try again.",
+      "retry": "Try again",
+      "emptyGeneric": "No data yet",
+      "allClear": "All clear",
+      "allClearText": "Nothing needs your attention right now."
+    }
   },
   "profilePage": {
     "title": "My Profile & CV Builder",
@@ -799,7 +834,22 @@
     "upcomingAppointments": "Upcoming Appointments",
     "monthlyEarnings": "Monthly Earnings",
     "paid": "Paid",
-    "pending": "Pending"
+    "pending": "Pending",
+    "assignStudent": "Assign student",
+    "attention": "Needs attention",
+    "recentApplications": "Recent Applications",
+    "colStudent": "Student",
+    "colProgram": "Institution / Program",
+    "colStatus": "Status",
+    "colUpdated": "Updated",
+    "viewAll": "View All",
+    "noAppointments": "No upcoming appointments",
+    "noApplications": "No applications yet",
+    "advisorsMeta": "advisors",
+    "actionNeeded": "Action needed",
+    "showTable": "Show as table",
+    "chartLabel": "Monthly earnings chart: paid and pending amounts",
+    "noData": "No data yet"
   },
   "advisorOverviewPage": {
     "greeting": "Welcome,",
@@ -832,7 +882,15 @@
       "interview": "Interview",
       "reviewing": "Reviewing",
       "rejected": "Rejected"
-    }
+    },
+    "tasks": "Tasks",
+    "taskReviewApplications": "Review pending applications",
+    "taskReplyMessages": "Reply to unread messages",
+    "recentApplications": "Recent Applications",
+    "colStudent": "Student",
+    "colProgram": "Institution / Program",
+    "colStatus": "Status",
+    "noData": "No data yet"
   },
   "advisorStudentsPage": {
     "title": "My Students",
@@ -1073,7 +1131,25 @@
       "notAssignedTitle": "No Advisor Assigned",
       "notAssignedDesc": "This page will remain empty until an advisor is assigned to you.",
       "assignedDate": "Assignment Date",
-      "sendMessage": "Send Message"
+      "sendMessage": "Send Message",
+      "label": "Your advisor"
+    },
+    "home": {
+      "kpiApplications": "Applications",
+      "kpiMissingDocs": "Missing Documents",
+      "kpiAppointments": "Upcoming Appointments",
+      "kpiPayments": "Pending Payments",
+      "nextSteps": "Next steps",
+      "uploadDocument": "Upload document",
+      "upcomingAppointments": "Upcoming Appointments",
+      "noAppointments": "No upcoming appointments",
+      "missingDocument": "Missing document",
+      "pendingPayment": "Pending payment",
+      "advisorLabel": "Your advisor",
+      "waitingTitle": "Waiting for an advisor",
+      "waitingText": "You will see your advisor here once one is assigned.",
+      "viewAll": "View All",
+      "noData": "No data yet"
     }
   },
   "siteContent": {

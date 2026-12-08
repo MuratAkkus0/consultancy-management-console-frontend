@@ -252,7 +252,34 @@
       "advisorCourses": "Meine Kurse",
       "logout": "Abmelden",
       "kassenbuch": "Kassenbuch",
-      "siteContent": "Website-Inhalte"
+      "siteContent": "Website-Inhalte",
+      "groups": {
+        "overview": "Allgemein",
+        "clients": "Kunden & Akten",
+        "scheduling": "Planung",
+        "schedulingComms": "Planung & Kommunikation",
+        "finance": "Finanzen",
+        "content": "Inhalte",
+        "account": "Konto",
+        "myCase": "Meine Akte"
+      },
+      "roles": {
+        "admin": "Administrator",
+        "consultant": "Berater",
+        "student": "Schüler"
+      },
+      "mainNav": "Hauptnavigation",
+      "openMenu": "Menü öffnen",
+      "closeMenu": "Menü schließen",
+      "collapse": "Einklappen",
+      "expand": "Ausklappen",
+      "userMenu": "Benutzermenü",
+      "notifications": "Benachrichtigungen",
+      "search": "Suchen",
+      "searchPlaceholder": "Suchen…",
+      "skipToContent": "Zum Inhalt springen",
+      "waitingForAdvisor": "Warte auf die Zuweisung eines Beraters...",
+      "detail": "Detail"
     },
     "routes": {
       "dashboard": "Dashboard",
@@ -265,7 +292,15 @@
       "profilim": "Mein Profil"
     },
     "quickTip": "Schneller Tipp",
-    "quickTipText": "Besuchen Sie die Profilseite, um Ihren professionellen Lebenslauf zu erstellen."
+    "quickTipText": "Besuchen Sie die Profilseite, um Ihren professionellen Lebenslauf zu erstellen.",
+    "states": {
+      "loadError": "Daten konnten nicht geladen werden",
+      "loadErrorText": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "retry": "Erneut versuchen",
+      "emptyGeneric": "Noch keine Daten",
+      "allClear": "Alles erledigt",
+      "allClearText": "Im Moment gibt es nichts zu tun."
+    }
   },
   "profilePage": {
     "title": "Mein Profil & Lebenslauf-Generator",
@@ -799,7 +834,22 @@
     "upcomingAppointments": "Kommende Termine",
     "monthlyEarnings": "Monatliche Einnahmen",
     "paid": "Bezahlt",
-    "pending": "Ausstehend"
+    "pending": "Ausstehend",
+    "assignStudent": "Schüler zuweisen",
+    "attention": "Handlungsbedarf",
+    "recentApplications": "Letzte Bewerbungen",
+    "colStudent": "Schüler",
+    "colProgram": "Einrichtung / Programm",
+    "colStatus": "Status",
+    "colUpdated": "Aktualisiert",
+    "viewAll": "Alle ansehen",
+    "noAppointments": "Keine kommenden Termine",
+    "noApplications": "Noch keine Bewerbungen",
+    "advisorsMeta": "Berater",
+    "actionNeeded": "Handlungsbedarf",
+    "showTable": "Als Tabelle anzeigen",
+    "chartLabel": "Diagramm der monatlichen Einnahmen: bezahlte und ausstehende Beträge",
+    "noData": "Noch keine Daten"
   },
   "advisorOverviewPage": {
     "greeting": "Willkommen,",
@@ -832,7 +882,15 @@
       "interview": "Interview",
       "reviewing": "In Überprüfung",
       "rejected": "Abgelehnt"
-    }
+    },
+    "tasks": "Aufgaben",
+    "taskReviewApplications": "Ausstehende Bewerbungen prüfen",
+    "taskReplyMessages": "Ungelesene Nachrichten beantworten",
+    "recentApplications": "Letzte Bewerbungen",
+    "colStudent": "Schüler",
+    "colProgram": "Einrichtung / Programm",
+    "colStatus": "Status",
+    "noData": "Noch keine Daten"
   },
   "advisorStudentsPage": {
     "title": "Meine Schüler",
@@ -1073,7 +1131,25 @@
       "notAssignedTitle": "Kein Berater Zugewiesen",
       "notAssignedDesc": "Diese Seite bleibt leer, bis Ihnen ein Berater zugewiesen wird.",
       "assignedDate": "Zuweisungsdatum",
-      "sendMessage": "Nachricht Senden"
+      "sendMessage": "Nachricht Senden",
+      "label": "Ihr Berater"
+    },
+    "home": {
+      "kpiApplications": "Bewerbungen",
+      "kpiMissingDocs": "Fehlende Dokumente",
+      "kpiAppointments": "Kommende Termine",
+      "kpiPayments": "Ausstehende Zahlungen",
+      "nextSteps": "Nächste Schritte",
+      "uploadDocument": "Dokument hochladen",
+      "upcomingAppointments": "Kommende Termine",
+      "noAppointments": "Keine kommenden Termine",
+      "missingDocument": "Fehlendes Dokument",
+      "pendingPayment": "Ausstehende Zahlung",
+      "advisorLabel": "Ihr Berater",
+      "waitingTitle": "Warte auf einen Berater",
+      "waitingText": "Sobald Ihnen ein Berater zugewiesen wird, sehen Sie ihn hier.",
+      "viewAll": "Alle ansehen",
+      "noData": "Noch keine Daten"
     }
   },
   "siteContent": {

@@ -1,85 +1,153 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslations, useLocale } from "@/i18n/client";
-import { getAdminInfo, getAdminStats } from "@/lib/adminStore";
+import { getAdminInfo, getAdminStats, getAllStudents } from "@/lib/adminStore";
 import type { AdminStats } from "@/types/admin";
-import { Users, UserCog } from "lucide-react";
+import type { StudentData } from "@/types/advisor";
+import { CalendarCheck, FileText, UserCheck, Users } from "lucide-react";
 import EarningsChart from "@/components/dashboard/admin/EarningsChart";
 import PageHelp from "@/app/dashboard/_component/PageHelp";
+import PageHead, { PrimaryAction } from "@/app/dashboard/_component/PageHead";
+import StatTile from "@/app/dashboard/_component/StatTile";
+import StatusPill from "@/app/dashboard/_component/StatusPill";
+import Panel from "@/app/dashboard/_component/Panel";
+import EmptyState from "@/app/dashboard/_component/EmptyState";
+import ErrorBanner from "@/app/dashboard/_component/ErrorBanner";
+import { RowSkeletons, TileSkeletons } from "@/app/dashboard/_component/Skeleton";
+import {
+  AppointmentRows, ApplicationsTable, AttentionRow,
+  type AppointmentRowData, type ApplicationRowData,
+} from "@/app/dashboard/_component/OverviewLists";
+import { formatToday, sortByDate } from "@/lib/dashboardFormat";
+
+type StudentRow = StudentData & { advisorName: string };
 
 export default function AdminOverview() {
   const t = useTranslations("adminOverviewPage");
+  const td = useTranslations("dashboard");
   const { locale } = useLocale();
   const admin = getAdminInfo();
   const [stats, setStats] = useState<AdminStats | null>(null);
+  const [students, setStudents] = useState<StudentRow[] | null>(null);
+  const [error, setError] = useState(false);
 
-  useEffect(() => {
-    getAdminStats().then(setStats);
+  const fetchAll = useCallback(() => {
+    getAdminStats().then(setStats).catch(() => setError(true));
+    getAllStudents().then(setStudents).catch(() => setError(true));
   }, []);
 
-  const cards = stats
-    ? [
-        { key: "totalStudents", value: stats.totalStudents, icon: Users, accent: "bg-blue-500", iconBg: "bg-blue-100 text-blue-600" },
-        { key: "totalAdvisors", value: stats.totalAdvisors, icon: UserCog, accent: "bg-purple-500", iconBg: "bg-purple-100 text-purple-600" },
-      ]
-    : [];
+  const load = useCallback(() => {
+    setError(false);
+    setStats(null);
+    setStudents(null);
+    fetchAll();
+  }, [fetchAll]);
 
-  const firstName = admin.firstName ?? "";
-  const lastName = admin.lastName ?? "";
-  const initials = `${firstName[0] ?? ""}${lastName[0] ?? ""}`.toUpperCase() || "A";
+  useEffect(() => {
+    fetchAll();
+  }, [fetchAll]);
 
-  const todayLabel = new Date().toLocaleDateString(
-    locale === "tr" ? "tr-TR" : locale === "de" ? "de-DE" : "en-GB",
-    { weekday: "long", day: "numeric", month: "long", year: "numeric" }
-  );
+  const loading = !error && (!stats || !students);
+
+  const appointments: AppointmentRowData[] = sortByDate(
+    (students ?? []).flatMap((s) =>
+      s.appointments
+        .filter((a) => a.status === "upcoming")
+        .map((a) => ({
+          key: `${s.id}-${a.id}`,
+          title: a.title,
+          date: a.date,
+          startTime: a.startTime,
+          endTime: a.endTime,
+          who: `${s.preInterview.firstName} ${s.preInterview.lastName}`,
+          type: a.type,
+          href: "/dashboard/admin/randevular",
+        })),
+    ),
+  ).slice(0, 5);
+
+  const applications: ApplicationRowData[] = (students ?? [])
+    .flatMap((s) =>
+      s.applications.map((a) => ({
+        key: `${s.id}-${a.id}`,
+        studentName: `${s.preInterview.firstName} ${s.preInterview.lastName}`,
+        institution: a.institution,
+        program: a.program,
+        status: a.status,
+        updated: a.lastUpdate,
+      })),
+    )
+    .sort((a, b) => (b.updated ?? "").localeCompare(a.updated ?? ""))
+    .slice(0, 5);
+
+  const fullName = `${admin.firstName ?? ""} ${admin.lastName ?? ""}`.trim();
 
   return (
-    <div className="space-y-8">
-      {/* Hero */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex items-center gap-4">
-        <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center shrink-0 text-lg font-bold text-white">
-          {initials}
-        </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-3">
-            <h1 className="text-xl font-bold text-gray-900 truncate">{t("title")}</h1>
-            <PageHelp pageKey="overview" />
-          </div>
-          <p className="text-sm text-gray-500 mt-0.5">
-            {t("greeting")} {firstName} {lastName}
-          </p>
-        </div>
-        <div className="hidden sm:flex items-center text-sm text-gray-400 shrink-0">
-          {todayLabel}
-        </div>
-      </div>
+    <div className="space-y-4 md:space-y-6" aria-busy={loading || undefined}>
+      <PageHead
+        title={t("title")}
+        subtitle={`${t("greeting")} ${fullName} · ${formatToday(locale)}`}
+        help={<PageHelp pageKey="overview" />}
+        action={<PrimaryAction href="/dashboard/admin/ogrenciler">{t("assignStudent")}</PrimaryAction>}
+      />
 
-      {/* Stats */}
+      {error && <ErrorBanner onRetry={load} />}
+
+      {loading && <TileSkeletons />}
       {stats && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {cards.map((card) => (
-            <div
-              key={card.key}
-              className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden"
-            >
-              <div className={`absolute top-0 left-0 right-0 h-1 ${card.accent}`} />
-              <div className="p-7 flex items-start justify-between">
-                <div>
-                  <p className="text-4xl font-bold text-gray-900">{card.value}</p>
-                  <p className="text-sm text-gray-500 mt-1.5">{t(card.key)}</p>
-                </div>
-                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${card.iconBg}`}>
-                  <card.icon className="w-7 h-7" />
-                </div>
-              </div>
-            </div>
-          ))}
+        <div className="grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
+          <StatTile label={t("totalStudents")} value={stats.totalStudents} icon={Users}
+            meta={`${stats.totalAdvisors} ${t("advisorsMeta")}`} />
+          <StatTile label={t("pendingApplications")} value={stats.pendingApplications} icon={FileText}
+            href="/dashboard/admin/basvurular" />
+          <StatTile label={t("upcomingAppointments")} value={stats.upcomingAppointments} icon={CalendarCheck}
+            href="/dashboard/admin/randevular" />
+          <StatTile label={t("unassignedStudents")} value={stats.unassignedStudents} icon={UserCheck}
+            href="/dashboard/admin/ogrenciler"
+            meta={stats.unassignedStudents > 0 ? <StatusPill tone="warning">{t("actionNeeded")}</StatusPill> : undefined} />
         </div>
       )}
 
-      {/* Aylık Kazanç Grafiği */}
-      <EarningsChart />
+      <div className="grid gap-4 md:gap-6 xl:grid-cols-[2fr_1fr]">
+        <EarningsChart />
+        <Panel title={t("attention")} busy={loading}>
+          {loading && <RowSkeletons rows={3} />}
+          {stats && stats.unassignedStudents === 0 && stats.pendingApplications === 0 && (
+            <EmptyState inline title={td("states.allClear")} message={td("states.allClearText")} />
+          )}
+          {stats && (stats.unassignedStudents > 0 || stats.pendingApplications > 0) && (
+            <ul>
+              {stats.unassignedStudents > 0 && (
+                <AttentionRow href="/dashboard/admin/ogrenciler" title={t("unassignedStudents")} count={stats.unassignedStudents} icon={UserCheck} />
+              )}
+              {stats.pendingApplications > 0 && (
+                <AttentionRow href="/dashboard/admin/basvurular" title={t("pendingApplications")} count={stats.pendingApplications} icon={FileText} tone="info" />
+              )}
+            </ul>
+          )}
+        </Panel>
+      </div>
+
+      <div className="grid gap-4 md:gap-6 xl:grid-cols-[2fr_3fr]">
+        <Panel title={t("upcomingAppointments")} href="/dashboard/admin/randevular" hrefLabel={t("viewAll")} busy={loading}>
+          {loading && <RowSkeletons rows={4} />}
+          {students && appointments.length === 0 && <EmptyState inline message={t("noAppointments")} />}
+          {students && appointments.length > 0 && <AppointmentRows rows={appointments} />}
+        </Panel>
+        <Panel title={t("recentApplications")} href="/dashboard/admin/basvurular" hrefLabel={t("viewAll")} busy={loading}>
+          {loading && <RowSkeletons rows={4} />}
+          {students && applications.length === 0 && <EmptyState inline message={t("noApplications")} />}
+          {students && applications.length > 0 && (
+            <ApplicationsTable
+              rows={applications}
+              caption={t("recentApplications")}
+              labels={{ student: t("colStudent"), program: t("colProgram"), status: t("colStatus"), updated: t("colUpdated") }}
+            />
+          )}
+        </Panel>
+      </div>
     </div>
   );
 }
+
