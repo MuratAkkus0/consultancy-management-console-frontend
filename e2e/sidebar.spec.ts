@@ -96,7 +96,7 @@ test.describe("sidebar shell (AKK-680)", () => {
     const trigger = page.locator('button[aria-controls="dashboard-navigation"]');
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(Math.abs(((await aside(page).boundingBox())?.width ?? 0) - 288)).toBeLessThanOrEqual(1);
+    await expect.poll(async () => (await aside(page).boundingBox())?.width ?? 0, { timeout: 5000 }).toBeCloseTo(288, 0);
     await expect(page.getByTestId("dashboard-scrim")).toBeVisible();
   });
 

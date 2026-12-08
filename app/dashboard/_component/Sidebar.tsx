@@ -64,7 +64,8 @@ export default function DashboardSidebar() {
     const trigger = document.querySelector<HTMLElement>('button[aria-controls="dashboard-navigation"]');
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeBtnRef.current?.focus();
+    // Focus once the drawer is laid out and visible.
+    const raf = requestAnimationFrame(() => closeBtnRef.current?.focus());
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -89,6 +90,7 @@ export default function DashboardSidebar() {
     };
     document.addEventListener("keydown", onKey);
     return () => {
+      cancelAnimationFrame(raf);
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
       trigger?.focus();

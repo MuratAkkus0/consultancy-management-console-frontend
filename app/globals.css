@@ -1905,9 +1905,9 @@ html { scroll-padding-top: 72px; }
     max-width: 85vw;
     transform: translateX(-100%);
     visibility: hidden;
-    transition: transform 250ms cubic-bezier(.4, 0, .2, 1), visibility 250ms;
+    transition: transform 250ms cubic-bezier(.4, 0, .2, 1), visibility 0s linear 250ms;
 }
-.dashboard-navigation[data-open="true"] { transform: translateX(0); visibility: visible; }
+.dashboard-navigation[data-open="true"] { transform: translateX(0); visibility: visible; transition: transform 250ms cubic-bezier(.4, 0, .2, 1), visibility 0s; }
 @media (min-width: 768px) {
     .dashboard-navigation {
         position: sticky;
