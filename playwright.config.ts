@@ -1,0 +1,40 @@
+import { defineConfig, devices } from "playwright/test";
+
+const PORT = Number(process.env.E2E_PORT || 3200);
+const baseURL = process.env.E2E_BASE_URL || `http://localhost:${PORT}`;
+
+export default defineConfig({
+  testDir: "./e2e",
+  fullyParallel: true,
+  forbidOnly: Boolean(process.env.CI),
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 2 : undefined,
+  reporter: process.env.CI ? [["github"], ["list"]] : "list",
+  use: {
+    baseURL,
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
+  },
+  projects: [
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
+    },
+  ],
+  webServer: process.env.E2E_BASE_URL
+    ? undefined
+    : {
+        command: `npm run dev -- -p ${PORT}`,
+        url: baseURL,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+        env: {
+          NEXT_PUBLIC_SITE_URL: baseURL,
+          // Enables the real better-auth client so tests can intercept its
+          // session request. The proxy target is never reached: Playwright
+          // fulfils every /api request in the browser.
+          NEXT_PUBLIC_BACKEND_URL: "http://localhost:3999",
+          NEXT_PUBLIC_SITE_NAME: "Akkus Studio",
+        },
+      },
+});

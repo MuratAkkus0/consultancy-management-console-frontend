@@ -111,7 +111,7 @@ export default function DashboardSidebar() {
   // Sayfa boyutu değişince otomatik kapatma
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 768 && isOpen) {
+      if (window.innerWidth >= 768 && isOpen) {
         closeMenu();
       }
     };
@@ -138,6 +138,8 @@ export default function DashboardSidebar() {
       {!isMessagePage && <button
         onClick={openMenu}
         className="fixed top-4 left-4 z-50 md:hidden bg-white rounded-lg p-2 shadow-md hover:bg-gray-50 transition-colors"
+        aria-expanded={isOpen}
+        aria-controls="dashboard-navigation"
         aria-label="Menüyü Aç"
       >
         <Menu className="text-2xl text-gray-700" />
@@ -153,20 +155,21 @@ export default function DashboardSidebar() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 min-h-screen w-72 bg-white border-r border-gray-200 z-50 transform transition-transform duration-300 ease-in-out ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        } md:translate-x-0 md:static md:z-auto overflow-y-auto`}
+        id="dashboard-navigation"
+        className={`dashboard-navigation fixed inset-y-0 left-0 w-72 max-w-[85vw] z-50 transform transition-transform duration-300 ease-in-out ${
+          isOpen ? 'visible translate-x-0' : 'invisible -translate-x-full'
+        } md:visible md:translate-x-0 md:static md:z-auto md:grid md:w-full md:max-w-none md:grid-cols-[minmax(0,1fr)_auto] overflow-y-auto`}
       >
         {/* Sidebar Header */}
-        <div className="p-3 border-b border-gray-200">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4 md:px-8 xl:px-12">
           <Link href="/" className="flex items-center gap-2 no-underline">
-            <span className="px-2 text-2xl font-black tracking-tight text-primary-dark">
+            <span className="text-xl font-bold tracking-tight text-white">
               {SITE_NAME}
             </span>
           </Link>
           {!isPending && session && (
-            <div className="mt-2 px-1">
-              <span className="inline-flex items-center max-w-full px-3 py-1 bg-primary-soft text-brand-700 rounded-full text-xs font-medium truncate">
+            <div className="min-w-0">
+              <span className="inline-flex items-center max-w-full px-3 py-1 bg-white/10 text-emerald-50 rounded-md text-xs font-medium truncate">
                 {session.user.firstName} {session.user.lastName}
               </span>
             </div>
@@ -174,10 +177,10 @@ export default function DashboardSidebar() {
         </div>
 
         {/* Sidebar Navigation */}
-        <nav className="p-4">
+        <nav className="dashboard-navigation-links px-3 py-3 md:col-span-2 md:row-start-2 md:flex md:flex-wrap md:items-center md:gap-1 md:px-8 xl:px-12">
           {isPending && (
             <div className="flex items-center justify-center py-8">
-              <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-emerald-100 border-t-transparent rounded-full animate-spin" />
             </div>
           )}
           {!isPending && !isStudentNoConsultant && <>
@@ -188,33 +191,34 @@ export default function DashboardSidebar() {
                   key={item.key}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
+                  aria-current={isActive ? "page" : undefined}
                   className={`
-                    flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 mb-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
-                    ${isActive 
-                      ? 'bg-primary-soft text-primary'
-                      : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'
+                    flex min-h-11 items-center gap-2 rounded-md px-3 py-2 transition-colors
+                    ${isActive
+                      ? 'bg-emerald-100 text-emerald-950'
+                      : 'text-emerald-50 hover:bg-white/10'
                     }
                   `}
                 >
-                  <item.icon className="w-6 text-current" />
+                  <item.icon className="size-4 shrink-0 text-current" />
                   <span className="text-sm font-medium">{item.label ?? (item.translationNs === "kassenbuch" ? tKassenbuch("title") : item.translationNs === "applications" ? tApplications("title") : t(`sidebar.${item.key}`))}</span>
                 </Link>
               );
             })}
           </>}
           {!isPending && isStudentNoConsultant && (
-            <div className="py-8 text-center text-sm text-gray-400">
+            <div className="py-8 text-center text-sm text-emerald-50">
               Danışman atanması bekleniyor...
             </div>
           )}
         </nav>
 
         {/* Çıkış Butonu */}
-        <div className="mt-auto border-t border-gray-200 p-4">
+        <div className="px-3 pb-3 md:col-start-2 md:row-start-1 md:self-center md:py-2 md:pr-8 xl:pr-12">
           <button
             data-dashboard-logout
             onClick={handleLogout}
-            className="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 w-full text-red-500 hover:bg-red-50"
+            className="flex items-center gap-3 px-3 py-2 min-h-11 rounded-md transition-colors w-full text-emerald-50 hover:bg-white/10"
           >
             <LogOut className="w-6" />
             <span className="text-sm font-medium">{t("sidebar.logout")}</span>
@@ -223,12 +227,12 @@ export default function DashboardSidebar() {
 
         {/* Sidebar Widget (Opsiyonel) - Sadece danışmanı olan öğrenciler görebilir */}
         {role === "student" && !isStudentNoConsultant && (
-          <div className="sticky top-8 p-6 mt-8 border-t border-gray-100">
-            <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-100">
-              <h3 className="text-lg font-bold mb-3 pb-2 border-b-2 border-primary-light">
+          <div className="border-t border-white/15 px-5 py-3 md:col-span-2 md:px-8 xl:px-12">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h3 className="text-sm font-semibold text-white">
                 {t("quickTip")}
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-emerald-50">
                 {t("quickTipText")}
               </p>
             </div>

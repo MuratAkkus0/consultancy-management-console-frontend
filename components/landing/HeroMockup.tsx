@@ -25,10 +25,10 @@ export default function HeroMockup() {
   const docs = DEMO.docs;
 
   return (
-    <div className="relative mx-auto w-full max-w-[34rem] lg:max-w-none" aria-hidden>
+    <div className="relative mx-auto w-full max-w-3xl" aria-hidden>
       {/* Window */}
       <div
-        className="l-assemble relative overflow-hidden rounded-2xl bg-white text-slate-900 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.65)] ring-1 ring-white/20"
+        className="l-assemble relative overflow-hidden rounded-xl bg-white text-slate-900 shadow-elevated ring-1 ring-emerald-950/15"
         style={{ ["--d" as string]: "100ms" }}
       >
         <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-4 py-2.5">
@@ -41,17 +41,17 @@ export default function HeroMockup() {
           </span>
         </div>
 
-        <div className="grid grid-cols-[3.25rem_1fr] sm:grid-cols-[9.5rem_1fr]">
-          {/* Sidebar */}
-          <div className="border-r border-slate-100 bg-slate-50/70 p-2 sm:p-3">
+        <div className="min-w-0">
+          {/* Navigation */}
+          <div className="flex flex-wrap items-center justify-between gap-1 border-b border-emerald-900/10 bg-emerald-950 px-2 py-1 sm:justify-start sm:gap-3 sm:px-4">
             {nav.map((label, index) => {
               const Icon = NAV_ICONS[index] ?? FileText;
               const active = index === 2;
               return (
                 <div
                   key={label}
-                  className={`l-assemble mb-1 flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-medium ${
-                    active ? "bg-primary/10 text-primary-dark" : "text-slate-600"
+                  className={`l-assemble flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-medium ${
+                    active ? "bg-emerald-100 text-emerald-950" : "text-emerald-50"
                   }`}
                   style={{ ["--d" as string]: `${250 + index * 70}ms` }}
                 >

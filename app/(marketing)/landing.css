@@ -10,12 +10,12 @@
 
 @layer components {
   .landing {
-    --l-navy: var(--color-night);
+    --l-navy:#102f29;
     --l-navy-3: #1e293b;
     --l-ink: var(--color-night);
     --l-muted: #475569;
     --l-line: #e2e8f0;
-    --l-paper: #f8fafc;
+    --l-paper: #f3f7f3;
     --l-accent: var(--color-primary);
     --l-highlight: var(--color-brand-300);
     --l-highlight-light: var(--color-primary-light);
@@ -47,7 +47,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-primary-dark);
+    color: #166550;
   }
   .l-eyebrow::before {
     content: "";
@@ -71,18 +71,7 @@
   }
 
   .l-gradient-text {
-    background: linear-gradient(
-      100deg,
-      var(--l-highlight) 0%,
-      var(--l-highlight-light) 35%,
-      var(--color-brand-200) 65%,
-      var(--l-highlight) 100%
-    );
-    background-size: 250% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: l-shimmer 8s linear infinite;
+    color: #166550;
   }
 
   /* ---------- Buttons ---------- */
@@ -94,7 +83,7 @@
     gap: 0.5rem;
     min-height: 3rem;
     padding: 0.75rem 1.4rem;
-    border-radius: 999px;
+    border-radius: 0.625rem;
     font-weight: 600;
     font-size: 0.975rem;
     text-decoration: none;
@@ -114,8 +103,8 @@
   }
   .l-btn-primary {
     color: #fff;
-    background: linear-gradient(135deg, var(--l-accent), var(--color-primary-dark));
-    box-shadow: 0 10px 30px -10px rgb(var(--color-primary-rgb) / 0.7);
+    background: #166550;
+    box-shadow: 0 10px 30px -10px rgb(25 117 94 / 0.7);
   }
   .l-btn-primary::after {
     content: "";
@@ -135,7 +124,7 @@
     transform: translateX(120%);
   }
   .l-btn-primary:hover {
-    box-shadow: 0 16px 40px -12px rgb(var(--color-primary-rgb) / 0.85);
+    box-shadow: 0 16px 40px -12px rgb(25 117 94 / 0.85);
   }
   .l-btn-ghost-dark {
     color: #fff;
@@ -163,18 +152,6 @@
   }
 
   /* ---------- Header ---------- */
-  .l-header {
-    transition:
-      background-color 0.3s var(--l-ease),
-      box-shadow 0.3s var(--l-ease),
-      color 0.3s var(--l-ease);
-  }
-  .l-header[data-solid="true"] {
-    background: rgb(255 255 255 / 0.88);
-    backdrop-filter: saturate(1.6) blur(14px);
-    -webkit-backdrop-filter: saturate(1.6) blur(14px);
-    box-shadow: 0 1px 0 rgb(15 23 42 / 0.08);
-  }
   .l-navlink {
     position: relative;
     padding: 0.25rem 0;
@@ -200,54 +177,18 @@
   /* ---------- Hero ---------- */
   .l-hero {
     position: relative;
-    color: #fff;
-    background:
-      radial-gradient(120% 80% at 50% -10%, var(--l-navy-3) 0%, transparent 60%),
-      var(--l-navy);
+    color: var(--l-ink);
+    background: var(--l-paper);
+    border-bottom: 1px solid var(--l-line);
     isolation: isolate;
   }
   .l-hero-grid {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image:
-      linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
-  }
-  .l-aurora {
-    position: absolute;
-    z-index: -1;
-    border-radius: 999px;
-    filter: blur(70px);
-    opacity: 0.55;
-    will-change: transform;
-  }
-  .l-aurora-1 {
-    width: 32rem;
-    height: 32rem;
-    top: -10rem;
-    left: -8rem;
-    background: radial-gradient(circle, rgb(var(--color-primary-rgb) / 0.7), transparent 65%);
-    animation: l-drift-1 18s var(--l-ease) infinite alternate;
-  }
-  .l-aurora-2 {
-    width: 36rem;
-    height: 36rem;
-    top: 6rem;
-    right: -12rem;
-    background: radial-gradient(circle, rgb(56 189 248 / 0.55), transparent 65%);
-    animation: l-drift-2 22s var(--l-ease) infinite alternate;
-  }
-  .l-aurora-3 {
-    width: 24rem;
-    height: 24rem;
-    bottom: -8rem;
-    left: 35%;
-    background: radial-gradient(circle, rgb(52 211 153 / 0.35), transparent 65%);
-    animation: l-drift-1 26s var(--l-ease) infinite alternate-reverse;
+    background-image: radial-gradient(rgb(22 101 80 / 0.22) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse at center bottom, #000, transparent 72%);
   }
   .l-hero-fade {
     animation: l-fade-up 0.9s var(--l-ease) both;
