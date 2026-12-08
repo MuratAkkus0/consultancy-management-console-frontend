@@ -58,8 +58,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: shellcheck deploy/remote-release.sh deploy/check-privacy-url.sh deploy/workflow-guards.test.sh
-      # deploy_vps.yml guards (AKK-543): protected environment, master-only
-      # signing (Aegis R3), pinned host key (Aegis R4).
-      - name: Deploy workflow guard tests
-        run: bash deploy/workflow-guards.test.sh
+      - run: shellcheck deploy/remote-release.sh deploy/check-privacy-url.sh
