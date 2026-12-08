@@ -123,14 +123,58 @@
   },
   "agb": {
     "header": {
-      "badge": "Nutzungsbedingungen",
-      "title": "Nutzungsbedingungen",
-      "subtitle": "Nutzungsbedingungen"
+      "badge": "Kullanım koşulları",
+      "title": "Genel İşlem Koşulları",
+      "subtitle": "Aralık 2026 itibarıyla"
     },
     "sections": [
       {
-        "title": "Kuruma özel metin",
-        "content": "Bu sayfanın içeriği kurulum sırasında kurum tarafından sağlanır."
+        "title": "1. Kapsam",
+        "content": "Bu Genel İşlem Koşulları, {{siteName}} (Helmsweg 30, 21073 Hamburg, Almanya; bundan sonra „Sağlayıcı“) tarafından sunulan web tabanlı danışmanlık platformunun kullanımı için geçerlidir. Yalnızca Alman Medeni Kanunu § 14 anlamında girişimcilere (B2B) yöneliktir. Müşterinin çelişen veya farklı koşulları, ancak Sağlayıcı bunları açıkça yazılı olarak kabul ettiyse geçerlidir."
+      },
+      {
+        "title": "2. Hizmetin konusu",
+        "content": "Sağlayıcı, müşteriye internet üzerinden danışmanlık süreçlerinin (ör. müşteri hesapları, belgeler, mesajlar, faturalar) yönetimi için bir hizmet olarak yazılım platformu sunar. İşlevlerin kesin kapsamı ilgili teklif veya hizmet tanımından anlaşılır. Sağlayıcı, kararlaştırılan temel işlevler korunduğu ve değişiklik müşteri için makul olduğu sürece platformu geliştirebilir ve değiştirebilir."
+      },
+      {
+        "title": "3. Sözleşmenin kurulması ve hesap",
+        "content": "Sözleşme, müşterinin Sağlayıcı'nın teklifini yazılı olarak kabul etmesiyle veya müşteri hesabının etkinleştirilmesiyle kurulur. Müşteri, kayıt sırasında doğru bilgi vermek ve bunları güncel tutmakla yükümlüdür. Erişim bilgileri gizli tutulmalı ve üçüncü kişilerin erişiminden korunmalıdır. Müşteri, hesabı altında yapılan işlemlerden, kusurlu olduğu ölçüde sorumludur."
+      },
+      {
+        "title": "4. Müşterinin yükümlülükleri",
+        "content": "Müşteri platformu yalnızca yürürlükteki yasalar ve bu koşullar çerçevesinde kullanır. Özellikle şunlar yasaktır:\n- hukuka aykırı veya zararlı içeriklerin (ör. kötü amaçlı yazılım) yüklenmesi,\n- platformun işleyişini veya güvenliğini bozan eylemler,\n- erişim bilgilerinin yetkisiz paylaşılması.\nMüşteri, eklediği içeriklerden ve bunların hukuka uygunluğundan sorumludur."
+      },
+      {
+        "title": "5. Erişilebilirlik ve bakım",
+        "content": "Sağlayıcı, platformun yüksek erişilebilirliği için çaba gösterir. Bakım çalışmaları kısa süreli kısıtlamalara yol açabilir ve mümkün olduğunda önceden duyurulur. Somut erişilebilirlik taahhütleri ayrı bir yazılı anlaşma gerektirir."
+      },
+      {
+        "title": "6. Ücret ve ödeme",
+        "content": "Ücret, kararlaştırılan ilgili teklife göre belirlenir. Faturalar elektronik olarak düzenlenir. Ödeme süreleri ve yöntemleri teklif veya faturadan anlaşılır. Aksi belirtilmedikçe tüm fiyatlara yasal katma değer vergisi dahil değildir."
+      },
+      {
+        "title": "7. Kullanım hakları ve müşteri içerikleri",
+        "content": "Sağlayıcı, müşteriye sözleşme süresi boyunca platformu amacına uygun kullanmak için münhasır olmayan, devredilemez bir hak tanır. Platformdaki tüm haklar Sağlayıcı'da kalır. Müşterinin eklediği içerikler müşteride kalır; Sağlayıcı bunları yalnızca hizmetin sunulması için gerekli olduğu ölçüde işleyebilir."
+      },
+      {
+        "title": "8. Veri koruma",
+        "content": "Kişisel verilerin işlenmesine ilişkin bilgiler gizlilik politikasında yer alır. Sağlayıcı kişisel verileri müşteri adına işlerse, taraflar GDPR m. 28 uyarınca bir veri işleme sözleşmesi akdeder."
+      },
+      {
+        "title": "9. Sorumluluk",
+        "content": "Sağlayıcı; kasıt ve ağır ihmal hâllerinde, yaşam, beden veya sağlığa zarar hâllerinde ve Ürün Sorumluluğu Kanunu'nun emredici hükümleri uyarınca sınırsız sorumludur. Bunun dışında, bireysel sözleşmede aksi kararlaştırılmadıkça yasal sorumluluk kuralları geçerlidir."
+      },
+      {
+        "title": "10. Süre ve fesih",
+        "content": "Süre ve fesih ihbar süreleri ilgili teklife göre belirlenir. Haklı nedenle olağanüstü fesih hakkı saklıdır. Fesih bildirimleri yazılı olmalıdır. Sözleşme sona erdikten sonra müşteri verilerini yaygın bir formatta talep edebilir; ardından yasal saklama yükümlülükleri yoksa Sağlayıcı verileri siler."
+      },
+      {
+        "title": "11. Koşullarda değişiklik",
+        "content": "Sağlayıcı bu koşulları ileriye dönük olarak değiştirebilir. Değişiklikler müşteriye yazılı olarak bildirilir. Müşteri, ulaşmasından itibaren dört hafta içinde itiraz etmezse ve Sağlayıcı bildirimde bu sonuca dikkat çekmişse değişiklikler onaylanmış sayılır."
+      },
+      {
+        "title": "12. Son hükümler",
+        "content": "Birleşmiş Milletler Mal Satımı Sözleşmesi hariç olmak üzere Almanya Federal Cumhuriyeti hukuku uygulanır. Müşteri tacir, kamu hukuku tüzel kişisi veya kamu hukuku özel malvarlığı ise yetkili mahkeme Hamburg'dur. Bu koşulların bir hükmü geçersiz olursa diğer hükümlerin geçerliliği etkilenmez.\n\nİletişim: murat.akkus@mail.akkusstudio.com"
       }
     ]
   },
@@ -1295,7 +1339,7 @@
     }
   },
   "landing": {
-    "brand": "Akkus Studio",
+    "brand": "{{siteName}}",
     "productName": "Yönetim Platformu",
     "meta": {
       "title": "Eğitim Danışmanlıkları için Yönetim Platformu | Akkus Studio",
@@ -1575,7 +1619,7 @@
       "datenschutz": "Gizlilik (Datenschutz)",
       "agb": "Şartlar (AGB)",
       "language": "Dil",
-      "copyright": "© 2026 Akkus Studio · Helmsweg 30, 21073 Hamburg"
+      "copyright": "© 2026 {{siteName}} · Helmsweg 30, 21073 Hamburg"
     }
   },
   "formErrors": {
@@ -1604,5 +1648,10 @@
       "invalid_format": "Bu değerin biçimi geçersiz.",
       "invalid": "Bu değer geçersiz."
     }
+  },
+  "onboardingSuccess": {
+    "title": "Başvurunuz Alındı",
+    "description": "Ön görüşme formunuz başarıyla iletilmiştir. En kısa sürede sizinle iletişime geçeceğiz.",
+    "backHome": "Ana Sayfaya Dön"
   }
 }

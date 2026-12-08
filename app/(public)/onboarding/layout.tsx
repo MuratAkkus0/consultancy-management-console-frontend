@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 export default function OnboardingLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  return <ProvideSections sections={["onboarding"]}>{children}</ProvideSections>;
+  return <ProvideSections sections={["onboarding", "onboardingSuccess"]}>{children}</ProvideSections>;
 }

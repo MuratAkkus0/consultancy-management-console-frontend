@@ -123,14 +123,58 @@
   },
   "agb": {
     "header": {
-      "badge": "Nutzungsbedingungen",
-      "title": "Nutzungsbedingungen",
-      "subtitle": "Nutzungsbedingungen"
+      "badge": "Terms of use",
+      "title": "General Terms and Conditions",
+      "subtitle": "As of December 2026"
     },
     "sections": [
       {
-        "title": "Organisation-specific text",
-        "content": "The content of this page is supplied by the organisation during setup."
+        "title": "1. Scope",
+        "content": "These General Terms and Conditions apply to the use of the web-based consultancy platform of {{siteName}}, Helmsweg 30, 21073 Hamburg, Germany (the “Provider”). They are addressed exclusively to businesses within the meaning of § 14 of the German Civil Code (B2B). Conflicting or deviating terms of the customer apply only if the Provider has expressly agreed to them in text form."
+      },
+      {
+        "title": "2. Services",
+        "content": "The Provider makes available to the customer, over the internet, a software-as-a-service platform for managing consultancy cases (e.g. customer accounts, documents, messages, invoices). The exact scope of functions follows from the respective offer or service description. The Provider may further develop and change the platform as long as the agreed core functions are retained and the change is reasonable for the customer."
+      },
+      {
+        "title": "3. Contract and account",
+        "content": "The contract is concluded when the customer accepts the Provider's offer in text form or when the customer account is activated. The customer must provide truthful information at registration and keep it up to date. Access credentials must be kept secret and protected from third parties. The customer is responsible for actions taken under their account to the extent they are accountable for them."
+      },
+      {
+        "title": "4. Customer obligations",
+        "content": "The customer uses the platform only within the applicable laws and these terms. In particular, the following is prohibited:\n- uploading unlawful or harmful content (e.g. malware),\n- actions that impair the operation or security of the platform,\n- unauthorised sharing of access credentials.\nThe customer is responsible for the content they provide and its lawfulness."
+      },
+      {
+        "title": "5. Availability and maintenance",
+        "content": "The Provider strives for high availability of the platform. Maintenance work may cause brief restrictions and will be announced in advance where possible. Specific availability commitments require a separate written agreement."
+      },
+      {
+        "title": "6. Fees and payment",
+        "content": "Fees follow the respective agreed offer. Invoices are issued electronically. Payment terms and methods follow from the offer or the invoice. Unless stated otherwise, all prices are exclusive of statutory value added tax."
+      },
+      {
+        "title": "7. Usage rights and customer content",
+        "content": "For the duration of the contract the Provider grants the customer a non-exclusive, non-transferable right to use the platform as intended. All rights in the platform remain with the Provider. Content provided by the customer remains with the customer; the Provider may process it only as necessary to provide the service."
+      },
+      {
+        "title": "8. Data protection",
+        "content": "Information on the processing of personal data is provided in the privacy policy. Where the Provider processes personal data on behalf of the customer, the parties conclude a data processing agreement under Art. 28 GDPR."
+      },
+      {
+        "title": "9. Liability",
+        "content": "The Provider is liable without limitation for intent and gross negligence, for injury to life, body or health, and under the mandatory provisions of the Product Liability Act. In all other respects the statutory liability rules apply unless the individual contract provides otherwise."
+      },
+      {
+        "title": "10. Term and termination",
+        "content": "Term and notice periods follow the respective offer. The right to terminate for good cause remains unaffected. Notices of termination must be in text form. After the contract ends, the customer may request their data in a common format; the Provider then deletes the data unless statutory retention obligations apply."
+      },
+      {
+        "title": "11. Changes to these terms",
+        "content": "The Provider may change these terms with effect for the future. Changes are communicated to the customer in text form. They are deemed approved if the customer does not object within four weeks of receipt and the Provider has pointed out this consequence in the notice."
+      },
+      {
+        "title": "12. Final provisions",
+        "content": "The law of the Federal Republic of Germany applies, excluding the UN Convention on Contracts for the International Sale of Goods. If the customer is a merchant, a legal entity under public law or a special fund under public law, the place of jurisdiction is Hamburg. If a provision of these terms is invalid, the validity of the remaining provisions is unaffected.\n\nContact: murat.akkus@mail.akkusstudio.com"
       }
     ]
   },
@@ -1295,7 +1339,7 @@
     }
   },
   "landing": {
-    "brand": "Akkus Studio",
+    "brand": "{{siteName}}",
     "productName": "Consultancy Platform",
     "meta": {
       "title": "Consultancy Platform for Study-Abroad Agencies | Akkus Studio",
@@ -1575,7 +1619,7 @@
       "datenschutz": "Privacy",
       "agb": "Terms",
       "language": "Language",
-      "copyright": "© 2026 Akkus Studio · Helmsweg 30, 21073 Hamburg"
+      "copyright": "© 2026 {{siteName}} · Helmsweg 30, 21073 Hamburg"
     }
   },
   "formErrors": {
@@ -1604,5 +1648,10 @@
       "invalid_format": "This value has an invalid format.",
       "invalid": "This value is invalid."
     }
+  },
+  "onboardingSuccess": {
+    "title": "Your request has been received",
+    "description": "Your pre-consultation form has been submitted successfully. We will get in touch with you as soon as possible.",
+    "backHome": "Back to home"
   }
 }

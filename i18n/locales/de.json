@@ -124,13 +124,57 @@
   "agb": {
     "header": {
       "badge": "Nutzungsbedingungen",
-      "title": "Nutzungsbedingungen",
-      "subtitle": "Nutzungsbedingungen"
+      "title": "Allgemeine Geschäftsbedingungen",
+      "subtitle": "Stand: Dezember 2026"
     },
     "sections": [
       {
-        "title": "Organisationsspezifischer Text",
-        "content": "Der Inhalt dieser Seite wird bei der Einrichtung von der Organisation bereitgestellt."
+        "title": "1. Geltungsbereich",
+        "content": "Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für die Nutzung der webbasierten Beratungsplattform von {{siteName}}, Helmsweg 30, 21073 Hamburg, Deutschland (nachfolgend „Anbieter“). Sie richten sich ausschließlich an Unternehmer im Sinne des § 14 BGB (B2B). Abweichende oder entgegenstehende Bedingungen des Kunden gelten nur, wenn der Anbieter ihnen ausdrücklich in Textform zugestimmt hat."
+      },
+      {
+        "title": "2. Leistungsgegenstand",
+        "content": "Der Anbieter stellt dem Kunden eine Software-as-a-Service-Plattform zur Verwaltung von Beratungsvorgängen (z. B. Kundenkonten, Dokumente, Nachrichten, Rechnungen) über das Internet bereit. Der genaue Funktionsumfang ergibt sich aus dem jeweiligen Angebot bzw. der Leistungsbeschreibung. Der Anbieter ist berechtigt, die Plattform weiterzuentwickeln und zu ändern, soweit die vereinbarten Kernfunktionen erhalten bleiben und die Änderung für den Kunden zumutbar ist."
+      },
+      {
+        "title": "3. Vertragsschluss und Konto",
+        "content": "Der Vertrag kommt durch Annahme des Angebots des Anbieters durch den Kunden in Textform oder durch die Freischaltung des Kundenkontos zustande. Der Kunde ist verpflichtet, bei der Registrierung wahrheitsgemäße Angaben zu machen und diese aktuell zu halten. Zugangsdaten sind geheim zu halten und vor dem Zugriff Dritter zu schützen. Der Kunde haftet für Handlungen, die unter seinem Konto vorgenommen werden, soweit er sie zu vertreten hat."
+      },
+      {
+        "title": "4. Pflichten des Kunden",
+        "content": "Der Kunde nutzt die Plattform nur im Rahmen der geltenden Gesetze und dieser AGB. Untersagt sind insbesondere:\n- das Hochladen rechtswidriger oder schädlicher Inhalte (z. B. Schadsoftware),\n- Handlungen, die den Betrieb oder die Sicherheit der Plattform beeinträchtigen,\n- die unbefugte Weitergabe von Zugangsdaten.\nFür die von ihm eingestellten Inhalte und deren Rechtmäßigkeit ist der Kunde verantwortlich."
+      },
+      {
+        "title": "5. Verfügbarkeit und Wartung",
+        "content": "Der Anbieter bemüht sich um eine hohe Verfügbarkeit der Plattform. Wartungsarbeiten können zu kurzzeitigen Einschränkungen führen und werden nach Möglichkeit vorab angekündigt. Konkrete Verfügbarkeitszusagen bedürfen einer gesonderten schriftlichen Vereinbarung."
+      },
+      {
+        "title": "6. Vergütung und Zahlung",
+        "content": "Die Vergütung richtet sich nach dem jeweils vereinbarten Angebot. Rechnungen werden elektronisch gestellt. Zahlungsfristen und -modalitäten ergeben sich aus dem Angebot bzw. der Rechnung. Alle Preise verstehen sich, soweit nicht anders angegeben, zuzüglich der gesetzlichen Umsatzsteuer."
+      },
+      {
+        "title": "7. Nutzungsrechte und Inhalte des Kunden",
+        "content": "Der Anbieter räumt dem Kunden für die Vertragslaufzeit ein einfaches, nicht übertragbares Recht ein, die Plattform bestimmungsgemäß zu nutzen. Alle Rechte an der Plattform verbleiben beim Anbieter. Die vom Kunden eingestellten Inhalte verbleiben beim Kunden; der Anbieter darf sie nur verarbeiten, soweit dies zur Erbringung der Leistung erforderlich ist."
+      },
+      {
+        "title": "8. Datenschutz",
+        "content": "Informationen zur Verarbeitung personenbezogener Daten enthält die Datenschutzerklärung. Soweit der Anbieter personenbezogene Daten im Auftrag des Kunden verarbeitet, schließen die Parteien einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO."
+      },
+      {
+        "title": "9. Haftung",
+        "content": "Der Anbieter haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei der Verletzung von Leben, Körper oder Gesundheit sowie nach den zwingenden Vorschriften des Produkthaftungsgesetzes. Im Übrigen gelten die gesetzlichen Haftungsregeln, soweit im Einzelvertrag nichts anderes vereinbart ist."
+      },
+      {
+        "title": "10. Laufzeit und Kündigung",
+        "content": "Laufzeit und Kündigungsfristen richten sich nach dem jeweiligen Angebot. Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt. Kündigungen bedürfen der Textform. Nach Vertragsende kann der Kunde seine Daten in einem gängigen Format anfordern; anschließend löscht der Anbieter die Daten, soweit keine gesetzlichen Aufbewahrungspflichten entgegenstehen."
+      },
+      {
+        "title": "11. Änderungen der AGB",
+        "content": "Der Anbieter kann diese AGB mit Wirkung für die Zukunft ändern. Änderungen werden dem Kunden in Textform mitgeteilt. Sie gelten als genehmigt, wenn der Kunde nicht innerhalb von vier Wochen nach Zugang widerspricht und der Anbieter auf diese Folge in der Mitteilung hingewiesen hat."
+      },
+      {
+        "title": "12. Schlussbestimmungen",
+        "content": "Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Ist der Kunde Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen, ist Gerichtsstand Hamburg. Sollte eine Bestimmung dieser AGB unwirksam sein, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt.\n\nKontakt: murat.akkus@mail.akkusstudio.com"
       }
     ]
   },
@@ -1295,7 +1339,7 @@
     }
   },
   "landing": {
-    "brand": "Akkus Studio",
+    "brand": "{{siteName}}",
     "productName": "Beratungsplattform",
     "meta": {
       "title": "Beratungsplattform für Studienberatungen | Akkus Studio",
@@ -1575,7 +1619,7 @@
       "datenschutz": "Datenschutz",
       "agb": "AGB",
       "language": "Sprache",
-      "copyright": "© 2026 Akkus Studio · Helmsweg 30, 21073 Hamburg"
+      "copyright": "© 2026 {{siteName}} · Helmsweg 30, 21073 Hamburg"
     }
   },
   "formErrors": {
@@ -1604,5 +1648,10 @@
       "invalid_format": "Dieser Wert hat ein ungültiges Format.",
       "invalid": "Dieser Wert ist ungültig."
     }
+  },
+  "onboardingSuccess": {
+    "title": "Ihre Anfrage ist eingegangen",
+    "description": "Ihr Vorgespräch-Formular wurde erfolgreich übermittelt. Wir melden uns so schnell wie möglich bei Ihnen.",
+    "backHome": "Zur Startseite"
   }
 }

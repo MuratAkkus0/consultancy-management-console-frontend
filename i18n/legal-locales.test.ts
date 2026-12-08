@@ -32,7 +32,7 @@ const CONTACT_EMAIL = "murat.akkus@mail.akkusstudio.com";
 
 type Section = { title: string; content: string };
 type LegalPage = { header: { badge: string; title: string; subtitle: string }; sections: Section[] };
-type Messages = { impressum: LegalPage; datenschutz: LegalPage };
+type Messages = { impressum: LegalPage; datenschutz: LegalPage; agb: LegalPage };
 
 const locales: Array<[string, Messages]> = [
   ["de", de],
@@ -40,7 +40,7 @@ const locales: Array<[string, Messages]> = [
   ["tr", tr],
 ];
 
-const pages = ["impressum", "datenschutz"] as const;
+const pages = ["impressum", "datenschutz", "agb"] as const;
 
 const pageTexts = (page: LegalPage) => [
   page.header.badge,
@@ -66,7 +66,8 @@ describe.each(pages)("%s locale fallback", (pageKey) => {
 
   it.each(locales)("names the controller, address and contact e-mail (%s)", (_locale, messages) => {
     const text = messages[pageKey].sections.map((s) => s.content).join("\n");
-    expect(text).toContain("Murat Akkus");
+    // The AGB name the operator through {{siteName}} instead of a person.
+    expect(text).toContain(pageKey === "agb" ? "{{siteName}}" : "Murat Akkus");
     expect(text).toContain("Helmsweg 30");
     expect(text).toContain("21073 Hamburg");
     expect(text).toContain(CONTACT_EMAIL);
@@ -161,5 +162,28 @@ describe("legal page titles", () => {
       expect(count(own, brand)).toBe(0);
       expect(count(`${own} | ${meta.title}`, brand)).toBe(1);
     }
+  });
+});
+
+describe("agb locale fallback (AKK-706)", () => {
+  it.each(locales)("is a real, non-trivial text with 12 numbered sections (%s)", (_locale, messages) => {
+    const { sections } = messages.agb;
+    expect(sections).toHaveLength(12);
+    sections.forEach(({ title }, i) => expect(title.startsWith(`${i + 1}. `)).toBe(true));
+    expect(sections.map((s) => s.content).join("").length).toBeGreaterThan(3000);
+  });
+});
+
+describe("single brand source (AKK-706)", () => {
+  it.each(locales)("landing brand and copyright derive from {{siteName}} (%s)", (_locale, messages) => {
+    const landing = (messages as unknown as { landing: { brand: string; footer: { copyright: string } } }).landing;
+    expect(landing.brand).toBe("{{siteName}}");
+    expect(landing.footer.copyright).toContain("{{siteName}}");
+  });
+
+  it.each(locales)("no locale text hard-codes a brand name (%s)", (_locale, messages) => {
+    const json = JSON.stringify(messages);
+    expect(json).not.toContain("Consultancy Console");
+    expect(json).not.toMatch(/Consultanti/i);
   });
 });
