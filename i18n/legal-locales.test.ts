@@ -70,7 +70,8 @@ describe.each(pages)("%s locale fallback", (pageKey) => {
     expect(text).toContain(pageKey === "agb" ? "{{siteName}}" : "Murat Akkus");
     expect(text).toContain("Helmsweg 30");
     expect(text).toContain("21073 Hamburg");
-    expect(text).toContain(CONTACT_EMAIL);
+    // Impressum and Datenschutz take the address from config (`{{contactEmail}}`).
+    expect(text).toContain(pageKey === "agb" ? CONTACT_EMAIL : "{{contactEmail}}");
   });
 
   it("has the same number of sections in every locale", () => {
@@ -80,10 +81,10 @@ describe.each(pages)("%s locale fallback", (pageKey) => {
 });
 
 describe("datenschutz locale fallback (AKK-383 rev10 Part A)", () => {
-  it("has the 13 sections of Part A, numbered in order, in every locale", () => {
+  it("has the 14 sections (Part A plus the B2B first-contact section), numbered in order, in every locale", () => {
     for (const [, messages] of locales) {
       const titles = messages.datenschutz.sections.map((s) => s.title);
-      expect(titles).toHaveLength(13);
+      expect(titles).toHaveLength(14);
       titles.forEach((title, i) => expect(title.startsWith(`${i + 1}. `)).toBe(true));
     }
   });
@@ -185,5 +186,32 @@ describe("single brand source (AKK-706)", () => {
     const json = JSON.stringify(messages);
     expect(json).not.toContain("Consultancy Console");
     expect(json).not.toMatch(/Consultanti/i);
+  });
+});
+
+describe("legal contact details and B2B first contact (AKK-748)", () => {
+  it.each(locales)("names the business, the MStV person and the reply time in the Impressum (%s)", (_l, messages) => {
+    const text = messages.impressum.sections.map((s) => s.content).join("\n");
+    expect(text).toContain("{{siteName}}");
+    expect(text).toContain("Murat Akkus");
+    expect(text).toContain("§ 18");
+    expect(text).toContain("MStV");
+    expect(text).toContain("{{contactUrl}}");
+    expect(text).toMatch(/1–2/);
+  });
+
+  it.each(locales)("names the controller and covers B2B first contact in the Datenschutz (%s)", (_l, messages) => {
+    const { sections } = messages.datenschutz;
+    expect(sections[0].content).toContain("{{siteName}}");
+    expect(sections[0].content).toContain("Murat Akkus");
+    const b2b = sections[12].content;
+    expect(b2b).toMatch(/Art\. 6 ?(Abs\. 1 lit\. f|\(1\) ?\(f\))/);
+    expect(b2b).toMatch(/Art\. 21 ?(Abs\. 2 und 4|\(2\) (ve|and) \(4\))/);
+    expect(b2b).toContain("{{contactEmail}}");
+  });
+
+  it.each(locales)("keeps the address out of the locale files (%s)", (_l, messages) => {
+    expect(JSON.stringify(messages.impressum)).not.toContain("@mail.akkusstudio.com");
+    expect(JSON.stringify(messages.datenschutz)).not.toContain("murat.akkus@");
   });
 });

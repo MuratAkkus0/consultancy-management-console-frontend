@@ -8,12 +8,16 @@ import { ContentBanner } from "./common";
 // with "- " become a bulleted list, lines starting with "1. ", "2. " … a numbered
 // list, consecutive lines starting with "|" a table (the
 // "|---|" separator row is skipped), `**bold**` and `` `code` `` are styled, and
-// email addresses become mailto links. A blank line ends a list. Everything is
+// email addresses become mailto links (wrapped in Cloudflare's `email_off`
+// markers so they stay readable text instead of being obfuscated) and
+// https:// URLs become links. A blank line ends a list. Everything is
 // rendered as React text nodes, never as HTML.
 
 const EMAIL = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
 const NUMBERED = /^\d+\. /;
-const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi;
+const URL_PART = /^https:\/\/[^\s<>"]+$/i;
+const INLINE =
+  /(\*\*[^*]+\*\*|`[^`]+`|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|https:\/\/[^\s<>"]*[^\s<>".,;:)])/gi;
 
 function renderInline(text: string): ReactNode[] {
   return text.split(INLINE).map((part, i) => {
@@ -24,7 +28,12 @@ function renderInline(text: string): ReactNode[] {
       return <code key={i} className="rounded bg-line/40 px-1 text-[0.9em]">{part.slice(1, -1)}</code>;
     }
     if (EMAIL.test(part)) {
-      return <a key={i} href={`mailto:${part}`} className="underline underline-offset-2">{part}</a>;
+      // EMAIL only admits [A-Z0-9._%+-@], so the string is safe as markup.
+      const html = `<!--email_off--><a href="mailto:${part}" class="underline underline-offset-2">${part}</a><!--/email_off-->`;
+      return <span key={i} dangerouslySetInnerHTML={{ __html: html }} />;
+    }
+    if (URL_PART.test(part)) {
+      return <a key={i} href={part} className="underline underline-offset-2">{part}</a>;
     }
     return part;
   });

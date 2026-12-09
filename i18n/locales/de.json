@@ -44,11 +44,15 @@
     "sections": [
       {
         "title": "Angaben gemäß § 5 DDG",
-        "content": "Murat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland"
+        "content": "{{siteName}} (Inhaber: Murat Akkus)\nHelmsweg 30\n21073 Hamburg\nDeutschland"
       },
       {
         "title": "Kontakt",
-        "content": "E-Mail: murat.akkus@mail.akkusstudio.com"
+        "content": "E-Mail: {{contactEmail}}\nKontaktformular: {{contactUrl}}\nAntwort innerhalb von 1–2 Werktagen."
+      },
+      {
+        "title": "Inhaltlich verantwortlich",
+        "content": "Verantwortlich i. S. d. § 18 Abs. 2 MStV: Murat Akkus, Anschrift wie oben"
       },
       {
         "title": "Tätigkeitsbereich",
@@ -69,7 +73,7 @@
     "sections": [
       {
         "title": "1. Verantwortlicher",
-        "content": "Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:\n\nMurat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland\nE-Mail: murat.akkus@mail.akkusstudio.com\n\nFür Fragen zum Datenschutz und zur Ausübung Ihrer Rechte erreichen Sie uns unter dieser Adresse. Ein Datenschutzbeauftragter ist nach Art. 37 DSGVO und § 38 BDSG nicht benannt, da die gesetzlichen Voraussetzungen nicht vorliegen."
+        "content": "Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist:\n\n{{siteName}} (Inhaber: Murat Akkus)\nHelmsweg 30\n21073 Hamburg\nDeutschland\nE-Mail: {{contactEmail}}\n\nFür Fragen zum Datenschutz und zur Ausübung Ihrer Rechte erreichen Sie uns unter dieser Adresse. Ein Datenschutzbeauftragter ist nach Art. 37 DSGVO und § 38 BDSG nicht benannt, da die gesetzlichen Voraussetzungen nicht vorliegen."
       },
       {
         "title": "2. Überblick",
@@ -109,14 +113,18 @@
       },
       {
         "title": "11. Ihre Rechte",
-        "content": "Sie haben das Recht auf\n- Auskunft über Ihre bei uns gespeicherten Daten (Art. 15 DSGVO),\n- Berichtigung unrichtiger Daten (Art. 16 DSGVO),\n- Löschung (Art. 17 DSGVO),\n- Einschränkung der Verarbeitung (Art. 18 DSGVO),\n- Datenübertragbarkeit (Art. 20 DSGVO),\n- Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO).\n\n**Widerspruchsrecht (Art. 21 DSGVO):** Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch einlegen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.\n\nZur Ausübung Ihrer Rechte genügt eine E-Mail an murat.akkus@mail.akkusstudio.com."
+        "content": "Sie haben das Recht auf\n- Auskunft über Ihre bei uns gespeicherten Daten (Art. 15 DSGVO),\n- Berichtigung unrichtiger Daten (Art. 16 DSGVO),\n- Löschung (Art. 17 DSGVO),\n- Einschränkung der Verarbeitung (Art. 18 DSGVO),\n- Datenübertragbarkeit (Art. 20 DSGVO),\n- Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO).\n\n**Widerspruchsrecht (Art. 21 DSGVO):** Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch einlegen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.\n\nZur Ausübung Ihrer Rechte genügt eine E-Mail an {{contactEmail}}."
       },
       {
         "title": "12. Beschwerderecht",
         "content": "Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Für uns zuständig ist:\n\nDer Hamburgische Beauftragte für Datenschutz und Informationsfreiheit (HmbBfDI)\nLudwig-Erhard-Straße 22, 7. OG\n20459 Hamburg\nhttps://datenschutz-hamburg.de"
       },
       {
-        "title": "13. Änderungen",
+        "title": "13. Erstkontakt per E-Mail (B2B)",
+        "content": "Wir nehmen per E-Mail Erstkontakt zu Unternehmen auf, um unser Angebot vorzustellen. Verarbeitet werden Name, geschäftliche E-Mail-Adresse, Funktion und Unternehmen der angesprochenen Person.\n\n- **Rechtsgrundlage:** Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist die Anbahnung geschäftlicher Kontakte zu Unternehmen (B2B).\n- **Datenquelle:** Die Angaben stammen aus der öffentlich zugänglichen Website des jeweiligen Unternehmens (z. B. Impressum oder Kontaktseite). Wir erheben sie nicht bei Ihnen persönlich.\n- **Empfänger:** Der Versand erfolgt über unsere Dienstleister für E-Mail (siehe Abschnitt 8).\n- **Widerspruch:** Sie können der Verarbeitung Ihrer Daten für Zwecke der Direktwerbung jederzeit ohne Angabe von Gründen widersprechen (Art. 21 Abs. 2 und 4 DSGVO). Eine E-Mail an {{contactEmail}} genügt. Wir stellen die Ansprache dann ein und vermerken Ihre Adresse, damit Sie keine weitere Nachricht von uns erhalten."
+      },
+      {
+        "title": "14. Änderungen",
         "content": "Wir passen diese Datenschutzerklärung an, wenn sich die Website oder unsere Dienstleister ändern. Es gilt die jeweils hier veröffentlichte Fassung."
       }
     ]
