@@ -9,7 +9,7 @@ const value = (input: string | undefined, fallback = ""): string =>
 
 // NEXT_PUBLIC_* must be read as literal property accesses, otherwise Next.js
 // cannot inline them into the client bundle.
-export const SITE_NAME = value(process.env.NEXT_PUBLIC_SITE_NAME, "Consultancy Console");
+export const SITE_NAME = value(process.env.NEXT_PUBLIC_SITE_NAME, "Akkus Studio");
 
 export const SITE_URL = value(
   process.env.NEXT_PUBLIC_SITE_URL,
@@ -79,3 +79,17 @@ export const CONTACT_EMAIL = ORGANIZATION.email;
 
 /** Subject line of the demo request e-mail (AKK-332 `landing-content` §2). */
 export const DEMO_MAIL_SUBJECT = "Demo-Anfrage: Beratungsplattform";
+
+/**
+ * Contact address shown in the Impressum and Datenschutz texts (`{{contactEmail}}`
+ * in the locale files). Set `NEXT_PUBLIC_LEGAL_EMAIL` (e.g. to the role inbox)
+ * to change it without a code change; otherwise the organisation e-mail, then
+ * the address that was already published on the live legal pages.
+ */
+export const LEGAL_CONTACT_EMAIL = value(
+  process.env.NEXT_PUBLIC_LEGAL_EMAIL,
+  ORGANIZATION.email || "murat.akkus@mail.akkusstudio.com",
+);
+
+/** Absolute URL of the contact page, shown in the Impressum (`{{contactUrl}}`). */
+export const LEGAL_CONTACT_URL = `${PUBLIC_SITE_URL}/contact`;

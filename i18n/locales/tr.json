@@ -44,11 +44,15 @@
     "sections": [
       {
         "title": "§ 5 DDG uyarınca bilgiler",
-        "content": "Murat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland"
+        "content": "{{siteName}} (İşletme sahibi: Murat Akkus)\nHelmsweg 30\n21073 Hamburg\nDeutschland"
       },
       {
         "title": "İletişim",
-        "content": "E-posta: murat.akkus@mail.akkusstudio.com"
+        "content": "E-posta: {{contactEmail}}\nİletişim formu: {{contactUrl}}\n1–2 iş günü içinde yanıt."
+      },
+      {
+        "title": "İçerikten sorumlu",
+        "content": "§ 18 Abs. 2 MStV uyarınca sorumlu: Murat Akkus, adres yukarıdaki gibi"
       },
       {
         "title": "Faaliyet alanı",
@@ -69,7 +73,7 @@
     "sections": [
       {
         "title": "1. Veri sorumlusu",
-        "content": "Bu web sitesinde kişisel verilerin işlenmesinden sorumlu olan:\n\nMurat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland\nE-posta: murat.akkus@mail.akkusstudio.com\n\nVeri koruma ile ilgili sorularınız ve haklarınızı kullanmak için bize bu adresten ulaşabilirsiniz. Yasal koşullar oluşmadığından Art. 37 GDPR (DSGVO) ve § 38 BDSG uyarınca bir veri koruma görevlisi atanmamıştır."
+        "content": "Bu web sitesinde kişisel verilerin işlenmesinden sorumlu olan:\n\n{{siteName}} (İşletme sahibi: Murat Akkus)\nHelmsweg 30\n21073 Hamburg\nDeutschland\nE-posta: {{contactEmail}}\n\nVeri koruma ile ilgili sorularınız ve haklarınızı kullanmak için bize bu adresten ulaşabilirsiniz. Yasal koşullar oluşmadığından Art. 37 GDPR (DSGVO) ve § 38 BDSG uyarınca bir veri koruma görevlisi atanmamıştır."
       },
       {
         "title": "2. Genel bakış",
@@ -109,14 +113,18 @@
       },
       {
         "title": "11. Haklarınız",
-        "content": "Şu haklara sahipsiniz:\n- tarafımızca saklanan verileriniz hakkında bilgi alma (Art. 15 GDPR),\n- yanlış verilerin düzeltilmesi (Art. 16 GDPR),\n- silme (Art. 17 GDPR),\n- işlemenin kısıtlanması (Art. 18 GDPR),\n- veri taşınabilirliği (Art. 20 GDPR),\n- verdiğiniz onayı ileriye dönük olarak geri çekme (Art. 7 (3) GDPR).\n\n**İtiraz hakkı (Art. 21 GDPR):** Verileri Art. 6 (1) (f) GDPR'ye dayanarak işlediğimiz ölçüde, özel durumunuzdan kaynaklanan nedenlerle istediğiniz zaman itiraz edebilirsiniz. Bu durumda verileri artık işlemeyiz; ancak menfaatlerinize üstün gelen zorlayıcı ve korunmaya değer gerekçeler kanıtlayabilirsek veya işleme hukuki taleplerin ileri sürülmesi, kullanılması ya da savunulması amacına hizmet ediyorsa işleme devam edebilir.\n\nHaklarınızı kullanmak için murat.akkus@mail.akkusstudio.com adresine bir e-posta göndermeniz yeterlidir."
+        "content": "Şu haklara sahipsiniz:\n- tarafımızca saklanan verileriniz hakkında bilgi alma (Art. 15 GDPR),\n- yanlış verilerin düzeltilmesi (Art. 16 GDPR),\n- silme (Art. 17 GDPR),\n- işlemenin kısıtlanması (Art. 18 GDPR),\n- veri taşınabilirliği (Art. 20 GDPR),\n- verdiğiniz onayı ileriye dönük olarak geri çekme (Art. 7 (3) GDPR).\n\n**İtiraz hakkı (Art. 21 GDPR):** Verileri Art. 6 (1) (f) GDPR'ye dayanarak işlediğimiz ölçüde, özel durumunuzdan kaynaklanan nedenlerle istediğiniz zaman itiraz edebilirsiniz. Bu durumda verileri artık işlemeyiz; ancak menfaatlerinize üstün gelen zorlayıcı ve korunmaya değer gerekçeler kanıtlayabilirsek veya işleme hukuki taleplerin ileri sürülmesi, kullanılması ya da savunulması amacına hizmet ediyorsa işleme devam edebilir.\n\nHaklarınızı kullanmak için {{contactEmail}} adresine bir e-posta göndermeniz yeterlidir."
       },
       {
         "title": "12. Şikâyet hakkı",
         "content": "Bir veri koruma denetim makamına şikâyette bulunma hakkına sahipsiniz (Art. 77 GDPR). Bizim için yetkili makam:\n\nDer Hamburgische Beauftragte für Datenschutz und Informationsfreiheit (HmbBfDI)\nLudwig-Erhard-Straße 22, 7. OG\n20459 Hamburg\nhttps://datenschutz-hamburg.de"
       },
       {
-        "title": "13. Değişiklikler",
+        "title": "13. E-posta ile ilk iletişim (B2B)",
+        "content": "Teklifimizi tanıtmak için şirketlerle e-posta yoluyla ilk kez iletişime geçebiliriz. İletişime geçilen kişinin adı, iş e-posta adresi, görevi ve şirketi işlenir.\n\n- **Hukuki dayanak:** Art. 6 (1) (f) GDPR; meşru menfaatimiz şirketlerle ticari bağlantı kurmaktır (B2B).\n- **Veri kaynağı:** Bilgiler ilgili şirketin kamuya açık kendi web sitesinden (ör. künye veya iletişim sayfası) alınır. Bunları sizden bizzat toplamayız.\n- **Alıcılar:** E-postalar e-posta hizmet sağlayıcılarımız üzerinden gönderilir (bkz. Bölüm 8).\n- **İtiraz hakkı:** Verilerinizin doğrudan pazarlama amacıyla işlenmesine gerekçe göstermeden her zaman itiraz edebilirsiniz (Art. 21 (2) ve (4) GDPR). {{contactEmail}} adresine bir e-posta yeterlidir. Bunun üzerine size ulaşmayı bırakır ve adresinizi, bizden başka mesaj almamanız için not ederiz."
+      },
+      {
+        "title": "14. Değişiklikler",
         "content": "Web sitesi veya hizmet sağlayıcılarımız değiştiğinde bu gizlilik politikasını güncelleriz. Burada yayımlanan güncel sürüm geçerlidir."
       }
     ]

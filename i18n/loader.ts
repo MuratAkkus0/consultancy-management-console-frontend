@@ -1,18 +1,22 @@
 import { cache } from "react";
 import type { Dictionary } from "./types";
 import type { Locale } from "./config";
-import { SITE_NAME } from "@/lib/site-config";
+import { LEGAL_CONTACT_EMAIL, LEGAL_CONTACT_URL, SITE_NAME } from "@/lib/site-config";
 import tr from "./locales/tr.json";
 import en from "./locales/en.json";
 import de from "./locales/de.json";
 
 /**
  * The locale files are shared by every installation, so they refer to the
- * organisation through `{{siteName}}` instead of naming one.
+ * organisation through `{{siteName}}` instead of naming one. The legal texts
+ * take their contact address and contact page the same way.
  */
 function withSiteName<T>(node: T): T {
   if (typeof node === "string") {
-    return node.replaceAll("{{siteName}}", SITE_NAME) as T;
+    return node
+      .replaceAll("{{siteName}}", SITE_NAME)
+      .replaceAll("{{contactEmail}}", LEGAL_CONTACT_EMAIL)
+      .replaceAll("{{contactUrl}}", LEGAL_CONTACT_URL) as T;
   }
   if (Array.isArray(node)) return node.map(withSiteName) as T;
   if (node !== null && typeof node === "object") {

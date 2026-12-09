@@ -44,11 +44,15 @@
     "sections": [
       {
         "title": "Information pursuant to § 5 DDG",
-        "content": "Murat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland"
+        "content": "{{siteName}} (Proprietor: Murat Akkus)\nHelmsweg 30\n21073 Hamburg\nDeutschland"
       },
       {
         "title": "Contact",
-        "content": "Email: murat.akkus@mail.akkusstudio.com"
+        "content": "Email: {{contactEmail}}\nContact form: {{contactUrl}}\nReply within 1–2 working days."
+      },
+      {
+        "title": "Responsible for content",
+        "content": "Responsible pursuant to § 18(2) MStV: Murat Akkus, address as above"
       },
       {
         "title": "Scope of activity",
@@ -69,7 +73,7 @@
     "sections": [
       {
         "title": "1. Controller",
-        "content": "The controller responsible for processing personal data on this website is:\n\nMurat Akkus\nHelmsweg 30\n21073 Hamburg\nDeutschland\nEmail: murat.akkus@mail.akkusstudio.com\n\nYou can reach us at this address with questions about data protection and to exercise your rights. No data protection officer has been appointed under Art. 37 GDPR and § 38 BDSG, because the legal requirements for doing so are not met."
+        "content": "The controller responsible for processing personal data on this website is:\n\n{{siteName}} (Proprietor: Murat Akkus)\nHelmsweg 30\n21073 Hamburg\nDeutschland\nEmail: {{contactEmail}}\n\nYou can reach us at this address with questions about data protection and to exercise your rights. No data protection officer has been appointed under Art. 37 GDPR and § 38 BDSG, because the legal requirements for doing so are not met."
       },
       {
         "title": "2. Overview",
@@ -109,14 +113,18 @@
       },
       {
         "title": "11. Your rights",
-        "content": "You have the following rights:\n- access to your data stored by us (Art. 15 GDPR),\n- rectification of inaccurate data (Art. 16 GDPR),\n- erasure (Art. 17 GDPR),\n- restriction of processing (Art. 18 GDPR),\n- data portability (Art. 20 GDPR),\n- withdrawal of consent you have given, with effect for the future (Art. 7(3) GDPR).\n\n**Right to object (Art. 21 GDPR):** Where we process data on the basis of Art. 6(1)(f) GDPR, you may object at any time on grounds relating to your particular situation. We will then no longer process the data unless we can demonstrate compelling legitimate grounds that override your interests, or the processing serves the establishment, exercise or defence of legal claims.\n\nTo exercise your rights, an email to murat.akkus@mail.akkusstudio.com is sufficient."
+        "content": "You have the following rights:\n- access to your data stored by us (Art. 15 GDPR),\n- rectification of inaccurate data (Art. 16 GDPR),\n- erasure (Art. 17 GDPR),\n- restriction of processing (Art. 18 GDPR),\n- data portability (Art. 20 GDPR),\n- withdrawal of consent you have given, with effect for the future (Art. 7(3) GDPR).\n\n**Right to object (Art. 21 GDPR):** Where we process data on the basis of Art. 6(1)(f) GDPR, you may object at any time on grounds relating to your particular situation. We will then no longer process the data unless we can demonstrate compelling legitimate grounds that override your interests, or the processing serves the establishment, exercise or defence of legal claims.\n\nTo exercise your rights, an email to {{contactEmail}} is sufficient."
       },
       {
         "title": "12. Right to lodge a complaint",
         "content": "You have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR). The authority responsible for us is:\n\nDer Hamburgische Beauftragte für Datenschutz und Informationsfreiheit (HmbBfDI)\nLudwig-Erhard-Straße 22, 7. OG\n20459 Hamburg\nhttps://datenschutz-hamburg.de"
       },
       {
-        "title": "13. Changes",
+        "title": "13. First contact by email (B2B)",
+        "content": "We may contact companies by email for the first time to present our offer. We process the name, business email address, role and company of the person contacted.\n\n- **Legal basis:** Art. 6(1)(f) GDPR; our legitimate interest is establishing business contacts with companies (B2B).\n- **Data source:** The details come from the company's own publicly accessible website (e.g. its legal notice or contact page). We do not collect them from you personally.\n- **Recipients:** Emails are sent through our email service providers (see Section 8).\n- **Right to object:** You can object at any time, without giving reasons, to the processing of your data for direct marketing (Art. 21(2) and (4) GDPR). An email to {{contactEmail}} is enough. We will then stop contacting you and note your address so that you receive no further message from us."
+      },
+      {
+        "title": "14. Changes",
         "content": "We update this privacy policy when the website or our service providers change. The version published here applies."
       }
     ]
