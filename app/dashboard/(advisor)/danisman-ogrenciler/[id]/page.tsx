@@ -26,6 +26,7 @@ import type { Document, Payment } from "@/types/crm";
 import { getContractTitle, CONTRACT_TEMPLATE_KEYS, CONTRACT_DOC_NAME_MAP } from "@/lib/generateContract";
 import ContractPdfModal from "@/components/dashboard/ContractPdfModal";
 import StudentCvDownloads from "@/components/dashboard/StudentCvDownloads";
+import PassportNumber from "@/components/dashboard/PassportNumber";
 
 type DocRow = Document & {
   uploaded?: ApiDocument;
@@ -722,7 +723,7 @@ export default function StudentDetail() {
         })}
       </div>
 
-      {activeTab === "general" && <GeneralTab student={student} t={t} />}
+      {activeTab === "general" && <GeneralTab student={student} t={t} canRevealPassport={role === "consultant"} />}
 
       {activeTab === "applications" && (
         <div className="space-y-4">
@@ -1181,7 +1182,7 @@ const APPOINTMENT_STATUS_COLORS: Record<string, string> = {
   cancelled: "bg-red-100 text-red-700",
 };
 
-function GeneralTab({ student, t }: { student: StudentData; t: ReturnType<typeof useTranslations> }) {
+function GeneralTab({ student, t, canRevealPassport }: { student: StudentData; t: ReturnType<typeof useTranslations>; canRevealPassport: boolean }) {
   const p = student.preInterview;
   const tPi = useTranslations("onboarding");
   return (
@@ -1215,7 +1216,16 @@ function GeneralTab({ student, t }: { student: StudentData; t: ReturnType<typeof
             <InfoRow label={t("fields.fundingSource")} value={p.fundingSource} />
             <InfoRow label={t("fields.monthlyBudget")} value={p.monthlyBudget ? `${p.monthlyBudget} €` : "—"} />
             <InfoRow label={t("fields.hasGreenPassport")} value={p.hasGreenPassport ? t("booleans.yes") : t("booleans.no")} />
-            <InfoRow label="Pasaport Numarası" value={p.passportNumber || "—"} />
+            <div className="grid min-w-0 gap-0.5 text-sm sm:grid-cols-[minmax(0,42%)_minmax(0,1fr)] sm:gap-4">
+              <span className="text-gray-500">Pasaport Numarası</span>
+              <PassportNumber
+                studentId={student.userId}
+                last4={p.passportNumberLast4}
+                isSet={p.passportNumberSet}
+                canReveal={canRevealPassport}
+                className="min-w-0 justify-start text-gray-900 sm:justify-end"
+              />
+            </div>
         </div>
         <div className="mt-5 space-y-3 border-t border-gray-100 pt-5">
             <InfoRow label={t("fields.previousVisaApp")} value={p.previousVisaApplication ? t("booleans.yes") : t("booleans.no")} />

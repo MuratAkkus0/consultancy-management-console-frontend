@@ -16,7 +16,10 @@ export interface PreInterviewData {
   germanLevel: string;
   certificates: string;
   hasGreenPassport: boolean;
+  // Write-only input (onboarding, profile edit); the API never returns it.
   passportNumber: string;
+  passportNumberLast4?: string;
+  passportNumberSet?: boolean;
   passportValidity: string;
   schengenEntry: boolean;
   schengen90DaysUsed: boolean;

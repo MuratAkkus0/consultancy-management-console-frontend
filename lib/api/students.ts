@@ -62,3 +62,13 @@ export async function permanentDeleteStudent(id: string): Promise<void> {
     method: "DELETE",
   });
 }
+
+// The only call that returns the full passport number. Allowed for the
+// student themself and the assigned consultant; every call is audit-logged.
+export async function revealPassportNumber(
+  studentId: string
+): Promise<{ passportNumber: string | null }> {
+  return apiFetch<{ passportNumber: string | null }>(
+    `/api/v1/students/${studentId}/passport-number`
+  );
+}

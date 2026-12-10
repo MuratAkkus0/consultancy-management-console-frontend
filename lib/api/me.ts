@@ -72,6 +72,7 @@ export interface UpdateMeBody {
     countryOfResidence?: string;
     cityOfResidence?: string;
     hasGreenPassport?: boolean;
+    // Write-only: the API answers with passportNumberLast4 / passportNumberSet.
     passportNumber?: string;
     additionalInfo?: string;
     targetPrograms?: TargetProgram[];
@@ -121,7 +122,8 @@ export interface MeResponse {
     countryOfResidence?: string;
     cityOfResidence?: string;
     hasGreenPassport?: boolean;
-    passportNumber?: string | null;
+    passportNumberLast4?: string | null;
+    passportNumberSet?: boolean;
     lastGraduatedEducationLevel?: string | null;
     currentSchool?: string | null;
     currentFieldOfStudy?: string | null;

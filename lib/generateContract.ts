@@ -1,5 +1,6 @@
 "use client";
 
+import { maskedPassport } from "./passport";
 import Docxtemplater from "docxtemplater";
 import PizZip from "pizzip";
 import { saveAs } from "file-saver";
@@ -94,7 +95,9 @@ export async function buildContractDocxBlob(
   doc.render({
     adSoyad: `${data.firstName} ${data.lastName}`,
     dogumTarihi: data.birthDate || "-",
-    pasaportNo: data.passportNumber || "-",
+    // The API only has the last four characters; the full number is never
+    // put into a generated document.
+    pasaportNo: data.passportNumberSet ? maskedPassport(data.passportNumberLast4, true) : "-",
     telefon: data.phone || "-",
     eposta: data.email || "-",
     adres: `${data.country || ""} / ${data.city || ""}`,

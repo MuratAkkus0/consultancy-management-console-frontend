@@ -95,6 +95,7 @@ const cases: Case[] = [
   ["getMyConsultant", () => me.getMyConsultant(), "/api/v1/me/consultant", GET],
   ["getStudents caps limit at 100", () => students.getStudents(1, 1000), "/api/v1/students?page=1&limit=100", GET],
   ["getStudentById", () => students.getStudentById("s1"), "/api/v1/students/s1", GET],
+  ["revealPassportNumber", () => students.revealPassportNumber("s1"), "/api/v1/students/s1/passport-number", GET],
   ["deleteStudent", () => students.deleteStudent("s1"), "/api/v1/students/s1", DELETE],
   ["permanentDeleteStudent", () => students.permanentDeleteStudent("s1"), "/api/v1/students/s1/permanent", DELETE],
   // payments

@@ -6,7 +6,8 @@ type ProfileLike = {
   targetEducationLevel: string;
   countryOfResidence: string;
   hasGreenPassport?: boolean;
-  passportNumber?: string;
+  passportNumberLast4?: string | null;
+  passportNumberSet?: boolean;
   lastGraduatedEducationLevel?: string;
   currentSchool?: string;
   currentFieldOfStudy?: string;
@@ -54,7 +55,9 @@ export function apiProfileToPreInterview(
     germanLevel: "",
     certificates: "",
     hasGreenPassport: profile.hasGreenPassport ?? false,
-    passportNumber: profile.passportNumber ?? "",
+    passportNumber: "",
+    passportNumberLast4: profile.passportNumberLast4 ?? undefined,
+    passportNumberSet: profile.passportNumberSet ?? false,
     passportValidity: "",
     schengenEntry: false,
     schengen90DaysUsed: false,

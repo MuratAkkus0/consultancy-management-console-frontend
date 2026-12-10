@@ -126,7 +126,8 @@ export async function getStudentById(id: string): Promise<StudentData | null> {
       targetEducationLevel: (profile.targetEducationLevel as string) ?? "",
       countryOfResidence: (profile.countryOfResidence as string) ?? "",
       hasGreenPassport: profile.hasGreenPassport as boolean | undefined,
-      passportNumber: (profile.passportNumber as string) ?? undefined,
+      passportNumberLast4: (profile.passportNumberLast4 as string) ?? undefined,
+      passportNumberSet: profile.passportNumberSet as boolean | undefined,
       targetPrograms: profile.targetPrograms as Array<Record<string, unknown>> | undefined,
       lastGraduatedEducationLevel: profile.lastGraduatedEducationLevel as string | undefined,
       currentSchool: profile.currentSchool as string | undefined,
@@ -518,7 +519,8 @@ function mapProfileToStudentData(profile: {
   targetEducationLevel: string;
   countryOfResidence: string;
   hasGreenPassport?: boolean;
-  passportNumber?: string;
+  passportNumberLast4?: string;
+  passportNumberSet?: boolean;
   targetPrograms?: Array<{ country?: string; program?: string; [key: string]: unknown }>;
   lastGraduatedEducationLevel?: string;
   currentSchool?: string;
