@@ -1,3 +1,4 @@
+import { scrubBrand } from "./brand";
 import type { ContentLocale, PageKey } from "./constants";
 import type {
   PublicBlogList,
@@ -49,10 +50,11 @@ function query(params: Record<string, string | number | undefined>): string {
   return search.toString();
 }
 
-export function fetchPublicPage(pageKey: PageKey, locale: ContentLocale) {
-  return fetchPublicJson<PublicPage>(
+export async function fetchPublicPage(pageKey: PageKey, locale: ContentLocale) {
+  const result = await fetchPublicJson<PublicPage>(
     `/api/v1/public/pages/${pageKey}?${query({ locale })}`,
   );
+  return result.ok ? { ...result, data: scrubBrand(result.data) } : result;
 }
 
 export function fetchPublicBlogList(
