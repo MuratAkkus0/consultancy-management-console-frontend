@@ -1,5 +1,6 @@
 "use client";
 
+import { maskedPassport } from "@/lib/passport";
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -71,7 +72,7 @@ export default function CourseDetailPage() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
   const [consultants, setConsultants] = useState<Array<{ id: string; firstName: string; lastName: string }>>([]);
-  const [students, setStudents] = useState<Array<{ id: string; userId: string; firstName: string; lastName: string; email: string; passportNumber: string }>>([]);
+  const [students, setStudents] = useState<Array<{ id: string; userId: string; firstName: string; lastName: string; email: string; passportNumberLast4: string; passportNumberSet: boolean }>>([]);
   const [loadingStudents, setLoadingStudents] = useState(true);
   const [studentSearch, setStudentSearch] = useState("");
 
@@ -113,7 +114,8 @@ export default function CourseDetailPage() {
           firstName: s.preInterview.firstName,
           lastName: s.preInterview.lastName,
           email: s.preInterview.email,
-          passportNumber: s.preInterview.passportNumber ?? "",
+          passportNumberLast4: s.preInterview.passportNumberLast4 ?? "",
+          passportNumberSet: s.preInterview.passportNumberSet ?? false,
         })));
       })
       .catch(() => { if (!cancelled) setStudents([]); })
@@ -157,7 +159,8 @@ export default function CourseDetailPage() {
     firstName: string;
     lastName: string;
     email: string;
-    passportNumber: string;
+    passportNumberLast4: string;
+    passportNumberSet: boolean;
   }
 
   const enrolledStudents: EnrolledDisplay[] = enrolledList
@@ -171,14 +174,15 @@ export default function CourseDetailPage() {
           firstName: s.firstName as string,
           lastName: s.lastName as string,
           email: (s.email as string) ?? "",
-          passportNumber: (s.passportNumber as string) ?? "",
+          passportNumberLast4: (s.passportNumberLast4 as string) ?? "",
+          passportNumberSet: (s.passportNumberSet as boolean) ?? false,
         };
       }
       const found = students.find((sp) => sp.userId === uid || sp.id === uid);
       if (found) {
-        return { id: found.id, userId: found.userId, firstName: found.firstName, lastName: found.lastName, email: found.email, passportNumber: found.passportNumber };
+        return { id: found.id, userId: found.userId, firstName: found.firstName, lastName: found.lastName, email: found.email, passportNumberLast4: found.passportNumberLast4, passportNumberSet: found.passportNumberSet };
       }
-      return { id: uid, userId: uid, firstName: "Bilinmeyen", lastName: "Öğrenci", email: "", passportNumber: "" };
+      return { id: uid, userId: uid, firstName: "Bilinmeyen", lastName: "Öğrenci", email: "", passportNumberLast4: "", passportNumberSet: false };
     })
     .filter((e): e is EnrolledDisplay => e !== null);
 
@@ -565,8 +569,8 @@ export default function CourseDetailPage() {
                     {s.firstName} {s.lastName}
                   </p>
                   <p className="text-xs text-gray-400">{s.email || "–"}</p>
-                  {s.passportNumber && (
-                    <p className="text-xs text-gray-400">Pasaport: {s.passportNumber}</p>
+                  {s.passportNumberSet && (
+                    <p className="text-xs text-gray-400">Pasaport: {maskedPassport(s.passportNumberLast4, s.passportNumberSet)}</p>
                   )}
                 </div>
                 <button
@@ -617,8 +621,8 @@ export default function CourseDetailPage() {
                     {s.firstName} {s.lastName}
                   </p>
                   <p className="text-xs text-gray-400">{s.email || "–"}</p>
-                  {s.passportNumber && (
-                    <p className="text-xs text-gray-400">Pasaport: {s.passportNumber}</p>
+                  {s.passportNumberSet && (
+                    <p className="text-xs text-gray-400">Pasaport: {maskedPassport(s.passportNumberLast4, s.passportNumberSet)}</p>
                   )}
                 </div>
                 <button

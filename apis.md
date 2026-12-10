@@ -61,7 +61,7 @@ Giriş yapmış **student** kendi profilini oluşturur.
 | `countryOfResidence` | string | ✅ | |
 | `isDataProcessingAccepted` | `true` | ✅ | **tam olarak `true`** olmalı |
 | `hasGreenPassport` | boolean | – | |
-| `passportNumber` | string | – | |
+| `passportNumber` | string | – | yalnızca yazma; yanıtlarda `passportNumberLast4` + `passportNumberSet` döner, tam numara `GET /students/:id/passport-number` ile (öğrenci ve atanmış danışman) |
 | `lastGraduatedEducationLevel` | enum | – | |
 | `currentSchool` | string | – | |
 | `currentFieldOfStudy` | string | – | |

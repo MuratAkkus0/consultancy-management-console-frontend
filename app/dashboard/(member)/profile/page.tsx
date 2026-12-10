@@ -28,6 +28,7 @@ import { ApiError, type ApiFieldError } from "@/lib/api/client";
 import { getFormErrorSummary, localizeFieldError } from "@/lib/formErrors";
 import PageTitle from "@/app/dashboard/_component/PageTitle";
 import PushNotificationSetup from "@/components/dashboard/PushNotificationSetup";
+import PassportNumber from "@/components/dashboard/PassportNumber";
 import { useSession } from "@/lib/auth-client";
 
 const emptyPersonalInfo: PersonalInfo = {
@@ -389,7 +390,9 @@ interface VisaInfo {
   financeSource: string;
   budgetRange: string;
   hasGreenPassport: boolean;
-  passportNumber: string;
+  passportNumber: string; // new value typed by the user; empty = keep the stored one
+  passportNumberLast4: string;
+  passportNumberSet: boolean;
   appliedVisaBefore: boolean;
   currentlyInVisaProcess: boolean;
   targetPrograms: TargetProgram[];
@@ -403,7 +406,7 @@ interface VisaInfo {
 
 const emptyVisaInfo: VisaInfo = {
   targetEducationLevel: "", preferedStartDate: "", financeSource: "", budgetRange: "",
-  hasGreenPassport: false, passportNumber: "", appliedVisaBefore: false, currentlyInVisaProcess: false,
+  hasGreenPassport: false, passportNumber: "", passportNumberLast4: "", passportNumberSet: false, appliedVisaBefore: false, currentlyInVisaProcess: false,
   targetPrograms: [], passportValidity: "", schengenEntry: "", lastSchengenEntryDate: "",
   schengen90DaysUsed: "", previousAbroadExperience: "", visaRejectionReason: "",
 };
@@ -416,7 +419,9 @@ function mapMeToVisaInfo(me: MeResponse): VisaInfo {
     financeSource: sp?.financeSource || "",
     budgetRange: sp?.budgetRange || "",
     hasGreenPassport: sp?.hasGreenPassport ?? false,
-    passportNumber: sp?.passportNumber || "",
+    passportNumber: "",
+    passportNumberLast4: sp?.passportNumberLast4 || "",
+    passportNumberSet: sp?.passportNumberSet ?? false,
     appliedVisaBefore: sp?.appliedVisaBefore ?? false,
     currentlyInVisaProcess: sp?.currentlyInVisaProcess ?? false,
     targetPrograms: Array.isArray(sp?.targetPrograms) ? sp.targetPrograms : [],
@@ -718,7 +723,8 @@ export default function ProfilePage() {
         body.studentProfile = {
           ...body.studentProfile,
           hasGreenPassport: visaInfo.hasGreenPassport,
-          passportNumber: visaInfo.passportNumber,
+          // Only sent when the user typed a new number; the stored one is never echoed back.
+          passportNumber: visaInfo.passportNumber.trim() || undefined,
           targetPrograms: visaInfo.targetPrograms,
           targetEducationLevel: visaInfo.targetEducationLevel || undefined,
           preferedStartDate: visaInfo.preferedStartDate || undefined,
@@ -758,6 +764,7 @@ export default function ProfilePage() {
   const t = useTranslations("profilePage");
   const tp = t;
   const tOnb = useTranslations("onboarding");
+  const tGeneral = useTranslations("general");
   const tf = useTranslations("formErrors");
 
   const statusLabels: Record<string, string> = {
@@ -1078,7 +1085,12 @@ export default function ProfilePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">{tp("fields.passportNumber")}</label>
-                  <input type="text" value={visaInfo.passportNumber} onChange={(e) => setVisaInfo({ ...visaInfo, passportNumber: e.target.value })} className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-primary-orange focus:ring-2 focus:ring-primary-orange/20" />
+                  {visaInfo.passportNumberSet && (
+                    <div className="mb-2 text-sm text-gray-900">
+                      <PassportNumber studentId={session?.user?.id ?? ""} last4={visaInfo.passportNumberLast4} isSet={visaInfo.passportNumberSet} canReveal />
+                    </div>
+                  )}
+                  <input type="text" autoComplete="off" value={visaInfo.passportNumber} placeholder={visaInfo.passportNumberSet ? tGeneral("passport.keepHint") : ""} onChange={(e) => setVisaInfo({ ...visaInfo, passportNumber: e.target.value })} className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-primary-orange focus:ring-2 focus:ring-primary-orange/20" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">{t("visa.greenPassport")}</label>

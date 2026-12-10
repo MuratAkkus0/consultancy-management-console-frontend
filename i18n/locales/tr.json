@@ -680,6 +680,13 @@
       "no": "Hayır",
       "back": "Geri",
       "next": "İleri"
+    },
+    "passport": {
+      "reveal": "Göster",
+      "hide": "Gizle",
+      "loading": "Yükleniyor…",
+      "revealError": "Pasaport numarası yüklenemedi.",
+      "keepHint": "Kayıtlı numarayı korumak için boş bırakın"
     }
   },
   "applications": {

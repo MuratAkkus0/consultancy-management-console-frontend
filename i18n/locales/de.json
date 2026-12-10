@@ -680,6 +680,13 @@
       "no": "Nein",
       "back": "Zurück",
       "next": "Weiter"
+    },
+    "passport": {
+      "reveal": "Anzeigen",
+      "hide": "Verbergen",
+      "loading": "Wird geladen…",
+      "revealError": "Die Passnummer konnte nicht geladen werden.",
+      "keepHint": "Leer lassen, um die gespeicherte Nummer zu behalten"
     }
   },
   "applications": {
