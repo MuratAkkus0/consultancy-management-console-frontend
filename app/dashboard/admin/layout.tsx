@@ -1,4 +1,5 @@
 import { ProvideSections } from "@/i18n/ProvideSections";
+import StorageStateBanner from "@/components/dashboard/admin/StorageStateBanner";
 
 export default function AdminLayout({
   children,
@@ -12,8 +13,10 @@ export default function AdminLayout({
         "adminPaymentsPage",
         "adminStudentsPage",
         "adminAdvisorsPage",
+        "adminStorageBanner",
       ]}
     >
+      <StorageStateBanner />
       {children}
     </ProvideSections>
   );

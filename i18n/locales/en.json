@@ -961,6 +961,13 @@
     "noAppointments": "No appointments yet.",
     "withStudent": "With Student"
   },
+  "adminStorageBanner": {
+      "revokedTitle": "Document storage is not reachable",
+      "revokedText": "Your document storage has revoked access. Uploads and downloads are paused. Deletions are queued and run once access is back.",
+      "degradedTitle": "Document storage is having problems",
+      "degradedText": "Document storage is slow or partly unavailable. Some uploads or downloads may fail.",
+      "pending": "Deletions waiting for storage:"
+  },
   "adminAdvisorsPage": {
     "title": "Advisors",
     "description": "View and manage all your advisors.",

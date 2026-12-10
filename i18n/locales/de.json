@@ -961,6 +961,13 @@
     "noAppointments": "Noch keine Termine.",
     "withStudent": "Mit Schüler"
   },
+  "adminStorageBanner": {
+      "revokedTitle": "Dokumentenspeicher nicht erreichbar",
+      "revokedText": "Der Zugriff auf Ihren Dokumentenspeicher wurde entzogen. Uploads und Downloads sind pausiert. Löschungen werden vorgemerkt und laufen, sobald der Zugriff wieder besteht.",
+      "degradedTitle": "Probleme mit dem Dokumentenspeicher",
+      "degradedText": "Der Dokumentenspeicher ist langsam oder teilweise nicht verfügbar. Einige Uploads oder Downloads können fehlschlagen.",
+      "pending": "Auf den Speicher wartende Löschungen:"
+  },
   "adminAdvisorsPage": {
     "title": "Berater",
     "description": "Zeigen und verwalten Sie alle Ihre Berater.",

@@ -961,6 +961,13 @@
     "noAppointments": "Henüz randevunuz bulunmuyor.",
     "withStudent": "Öğrenci ile"
   },
+  "adminStorageBanner": {
+      "revokedTitle": "Belge depolamasına ulaşılamıyor",
+      "revokedText": "Belge depolamasına erişim kaldırılmış. Yükleme ve indirme durduruldu. Silme işlemleri sıraya alınır ve erişim geri gelince çalışır.",
+      "degradedTitle": "Belge depolamasında sorun var",
+      "degradedText": "Belge depolaması yavaş ya da kısmen kullanılamıyor. Bazı yükleme veya indirmeler başarısız olabilir.",
+      "pending": "Depolamayı bekleyen silme işlemleri:"
+  },
   "adminAdvisorsPage": {
     "title": "Danışmanlar",
     "description": "Tüm danışmanlarınızı görüntüleyin ve yönetin.",
