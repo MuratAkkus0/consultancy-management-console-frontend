@@ -188,6 +188,11 @@ if (backendUrl) {
       source: "/api/v1/site-content/:path*",
       destination: `${backendUrl}/api/v1/site-content/:path*`,
     },
+    // Admin endpoints: retention settings/status, storage status (AKK-813, AKK-820).
+    {
+      source: "/api/v1/admin/:path*",
+      destination: `${backendUrl}/api/v1/admin/:path*`,
+    },
     {
       source: "/api/v1/public/:path*",
       destination: `${backendUrl}/api/v1/public/:path*`,
