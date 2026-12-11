@@ -131,7 +131,7 @@ test.describe("sidebar shell (AKK-680)", () => {
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 
-  for (const [role, count] of [["admin", 11], ["consultant", 7], ["student", 8]] as const) {
+  for (const [role, count] of [["admin", 12], ["consultant", 7], ["student", 8]] as const) {
     test(`${role} sees exactly ${count} nav links and one aria-current`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await mockApi(page, role);
