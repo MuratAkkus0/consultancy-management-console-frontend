@@ -22,6 +22,7 @@ const DASHBOARD_SECTIONS = [
   "paymentPage",
   "coursePage",
   "profilePage",
+  "caseClosure",
   "advisorOverviewPage",
 ] as const;
 

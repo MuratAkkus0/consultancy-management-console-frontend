@@ -305,6 +305,7 @@
       "logout": "Log Out",
       "kassenbuch": "Kassenbuch",
       "siteContent": "Site Content",
+      "adminRetention": "Retention",
       "groups": {
         "overview": "General",
         "clients": "Clients & Files",
@@ -974,6 +975,60 @@
       "degradedTitle": "Document storage is having problems",
       "degradedText": "Document storage is slow or partly unavailable. Some uploads or downloads may fail.",
       "pending": "Deletions waiting for storage:"
+  },
+  "adminRetention": {
+    "title": "Retention and automatic deletion",
+    "intro": "When a case is closed, documents and account data are deleted automatically after the periods below. A case that is not closed is never deleted. A legal hold on a student stops the deletion.",
+    "loading": "Loading",
+    "loadFailed": "The retention settings could not be loaded.",
+    "fields": {
+      "documentsAfterCaseClosedDays": "Delete documents after (days)",
+      "accountDataAfterCaseClosedDays": "Delete account data after (days)",
+      "inactivityMonths": "Ask the consultant after inactivity (months)"
+    },
+    "hints": {
+      "documentsAfterCaseClosedDays": "Counted from the day the case was closed",
+      "accountDataAfterCaseClosedDays": "Messages, notes, applications, appointments and profile text; payments are kept",
+      "inactivityMonths": "If there is no answer within 30 days the case is closed"
+    },
+    "emptyOff": "empty = switched off",
+    "save": "Save",
+    "saved": "Saved.",
+    "saveFailed": "The settings could not be saved.",
+    "offTitle": "Switch off automatic deletion?",
+    "offText": "Data will no longer be deleted automatically for the period you cleared. This change is logged.",
+    "offConfirm": "Switch off",
+    "cancel": "Cancel",
+    "upcomingTitle": "Deleted in the next 14 days",
+    "upcomingNone": "Nobody is due in the next 14 days.",
+    "student": "Student",
+    "documentsOn": "Documents",
+    "accountOn": "Account data",
+    "runsTitle": "Latest runs",
+    "runsNone": "No run yet. The first 7 days only report and delete nothing.",
+    "firstRun": "First run on",
+    "dryRun": "Report only (nothing deleted)",
+    "realRun": "Run",
+    "accounts": "Accounts",
+    "documents": "Documents",
+    "inactivity": "Inactivity notices/closed",
+    "noticeTitle": "Students whose data will be deleted within 14 days:",
+    "noticeText": "Reopen a case or set a hold to stop it.",
+    "noticeLink": "Open retention"
+  },
+  "caseClosure": {
+    "openTitle": "Case is open",
+    "openText": "Closing the case starts the automatic deletion of documents and data.",
+    "closedTitle": "Case is closed",
+    "closedText": "Closed on",
+    "closedPurged": "The documents were already deleted; the case cannot be reopened.",
+    "hold": "Legal hold until",
+    "close": "Close case",
+    "reopen": "Reopen case",
+    "confirmTitle": "Close this case?",
+    "confirmText": "Documents and data of this student will be deleted automatically after the retention period. You can reopen the case until the documents are deleted.",
+    "cancel": "Cancel",
+    "failed": "The action failed."
   },
   "adminAdvisorsPage": {
     "title": "Advisors",

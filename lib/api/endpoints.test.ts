@@ -12,6 +12,7 @@ import * as documents from "./documents";
 import * as languages from "./languages";
 import * as me from "./me";
 import * as payments from "./payments";
+import * as retention from "./retention";
 import * as students from "./students";
 
 jest.mock("./client", () => ({ apiFetch: jest.fn() }));
@@ -31,7 +32,18 @@ const post = (body?: unknown): RequestInit =>
   body === undefined ? { method: "POST" } : { method: "POST", body: JSON.stringify(body) };
 const patch = (body: unknown): RequestInit => ({ method: "PATCH", body: JSON.stringify(body) });
 
+const put = (body: unknown): RequestInit => ({ method: "PUT", body: JSON.stringify(body) });
+
 const cases: Case[] = [
+  // retention (AKK-813)
+  ["getRetentionSettings", () => retention.getRetentionSettings(), "/api/v1/admin/retention/settings", GET],
+  ["updateRetentionSettings", () => retention.updateRetentionSettings({ documentsAfterCaseClosedDays: null, confirmDisable: true }), "/api/v1/admin/retention/settings", put({ documentsAfterCaseClosedDays: null, confirmDisable: true })],
+  ["getRetentionUpcoming", () => retention.getRetentionUpcoming(), "/api/v1/admin/retention/upcoming", GET],
+  ["getRetentionStatus", () => retention.getRetentionStatus(), "/api/v1/admin/retention/status", GET],
+  ["closeCase", () => retention.closeCase("s1"), "/api/v1/students/s1/close-case", post()],
+  ["reopenCase", () => retention.reopenCase("s1"), "/api/v1/students/s1/reopen-case", post()],
+  ["keepCaseOpen", () => retention.keepCaseOpen("s1"), "/api/v1/students/s1/keep-open", post()],
+  ["setRetentionHold", () => retention.setRetentionHold("s1", null), "/api/v1/students/s1/retention-hold", put({ until: null })],
   // applications
   ["getApplicationById", () => applications.getApplicationById("a1"), "/api/v1/applications/a1", GET],
   ["createApplication", () => applications.createApplication({ studentId: "s1", title: "TUM" }), "/api/v1/applications", post({ studentId: "s1", title: "TUM" })],

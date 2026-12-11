@@ -955,3 +955,15 @@ Kendi ödemelerimi listele (sadece student).
 - Backend Base URL: `https://edu-danisman-backend-production-b139.up.railway.app`
 - Sayfalama: tüm list endpoint'lerinde `page` ve `limit` query parametreleri desteklenir.
 - Soft-delete: `DELETE` endpoint'leri soft-delete yapar; kalıcı silme için `/:id/permanent` kullanılır.
+
+## Saklama süresi ve otomatik silme (AKK-813)
+
+| Endpoint | Rol | Açıklama |
+|---|---|---|
+| `POST /students/:id/close-case` | admin, atanmış danışman | Dosyayı kapatır; silme sayacı başlar |
+| `POST /students/:id/reopen-case` | admin, atanmış danışman | Silme iptal; belgeler silindiyse 409 |
+| `POST /students/:id/keep-open` | admin, atanmış danışman | Hareketsizlik bildirimine yanıt |
+| `PUT /students/:id/retention-hold` | admin | Yasal bekletme (`until` tarihi veya `null`) |
+| `GET/PUT /admin/retention/settings` | admin | Süreler; `null` = kapalı, `confirmDisable: true` gerekir |
+| `GET /admin/retention/upcoming` | admin | 14 gün içinde silinecek öğrenciler |
+| `GET /admin/retention/status` | admin | Ayarlar ve son çalışma raporları (sadece sayılar) |

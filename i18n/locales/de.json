@@ -305,6 +305,7 @@
       "logout": "Abmelden",
       "kassenbuch": "Kassenbuch",
       "siteContent": "Website-Inhalte",
+      "adminRetention": "Aufbewahrung",
       "groups": {
         "overview": "Allgemein",
         "clients": "Kunden & Akten",
@@ -974,6 +975,60 @@
       "degradedTitle": "Probleme mit dem Dokumentenspeicher",
       "degradedText": "Der Dokumentenspeicher ist langsam oder teilweise nicht verfügbar. Einige Uploads oder Downloads können fehlschlagen.",
       "pending": "Auf den Speicher wartende Löschungen:"
+  },
+  "adminRetention": {
+    "title": "Aufbewahrung und automatische Löschung",
+    "intro": "Wird ein Fall abgeschlossen, werden Dokumente und Kontodaten nach den Fristen unten automatisch gelöscht. Ein nicht abgeschlossener Fall wird nie gelöscht. Eine Sperre (Legal Hold) bei einer Person stoppt die Löschung.",
+    "loading": "Wird geladen",
+    "loadFailed": "Die Aufbewahrungseinstellungen konnten nicht geladen werden.",
+    "fields": {
+      "documentsAfterCaseClosedDays": "Dokumente löschen nach (Tagen)",
+      "accountDataAfterCaseClosedDays": "Kontodaten löschen nach (Tagen)",
+      "inactivityMonths": "Berater nach Inaktivität fragen (Monate)"
+    },
+    "hints": {
+      "documentsAfterCaseClosedDays": "Gezählt ab dem Tag des Fallabschlusses",
+      "accountDataAfterCaseClosedDays": "Nachrichten, Notizen, Bewerbungen, Termine und Profiltexte; Zahlungen bleiben erhalten",
+      "inactivityMonths": "Ohne Antwort innerhalb von 30 Tagen wird der Fall geschlossen"
+    },
+    "emptyOff": "leer = aus",
+    "save": "Speichern",
+    "saved": "Gespeichert.",
+    "saveFailed": "Die Einstellungen konnten nicht gespeichert werden.",
+    "offTitle": "Automatische Löschung ausschalten?",
+    "offText": "Für die geleerte Frist werden Daten nicht mehr automatisch gelöscht. Diese Änderung wird protokolliert.",
+    "offConfirm": "Ausschalten",
+    "cancel": "Abbrechen",
+    "upcomingTitle": "Löschung in den nächsten 14 Tagen",
+    "upcomingNone": "In den nächsten 14 Tagen ist niemand fällig.",
+    "student": "Student",
+    "documentsOn": "Dokumente",
+    "accountOn": "Kontodaten",
+    "runsTitle": "Letzte Läufe",
+    "runsNone": "Noch kein Lauf. In den ersten 7 Tagen wird nur berichtet und nichts gelöscht.",
+    "firstRun": "Erster Lauf am",
+    "dryRun": "Nur Bericht (nichts gelöscht)",
+    "realRun": "Lauf",
+    "accounts": "Konten",
+    "documents": "Dokumente",
+    "inactivity": "Inaktivitätshinweise/geschlossen",
+    "noticeTitle": "Personen, deren Daten in 14 Tagen gelöscht werden:",
+    "noticeText": "Fall wieder öffnen oder Sperre setzen, um das zu stoppen.",
+    "noticeLink": "Aufbewahrung öffnen"
+  },
+  "caseClosure": {
+    "openTitle": "Fall ist offen",
+    "openText": "Mit dem Abschluss beginnt die automatische Löschung von Dokumenten und Daten.",
+    "closedTitle": "Fall ist abgeschlossen",
+    "closedText": "Abgeschlossen am",
+    "closedPurged": "Die Dokumente sind bereits gelöscht; der Fall kann nicht wieder geöffnet werden.",
+    "hold": "Sperre (Legal Hold) bis",
+    "close": "Fall abschließen",
+    "reopen": "Fall wieder öffnen",
+    "confirmTitle": "Diesen Fall abschließen?",
+    "confirmText": "Dokumente und Daten dieses Studenten werden nach der Aufbewahrungsfrist automatisch gelöscht. Bis zur Löschung der Dokumente kann der Fall wieder geöffnet werden.",
+    "cancel": "Abbrechen",
+    "failed": "Die Aktion ist fehlgeschlagen."
   },
   "adminAdvisorsPage": {
     "title": "Berater",
