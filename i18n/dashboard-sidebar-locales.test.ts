@@ -34,7 +34,7 @@ describe("AKK-680 dashboard locale keys", () => {
 
   it("keeps the existing sidebar labels", () => {
     const sb = pick(tr as Dict, "dashboard.sidebar");
-    for (const k of ["dashboard", "basvurularim", "logout", "siteContent", "kassenbuch"]) {
+    for (const k of ["dashboard", "basvurularim", "logout", "siteContent", "kassenbuch", "adminRetention"]) {
       expect(typeof sb[k]).toBe("string");
     }
   });

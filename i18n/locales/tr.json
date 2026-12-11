@@ -305,6 +305,7 @@
       "logout": "Çıkış Yap",
       "kassenbuch": "Kassenbuch",
       "siteContent": "Site İçeriği",
+      "adminRetention": "Saklama süresi",
       "groups": {
         "overview": "Genel",
         "clients": "Müşteriler ve Dosyalar",
@@ -974,6 +975,60 @@
       "degradedTitle": "Belge depolamasında sorun var",
       "degradedText": "Belge depolaması yavaş ya da kısmen kullanılamıyor. Bazı yükleme veya indirmeler başarısız olabilir.",
       "pending": "Depolamayı bekleyen silme işlemleri:"
+  },
+  "adminRetention": {
+    "title": "Saklama süresi ve otomatik silme",
+    "intro": "Bir dosya kapatılınca belgeler ve hesap verileri aşağıdaki sürelerden sonra otomatik silinir. Kapatılmamış bir dosya asla silinmez. Bir öğrenciye konan yasal bekletme silmeyi durdurur.",
+    "loading": "Yükleniyor",
+    "loadFailed": "Saklama ayarları yüklenemedi.",
+    "fields": {
+      "documentsAfterCaseClosedDays": "Belgeleri şu kadar gün sonra sil",
+      "accountDataAfterCaseClosedDays": "Hesap verilerini şu kadar gün sonra sil",
+      "inactivityMonths": "Hareketsizlikte danışmana sor (ay)"
+    },
+    "hints": {
+      "documentsAfterCaseClosedDays": "Dosyanın kapatıldığı günden itibaren sayılır",
+      "accountDataAfterCaseClosedDays": "Mesajlar, notlar, başvurular, randevular ve profil metinleri; ödemeler saklanır",
+      "inactivityMonths": "30 gün içinde yanıt gelmezse dosya kapatılır"
+    },
+    "emptyOff": "boş = kapalı",
+    "save": "Kaydet",
+    "saved": "Kaydedildi.",
+    "saveFailed": "Ayarlar kaydedilemedi.",
+    "offTitle": "Otomatik silme kapatılsın mı?",
+    "offText": "Boşalttığınız süre için veriler artık otomatik silinmeyecek. Bu değişiklik kayda geçer.",
+    "offConfirm": "Kapat",
+    "cancel": "Vazgeç",
+    "upcomingTitle": "Önümüzdeki 14 günde silinecekler",
+    "upcomingNone": "Önümüzdeki 14 günde silinecek kimse yok.",
+    "student": "Öğrenci",
+    "documentsOn": "Belgeler",
+    "accountOn": "Hesap verileri",
+    "runsTitle": "Son çalışmalar",
+    "runsNone": "Henüz çalışma yok. İlk 7 gün sadece rapor verilir, hiçbir şey silinmez.",
+    "firstRun": "İlk çalışma tarihi",
+    "dryRun": "Sadece rapor (hiçbir şey silinmedi)",
+    "realRun": "Çalışma",
+    "accounts": "Hesaplar",
+    "documents": "Belgeler",
+    "inactivity": "Hareketsizlik bildirimi/kapatılan",
+    "noticeTitle": "14 gün içinde verileri silinecek öğrenci sayısı:",
+    "noticeText": "Durdurmak için dosyayı yeniden açın veya yasal bekletme koyun.",
+    "noticeLink": "Saklama sayfasını aç"
+  },
+  "caseClosure": {
+    "openTitle": "Dosya açık",
+    "openText": "Dosyayı kapatmak, belgelerin ve verilerin otomatik silinme sürecini başlatır.",
+    "closedTitle": "Dosya kapalı",
+    "closedText": "Kapatma tarihi:",
+    "closedPurged": "Belgeler zaten silindi; dosya yeniden açılamaz.",
+    "hold": "Yasal bekletme bitişi:",
+    "close": "Dosyayı kapat",
+    "reopen": "Dosyayı yeniden aç",
+    "confirmTitle": "Bu dosya kapatılsın mı?",
+    "confirmText": "Bu öğrencinin belgeleri ve verileri saklama süresinden sonra otomatik silinecek. Belgeler silinene kadar dosyayı yeniden açabilirsiniz.",
+    "cancel": "Vazgeç",
+    "failed": "İşlem başarısız oldu."
   },
   "adminAdvisorsPage": {
     "title": "Danışmanlar",

@@ -2,7 +2,7 @@ import { findActiveItem, getMenuItems, groupMenu, isItemActive, isMessagePath } 
 
 describe("dashboard nav model", () => {
   it("has the per-role link counts from the spec", () => {
-    expect(getMenuItems("admin", false)).toHaveLength(11);
+    expect(getMenuItems("admin", false)).toHaveLength(12);
     expect(getMenuItems("consultant", false)).toHaveLength(7);
     expect(getMenuItems("consultant", true)).toHaveLength(8);
     expect(getMenuItems("student", false)).toHaveLength(8);
@@ -33,6 +33,7 @@ describe("dashboard nav model", () => {
       "/dashboard/admin/kassenbuch",
       "/dashboard/admin/rechnung",
       "/dashboard/site-content",
+      "/dashboard/admin/retention",
       "/dashboard/profile",
     ]);
   });

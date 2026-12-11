@@ -1,4 +1,5 @@
 import {
+  Archive,
   CalendarCheck,
   CreditCard,
   FileText,
@@ -63,6 +64,7 @@ const adminMenu: MenuItem[] = [
   { key: "kassenbuch", href: "/dashboard/admin/kassenbuch", icon: Receipt, group: "finance", translationNs: "kassenbuch" },
   { key: "rechnung", href: "/dashboard/admin/rechnung", icon: FileText, group: "finance", label: "Rechnung" },
   siteContentItem,
+  { key: "adminRetention", href: "/dashboard/admin/retention", icon: Archive, group: "content" },
   { key: "profilim", href: "/dashboard/profile", icon: UserCog, group: "account" },
 ];
 

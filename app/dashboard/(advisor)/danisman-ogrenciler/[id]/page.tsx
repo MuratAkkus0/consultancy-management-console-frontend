@@ -27,6 +27,7 @@ import { getContractTitle, CONTRACT_TEMPLATE_KEYS, CONTRACT_DOC_NAME_MAP } from 
 import ContractPdfModal from "@/components/dashboard/ContractPdfModal";
 import StudentCvDownloads from "@/components/dashboard/StudentCvDownloads";
 import PassportNumber from "@/components/dashboard/PassportNumber";
+import CaseClosureControl from "@/components/dashboard/CaseClosureControl";
 
 type DocRow = Document & {
   uploaded?: ApiDocument;
@@ -702,6 +703,10 @@ export default function StudentDetail() {
           </div>
         </div>
       </div>
+
+      {(role === "admin" || role === "consultant") && (
+        <CaseClosureControl studentId={student.userId} />
+      )}
 
       <div className="flex gap-1 overflow-x-auto rounded-xl border border-gray-200 bg-white p-1.5 shadow-sm">
         {tabs.map((tab) => {
