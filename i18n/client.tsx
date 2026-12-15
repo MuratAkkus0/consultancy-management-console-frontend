@@ -18,6 +18,7 @@ import {
 import type { Dictionary } from "./types";
 import { createTranslator, type Translator } from "./translator";
 import { setLocaleAction } from "./actions";
+import { saveUserLanguage } from "@/lib/userLanguage";
 
 type LocaleContextValue = {
   locale: Locale;
@@ -56,6 +57,8 @@ export function LocaleProvider({
     (next: Locale) => {
       startTransition(async () => {
         await setLocaleAction(next);
+        // Remember the choice on the account too (no-op when signed out).
+        await saveUserLanguage(next);
         router.refresh();
       });
     },

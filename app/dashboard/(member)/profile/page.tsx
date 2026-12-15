@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useLocale, useTranslations } from "@/i18n/client";
+import { isLocale } from "@/i18n/config";
 import {
   Plus,
   Trash2,
@@ -58,7 +59,7 @@ function mapMeToPersonalInfo(me: MeResponse): PersonalInfo {
     summary: sp?.additionalInfo || "",
     profilePhoto: me.image || undefined,
     gender: me.gender || "",
-    preferredLanguage: me.preferredLanguage || "",
+    preferredLanguage: isLocale(me.preferredLanguage) ? me.preferredLanguage : "",
   };
 }
 
@@ -462,7 +463,7 @@ function mapMeToAccountInfo(me: MeResponse): AccountInfo {
 
 export default function ProfilePage() {
   const { data: session } = useSession();
-  const { locale } = useLocale();
+  const { locale, setLocale } = useLocale();
   const unsavedCopy = {
     tr: { label: "Kaydedilmemiş değişiklikler", confirm: "Profilde kaydedilmemiş değişiklikler var. Sayfadan ayrılmak istiyor musunuz?" },
     de: { label: "Ungespeicherte Änderungen", confirm: "Im Profil gibt es ungespeicherte Änderungen. Möchten Sie die Seite verlassen?" },
@@ -650,7 +651,7 @@ export default function ProfilePage() {
           birthPlace: personalInfo.birthPlace || undefined,
           image: personalInfo.profilePhoto || undefined,
           gender: personalInfo.gender || undefined,
-          preferredLanguage: personalInfo.preferredLanguage || undefined,
+          preferredLanguage: isLocale(personalInfo.preferredLanguage) ? personalInfo.preferredLanguage : undefined,
         },
       };
 
@@ -736,6 +737,9 @@ export default function ProfilePage() {
       }
 
       await updateMe(body);
+      // The interface follows the saved language right away.
+      const chosen = body.user?.preferredLanguage;
+      if (chosen && chosen !== locale) setLocale(chosen);
       savedDraft.current = currentDraftSnapshot;
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3000);
@@ -994,11 +998,11 @@ export default function ProfilePage() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">{t("fields.preferredLanguage")}</label>
-                <select value={personalInfo.preferredLanguage} onChange={(e) => setPersonalInfo({ ...personalInfo, preferredLanguage: e.target.value })} className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-primary-orange focus:ring-2 focus:ring-primary-orange/20 bg-white">
-                  <option value="">{t("options.selectLanguage")}</option>
-                  {languageOptions.map((l) => (
-                    <option key={l.id} value={l.name}>{l.name}</option>
-                  ))}
+                <select value={personalInfo.preferredLanguage || locale} onChange={(e) => setPersonalInfo({ ...personalInfo, preferredLanguage: e.target.value })} className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-primary-orange focus:ring-2 focus:ring-primary-orange/20 bg-white">
+                  {/* Endonyms: each language is named in itself. */}
+                  <option value="tr">Türkçe</option>
+                  <option value="en">English</option>
+                  <option value="de">Deutsch</option>
                 </select>
               </div>
               <div>

@@ -80,6 +80,8 @@ export function RegisterView() {
       password,
       firstName: parts[0] || "",
       lastName: parts.slice(1).join(" ") || "",
+      // The language the visitor sees now is the language of the verify e-mail.
+      preferredLanguage: locale,
     });
     setIsSubmitting(false);
 
