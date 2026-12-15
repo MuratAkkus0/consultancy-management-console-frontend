@@ -6,6 +6,8 @@ import { PageHeader } from "@/components/pageheader/page";
 import Link from "next/link";
 import { Mail, Lock, Eye, EyeOff, LogIn } from "lucide-react";
 import { signIn } from "@/lib/auth-client";
+import { isLocale } from "@/i18n/config";
+import { setLocaleAction } from "@/i18n/actions";
 
 export function LoginView() {
   const t = useTranslations("auth.login");
@@ -46,6 +48,17 @@ export function LoginView() {
     if (error) {
       setError(error.message ?? error.statusText);
       return;
+    }
+
+    // Restore the language saved on the account: a new device has no cookie yet.
+    const savedLanguage = (data?.user as { preferredLanguage?: unknown } | undefined)
+      ?.preferredLanguage;
+    if (isLocale(savedLanguage)) {
+      try {
+        await setLocaleAction(savedLanguage);
+      } catch {
+        // The cookie is a convenience; never block the login on it.
+      }
     }
 
     const role = data?.user?.role as string | undefined;

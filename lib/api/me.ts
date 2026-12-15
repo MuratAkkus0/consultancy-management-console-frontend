@@ -58,7 +58,7 @@ export interface UpdateMeBody {
     birthDate?: string;
     birthPlace?: string;
     gender?: string;
-    preferredLanguage?: string;
+    preferredLanguage?: "tr" | "en" | "de";
     timezone?: string;
   };
   studentProfile?: {
