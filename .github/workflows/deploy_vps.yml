@@ -62,36 +62,21 @@ jobs:
           set -euo pipefail
           [[ "$FRONTEND_PORT" =~ ^[0-9]{4,5}$ ]] || { echo "FRONTEND_PORT must be a port number" >&2; exit 1; }
 
-      # The demo must never be built against production (AKK-1017).
-      - name: Check installation settings
-        env:
-          SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
-          SERVER_BACKEND_URL: ${{ vars.BACKEND_URL }}
-          CLIENT_BACKEND_URL: ${{ vars.NEXT_PUBLIC_BACKEND_URL }}
-        run: |
-          set -euo pipefail
-          if [ "$INST" = "demo" ]; then
-            test "$ENV_INSTALLATION" = "demo" || { echo "Environment variable CMP_INSTALLATION is '$ENV_INSTALLATION', expected 'demo': the 'demo' environment is not set up." >&2; exit 1; }
-            case "$SITE_URL" in
-              https://demo.* | https://demo-*) ;;
-              *) echo "NEXT_PUBLIC_SITE_URL is not a demo host (fell back to production?)." >&2; exit 1 ;;
-            esac
-            for url in "$SERVER_BACKEND_URL" "$CLIENT_BACKEND_URL"; do
-              test "$url" = "http://127.0.0.1:3040" || { echo "BACKEND_URL / NEXT_PUBLIC_BACKEND_URL must be the demo backend http://127.0.0.1:3040." >&2; exit 1; }
-            done
-          else
-            case "$ENV_INSTALLATION" in
-              "" | prod) ;;
-              *) echo "CMP_INSTALLATION is '$ENV_INSTALLATION' in a production deploy." >&2; exit 1 ;;
-            esac
-          fi
-          echo "Installation $INST: settings checked."
-
       - uses: actions/checkout@v6
         with:
           ref: ${{ inputs.ref }}
           # Full history: the next step checks the commit is on master.
           fetch-depth: 0
+
+      # The demo must never be built against production (AKK-1017): exact
+      # demo URLs only (Aegis AKK-1022 F1). From the checked-out script, still
+      # before the build and before SSH.
+      - name: Check installation settings
+        env:
+          SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          SERVER_BACKEND_URL: ${{ vars.BACKEND_URL }}
+          CLIENT_BACKEND_URL: ${{ vars.NEXT_PUBLIC_BACKEND_URL }}
+        run: bash deploy/check-installation.sh
 
       # The intake acknowledgement names the consultancy and links its own
       # privacy notice (AKK-541). Both are repository variables; no fallback. Runs from the checked-out script, still before the build and
