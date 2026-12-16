@@ -2,6 +2,7 @@
 #
 # Runs ON THE VPS as the deploy user (otto_agent), rootless. Streamed via:
 #   ssh vps 'bash -s' -- <sha> <port> < this-file
+#   (optional 3rd argument: prod | demo, default prod; AKK-1017)
 #
 # The app runs as a systemd USER service (linger is on). No sudo: Caddy is
 # configured by the backend repo's deploy (deploy/caddy/consultancy.caddy).
@@ -9,20 +10,38 @@
 # NEVER use 'set -x' here: the trace would leak env values into the Actions log.
 set -euo pipefail
 
-APP_ROOT="$HOME/apps/consultancy-frontend"
-CURRENT_LINK="$APP_ROOT/current"
 RELEASE_SHA="${1:?"release sha is required"}"
 # Loopback port of the Next.js server (repository variable FRONTEND_PORT).
-# The backend's Caddy template proxies the web host to 127.0.0.1:3010; keep
-# the two in step.
+# The backend's Caddy template proxies the web host to 127.0.0.1:3010 (prod)
+# / 3041 (demo); keep the two in step.
 APP_PORT="${2:-3010}"
+# prod (default): ~/apps/consultancy-frontend, consultancy-frontend.service,
+# as before. demo (AKK-1017): ~/apps/demo-frontend, demo-frontend.service,
+# rendered from the same unit with a memory cap.
+INST="${3:-prod}"
+case "$INST" in
+  prod) PREFIX="consultancy" ;;
+  demo)
+    PREFIX="demo"
+    if [ "$APP_PORT" = "3010" ]; then
+      echo "The demo frontend cannot use production's port 3010." >&2
+      exit 1
+    fi
+    ;;
+  *)
+    echo "Unknown installation '$INST' (prod or demo)." >&2
+    exit 1
+    ;;
+esac
+APP_ROOT="$HOME/apps/$PREFIX-frontend"
+CURRENT_LINK="$APP_ROOT/current"
 RELEASES_DIR="$APP_ROOT/releases"
 RELEASE_DIR="$RELEASES_DIR/$RELEASE_SHA"
 SHARED_DIR="$APP_ROOT/shared"
-SERVICE_NAME="consultancy-frontend.service"
+SERVICE_NAME="$PREFIX-frontend.service"
 UNIT_DIR="$HOME/.config/systemd/user"
 # The bundle carries the unit next to the standalone server.
-UNIT_SRC="$RELEASE_DIR/.deploy/$SERVICE_NAME"
+UNIT_SRC="$RELEASE_DIR/.deploy/consultancy-frontend.service"
 KEEP_RELEASES=5
 
 PREVIOUS_RELEASE=""
@@ -65,14 +84,32 @@ check_health() {
 
 # Unit paths only reference 'current', so a rollback keeps working with the
 # newer unit file.
+# The release's unit as this installation's unit: prod as is; otherwise the
+# paths and name get the prefix, the default port becomes the installation's,
+# and the service gets a memory cap so it cannot starve production.
+render_unit() {
+  if [ "$INST" = "prod" ]; then
+    cat "$UNIT_SRC"
+  else
+    sed -e "s/consultancy-frontend/$PREFIX-frontend/g" \
+      -e "s/^Environment=PORT=.*\$/Environment=PORT=$APP_PORT/" \
+      -e 's/^\[Service\]$/[Service]\nMemoryMax=512M/' \
+      -e "s/^Description=\(.*\)\$/Description=\1 ($INST)/" "$UNIT_SRC"
+  fi
+}
+
 install_unit() {
   [ -f "$UNIT_SRC" ] || { echo "Unit missing from the release: $UNIT_SRC" >&2; return 1; }
   mkdir -p "$UNIT_DIR"
-  if ! cmp -s "$UNIT_SRC" "$UNIT_DIR/$SERVICE_NAME"; then
-    install -m 644 "$UNIT_SRC" "$UNIT_DIR/$SERVICE_NAME"
+  local rendered
+  rendered="$(mktemp)" || return 1
+  render_unit > "$rendered" || { rm -f "$rendered"; return 1; }
+  if ! cmp -s "$rendered" "$UNIT_DIR/$SERVICE_NAME"; then
+    install -m 644 "$rendered" "$UNIT_DIR/$SERVICE_NAME"
     systemctl --user daemon-reload
     echo "Installed $SERVICE_NAME"
   fi
+  rm -f "$rendered"
   systemctl --user enable "$SERVICE_NAME" >/dev/null
 }
 

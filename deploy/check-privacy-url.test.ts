@@ -91,3 +91,36 @@ describe("deploy_vps.yml", () => {
     expect(workflow).not.toMatch(/\/datenschutz/);
   });
 });
+
+describe("deploy_vps.yml installations (AKK-1017)", () => {
+  const workflow = readFileSync(
+    path.join(__dirname, "..", ".github", "workflows", "deploy_vps.yml"),
+    "utf8",
+  );
+  const script = readFileSync(path.join(__dirname, "remote-release.sh"), "utf8");
+
+  it("offers production and demo, each in its own environment and concurrency group", () => {
+    expect(workflow).toMatch(/options:\n\s+- production\n\s+- demo/);
+    expect(workflow).toContain("environment: ${{ inputs.installation }}");
+    expect(workflow).toContain("group: deploy-vps-frontend-${{ inputs.installation }}");
+  });
+
+  it("checks the demo settings before the build and before SSH", () => {
+    const check = workflow.indexOf("- name: Check installation settings");
+    expect(check).toBeGreaterThan(-1);
+    expect(check).toBeLessThan(workflow.indexOf("- name: Build"));
+    expect(check).toBeLessThan(workflow.indexOf("- name: Configure SSH"));
+    expect(workflow).toContain('test "$ENV_INSTALLATION" = "demo"');
+    expect(workflow).toContain("https://demo.* | https://demo-*) ;;");
+    expect(workflow).toContain('test "$url" = "http://127.0.0.1:3040"');
+  });
+
+  it("passes the installation to remote-release.sh, which keeps prod's paths", () => {
+    expect(workflow).toContain(
+      `ssh vps 'bash -s' -- "$SHA" "$FRONTEND_PORT" "$INST" < deploy/remote-release.sh`,
+    );
+    expect(script).toContain('INST="${3:-prod}"');
+    expect(script).toContain('prod) PREFIX="consultancy" ;;');
+    expect(script).toContain('APP_ROOT="$HOME/apps/$PREFIX-frontend"');
+  });
+});
