@@ -76,6 +76,7 @@ jobs:
           SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
           SERVER_BACKEND_URL: ${{ vars.BACKEND_URL }}
           CLIENT_BACKEND_URL: ${{ vars.NEXT_PUBLIC_BACKEND_URL }}
+          DEFAULT_LOCALE: ${{ vars.NEXT_PUBLIC_DEFAULT_LOCALE }}
         run: bash deploy/check-installation.sh
 
       # The intake acknowledgement names the consultancy and links its own

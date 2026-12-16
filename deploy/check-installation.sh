@@ -7,6 +7,7 @@
 #   SITE_URL              vars.NEXT_PUBLIC_SITE_URL
 #   SERVER_BACKEND_URL    vars.BACKEND_URL
 #   CLIENT_BACKEND_URL    vars.NEXT_PUBLIC_BACKEND_URL
+#   DEFAULT_LOCALE        vars.NEXT_PUBLIC_DEFAULT_LOCALE (the demo is German)
 # A value the 'demo' environment lacks falls back to the repository's production
 # value; every demo value is therefore compared with one exact expected value.
 # No prefix match: 'https://demo.*' would also accept demo.evil.com.
@@ -26,6 +27,10 @@ case "$INST" in
     fi
     if [ "${SITE_URL:-}" != "$DEMO_SITE_URL" ]; then
       echo "NEXT_PUBLIC_SITE_URL must be exactly $DEMO_SITE_URL for the demo (fell back to production?)." >&2
+      exit 1
+    fi
+    if [ "${DEFAULT_LOCALE:-}" != "de" ]; then
+      echo "NEXT_PUBLIC_DEFAULT_LOCALE must be 'de' for the German demo." >&2
       exit 1
     fi
     for url in "${SERVER_BACKEND_URL:-}" "${CLIENT_BACKEND_URL:-}"; do

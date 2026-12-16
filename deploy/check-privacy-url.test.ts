@@ -151,6 +151,7 @@ describe("check-installation.sh", () => {
     SITE_URL: "https://demo.akkusstudio.com",
     SERVER_BACKEND_URL: "http://127.0.0.1:3040",
     CLIENT_BACKEND_URL: "http://127.0.0.1:3040",
+    DEFAULT_LOCALE: "de",
   };
   const run = (vars: Record<string, string>) => {
     const env: NodeJS.ProcessEnv = {
@@ -185,6 +186,15 @@ describe("check-installation.sh", () => {
       const res = run({ ...DEMO, [key]: "http://127.0.0.1:3001" });
       expect(res.status).toBe(1);
       expect(res.stderr).toMatch(/demo backend/);
+    },
+  );
+
+  it.each(["", "en", "tr", "de-DE"])(
+    "refuses NEXT_PUBLIC_DEFAULT_LOCALE %p for the demo",
+    (locale) => {
+      const res = run({ ...DEMO, DEFAULT_LOCALE: locale });
+      expect(res.status).toBe(1);
+      expect(res.stderr).toMatch(/NEXT_PUBLIC_DEFAULT_LOCALE/);
     },
   );
 
