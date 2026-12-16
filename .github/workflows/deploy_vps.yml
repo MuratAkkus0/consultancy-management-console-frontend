@@ -3,6 +3,13 @@ name: Deploy Frontend to VPS
 on:
   workflow_dispatch:
     inputs:
+      installation:
+        description: "Installation to deploy to: production (app.akkusstudio.com) or demo (AKK-1017)"
+        required: true
+        type: choice
+        options:
+          - production
+          - demo
       ref:
         description: "Commit SHA, tag or branch to deploy (must be on master)"
         required: false
@@ -13,8 +20,12 @@ on:
 # VPS_SSH_KEY and runs deploy/remote-release.sh. Never two deploys at once;
 # cancel-in-progress stays false: killing a deploy mid-flight can leave the
 # symlink pointing at a half-installed release.
+#
+# Two installations side by side as otto_agent (AKK-1017): production in
+# ~/apps/consultancy-frontend (port 3010) and the German demo in
+# ~/apps/demo-frontend (port 3041). One deploy per installation at a time.
 concurrency:
-  group: deploy-vps-frontend
+  group: deploy-vps-frontend-${{ inputs.installation }}
   cancel-in-progress: false
 
 # Least privilege for the GITHUB_TOKEN.
@@ -25,15 +36,24 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # production: the 'production' environment / repository variables, as
+    # before. demo: the 'demo' environment overrides NEXT_PUBLIC_SITE_URL,
+    # BACKEND_URL, NEXT_PUBLIC_BACKEND_URL, NEXT_PUBLIC_DEFAULT_LOCALE and sets
+    # CMP_INSTALLATION=demo. A value the demo environment lacks falls back to
+    # the repository's production value, so the next step checks them.
+    environment: ${{ inputs.installation }}
 
     env:
+      # Host-side name of the installation, passed to remote-release.sh.
+      INST: ${{ inputs.installation == 'demo' && 'demo' || 'prod' }}
+      ENV_INSTALLATION: ${{ vars.CMP_INSTALLATION }}
       # Relative to the deploy user's home (ssh starts there). Must match
       # APP_ROOT in deploy/remote-release.sh.
-      APP_ROOT: apps/consultancy-frontend
+      APP_ROOT: ${{ inputs.installation == 'demo' && 'apps/demo-frontend' || 'apps/consultancy-frontend' }}
       # Loopback port of the Next.js server. 3000 is taken on the VPS. The
-      # backend's Caddy template proxies the web host to 127.0.0.1:3010, so
-      # change both together.
-      FRONTEND_PORT: ${{ vars.FRONTEND_PORT || '3010' }}
+      # backend's Caddy template proxies the web host to 127.0.0.1:3010 (prod)
+      # / 3041 (demo), so change both together.
+      FRONTEND_PORT: ${{ inputs.installation == 'demo' && '3041' || (vars.FRONTEND_PORT || '3010') }}
 
     steps:
       # Fail before anything touches the server.
@@ -47,6 +67,17 @@ jobs:
           ref: ${{ inputs.ref }}
           # Full history: the next step checks the commit is on master.
           fetch-depth: 0
+
+      # The demo must never be built against production (AKK-1017): exact
+      # demo URLs only (Aegis AKK-1022 F1). From the checked-out script, still
+      # before the build and before SSH.
+      - name: Check installation settings
+        env:
+          SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          SERVER_BACKEND_URL: ${{ vars.BACKEND_URL }}
+          CLIENT_BACKEND_URL: ${{ vars.NEXT_PUBLIC_BACKEND_URL }}
+          DEFAULT_LOCALE: ${{ vars.NEXT_PUBLIC_DEFAULT_LOCALE }}
+        run: bash deploy/check-installation.sh
 
       # The intake acknowledgement names the consultancy and links its own
       # privacy notice (AKK-541). Both are repository variables; no fallback. Runs from the checked-out script, still before the build and
@@ -280,7 +311,7 @@ jobs:
           set -euo pipefail
           # 'bash -s' streams the script from this repo, so the server never
           # holds a stale copy of it.
-          ssh vps 'bash -s' -- "$SHA" "$FRONTEND_PORT" < deploy/remote-release.sh
+          ssh vps 'bash -s' -- "$SHA" "$FRONTEND_PORT" "$INST" < deploy/remote-release.sh
 
       - name: Remove credentials
         if: always()
