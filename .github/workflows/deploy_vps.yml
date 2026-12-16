@@ -116,6 +116,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Before the .env exists, as in CI (unit-tests.yml): next/jest loads .env
+      # into the tests, so an installation setting such as
+      # NEXT_PUBLIC_DEFAULT_LOCALE=de (demo, AKK-1017) would change what the
+      # suite sees and fail tests that check the built-in defaults.
+      - name: Test
+        run: npm test
+
       - name: Write build environment
         env:
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
@@ -179,9 +186,6 @@ jobs:
           # Read by Next.js at runtime through the systemd EnvironmentFile.
           printf 'PORT=%s\n' "$FRONTEND_PORT" >> .env
           echo "keys written: $(grep -cE '^[A-Z]' .env)"
-
-      - name: Test
-        run: npm test
 
       - name: Build
         env:
