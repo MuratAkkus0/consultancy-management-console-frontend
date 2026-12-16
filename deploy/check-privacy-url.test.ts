@@ -9,7 +9,10 @@ const script = path.join(__dirname, "check-privacy-url.sh");
 const VALID_URL = "https://agentur.example/datenschutz";
 const VALID_ORG = "Agentur Beispiel GmbH";
 
-const run = (value: string | undefined, org: string | undefined = VALID_ORG) => {
+const run = (
+  value: string | undefined,
+  org: string | undefined = VALID_ORG,
+) => {
   const env: NodeJS.ProcessEnv = { NODE_ENV: "test", PATH: process.env.PATH };
   if (value !== undefined) env.NEXT_PUBLIC_ORG_PRIVACY_URL = value;
   if (org !== undefined) env.NEXT_PUBLIC_ORG_NAME = org;
@@ -75,11 +78,17 @@ describe("deploy_vps.yml", () => {
 
   it("requires the org name in the check step and in the build .env", () => {
     const step = workflow.slice(
-      workflow.indexOf("- name: Check organisation name and privacy notice URL"),
+      workflow.indexOf(
+        "- name: Check organisation name and privacy notice URL",
+      ),
       workflow.indexOf("bash deploy/check-privacy-url.sh"),
     );
-    expect(step).toContain("NEXT_PUBLIC_ORG_NAME: ${{ vars.NEXT_PUBLIC_ORG_NAME }}");
-    expect(workflow).toMatch(/BACKEND_URL NEXT_PUBLIC_ORG_NAME NEXT_PUBLIC_ORG_PRIVACY_URL\n\s+do/);
+    expect(step).toContain(
+      "NEXT_PUBLIC_ORG_NAME: ${{ vars.NEXT_PUBLIC_ORG_NAME }}",
+    );
+    expect(workflow).toMatch(
+      /BACKEND_URL NEXT_PUBLIC_ORG_NAME NEXT_PUBLIC_ORG_PRIVACY_URL\n\s+do/,
+    );
     expect(workflow).not.toMatch(/vars\.NEXT_PUBLIC_ORG_NAME \|\|/);
   });
 
@@ -97,17 +106,24 @@ describe("deploy_vps.yml installations (AKK-1017)", () => {
     path.join(__dirname, "..", ".github", "workflows", "deploy_vps.yml"),
     "utf8",
   );
-  const script = readFileSync(path.join(__dirname, "remote-release.sh"), "utf8");
+  const script = readFileSync(
+    path.join(__dirname, "remote-release.sh"),
+    "utf8",
+  );
 
   it("offers production and demo, each in its own environment and concurrency group", () => {
     expect(workflow).toMatch(/options:\n\s+- production\n\s+- demo/);
     expect(workflow).toContain("environment: ${{ inputs.installation }}");
-    expect(workflow).toContain("group: deploy-vps-frontend-${{ inputs.installation }}");
+    expect(workflow).toContain(
+      "group: deploy-vps-frontend-${{ inputs.installation }}",
+    );
   });
 
   it("checks the demo settings before the build and before SSH", () => {
     const check = workflow.indexOf("- name: Check installation settings");
-    expect(check).toBeGreaterThan(workflow.indexOf("- uses: actions/checkout@"));
+    expect(check).toBeGreaterThan(
+      workflow.indexOf("- uses: actions/checkout@"),
+    );
     expect(check).toBeLessThan(workflow.indexOf("- name: Build"));
     expect(check).toBeLessThan(workflow.indexOf("- name: Configure SSH"));
     expect(workflow).toContain("run: bash deploy/check-installation.sh");
@@ -136,11 +152,14 @@ describe("check-installation.sh", () => {
     SERVER_BACKEND_URL: "http://127.0.0.1:3040",
     CLIENT_BACKEND_URL: "http://127.0.0.1:3040",
   };
-  const run = (vars: Record<string, string>) =>
-    spawnSync("bash", [script], {
-      env: { PATH: process.env.PATH, ...vars },
-      encoding: "utf8",
-    });
+  const run = (vars: Record<string, string>) => {
+    const env: NodeJS.ProcessEnv = {
+      NODE_ENV: "test",
+      PATH: process.env.PATH,
+      ...vars,
+    };
+    return spawnSync("bash", [script], { env, encoding: "utf8" });
+  };
 
   it("accepts the demo settings", () => {
     expect(run(DEMO).status).toBe(0);
