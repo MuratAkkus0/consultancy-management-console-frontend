@@ -8,6 +8,7 @@ import { Mail, Lock, Eye, EyeOff, LogIn } from "lucide-react";
 import { signIn } from "@/lib/auth-client";
 import { isLocale } from "@/i18n/config";
 import { setLocaleAction } from "@/i18n/actions";
+import { isSignupEnabled } from "@/lib/feature-flags";
 
 export function LoginView() {
   const t = useTranslations("auth.login");
@@ -183,15 +184,17 @@ export function LoginView() {
               {isSubmitting ? t("submittingButton") : t("submitButton")}
             </button>
 
-            <p className="text-center text-sm text-gray-500 mt-6">
-              {t("noAccount")}{" "}
-              <Link
-                href="/auth/register"
-                className="text-primary-dark hover:text-brand-700 font-medium"
-              >
-                {t("registerLink")}
-              </Link>
-            </p>
+            {isSignupEnabled() && (
+              <p className="text-center text-sm text-gray-500 mt-6">
+                {t("noAccount")}{" "}
+                <Link
+                  href="/auth/register"
+                  className="text-primary-dark hover:text-brand-700 font-medium"
+                >
+                  {t("registerLink")}
+                </Link>
+              </p>
+            )}
           </form>
         </div>
       </div>

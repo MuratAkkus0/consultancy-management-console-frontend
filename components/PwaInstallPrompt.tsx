@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLocale } from "@/i18n/client";
 import { SITE_NAME } from "@/lib/site-config";
+import { isPwaPromptEnabled } from "@/lib/feature-flags";
 
 const STORAGE_KEY = "pwa-install-v1";
 const ONE_WEEK = 7 * 24 * 60 * 60 * 1000;
@@ -64,6 +65,13 @@ function isStandalone() {
 }
 
 export default function PwaInstallPrompt() {
+  // The switch is fixed at build time, so this early return never changes
+  // between renders (hooks order stays stable).
+  if (!isPwaPromptEnabled()) return null;
+  return <PwaInstallPromptInner />;
+}
+
+function PwaInstallPromptInner() {
   const { locale } = useLocale();
   const t = copy[locale];
   const pathname = usePathname();
